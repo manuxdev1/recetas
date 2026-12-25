@@ -43,3 +43,8 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Caches locales de build (Gradle / temp en volumen externo)
+.gradle-home/
+.tmp/
+.sdk-dl/

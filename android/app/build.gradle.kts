@@ -8,7 +8,14 @@ plugins {
 android {
     namespace = "com.recetas.recetas"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    // Sin NDK local no bloqueamos el APK: los plugins traen .so precompilados.
+    // Si existe el NDK preferido de Flutter, úsalo.
+    val localNdk = File(System.getenv("ANDROID_HOME")
+        ?: "${System.getProperty("user.home")}/Library/Android/sdk",
+        "ndk/${flutter.ndkVersion}")
+    if (localNdk.isDirectory) {
+        ndkVersion = flutter.ndkVersion
+    }
 
     compileOptions {
         isCoreLibraryDesugaringEnabled = true

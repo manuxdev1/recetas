@@ -1,8 +1,9 @@
 allprojects {
     repositories {
-        // Mirror: dl.google.com está devolviendo 404 para AGP 8.11.1.
+        // Mirror: dl.google.com está devolviendo 404.
         maven(url = "https://maven.aliyun.com/repository/google")
         maven(url = "https://maven.aliyun.com/repository/central")
+        maven(url = "https://maven.aliyun.com/repository/public")
         google()
         mavenCentral()
     }
