@@ -1968,19 +1968,79 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsSectionData => 'Copia y datos';
 
   @override
-  String get settingsBackupTitle => 'Guardar copia en el teléfono';
+  String get settingsBackupTitle => 'Guardar una copia';
 
   @override
-  String get settingsBackupSub => 'Archivo ligero con tus recetas y cuentas';
+  String get settingsBackupNone => 'Aún no tienes ninguna copia';
 
   @override
-  String get settingsBackupStep1 => 'Juntando tus recetas e insumos…';
+  String settingsBackupLast(String date) {
+    return 'Última copia: $date';
+  }
 
   @override
-  String get settingsBackupStep2 => 'Armando copia de seguridad…';
+  String get settingsBackupStep =>
+      'Juntando recetas, cuentas, fotos y notas de voz…';
 
   @override
-  String get settingsBackupDone => 'Copia lista para compartir o guardar';
+  String get settingsBackupKeepOpen => 'No cierres la app';
+
+  @override
+  String get settingsBackupDone =>
+      'Copia hecha. Tenla también fuera de este teléfono, por si lo pierdes.';
+
+  @override
+  String get settingsBackupNotSaved =>
+      'No guardaste la copia: se cerró sin elegir dónde.';
+
+  @override
+  String get settingsBackupOnlySample =>
+      'Ahora solo hay datos de ejemplo. Toca «Empezar limpio» y haz la copia cuando tengas tus propios datos.';
+
+  @override
+  String get settingsBackupFailed =>
+      'No se pudo hacer la copia. Revisa que haya espacio libre en el teléfono y prueba otra vez.';
+
+  @override
+  String get restoreTitle => 'Recuperar una copia';
+
+  @override
+  String get restoreSub => 'Vuelve a poner lo que guardaste antes';
+
+  @override
+  String get restoreFromWelcome => 'Ya tengo una copia';
+
+  @override
+  String get restoreCheckStep => 'Revisando que la copia esté completa…';
+
+  @override
+  String get restoreConfirmTitle => '¿Recuperar esta copia?';
+
+  @override
+  String restoreConfirmBody(String date) {
+    return 'Es del $date. Va a reemplazar todo lo que hay en este teléfono: recetas, ventas, fotos y notas de voz.';
+  }
+
+  @override
+  String get restoreConfirmAction => 'Recuperar';
+
+  @override
+  String get restoreSwapStep => 'Poniendo tus datos de vuelta…';
+
+  @override
+  String get restoreDone => 'Tus datos ya están en este teléfono';
+
+  @override
+  String get restoreErrorInvalid =>
+      'Ese archivo no es una copia de Recetas o está dañado. No se cambió nada en este teléfono.';
+
+  @override
+  String get restoreErrorNewer =>
+      'Esa copia se hizo con una versión más nueva de la app. Actualiza la app y prueba otra vez. No se cambió nada en este teléfono.';
+
+  @override
+  String get restoreErrorFailed =>
+      'No se pudo recuperar la copia. Lo que tienes en este teléfono sigue igual. Si el archivo está en la nube, descárgalo primero.';
 
   @override
   String get settingsClearSampleTitle => 'Empezar limpio (borrar ejemplos)';

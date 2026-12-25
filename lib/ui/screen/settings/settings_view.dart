@@ -1,7 +1,11 @@
+import 'dart:math' show Rectangle;
+
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:recetas/core/core.dart';
 import 'package:recetas/di/di.dart';
+import 'package:recetas/domain/model/backup/models.dart';
+import 'package:recetas/ui/component/components.dart';
 import 'package:recetas/ui/screen/settings/exchange_rate_sheet.dart';
 import 'package:recetas/ui/screen/settings/settings_viewmodel.dart';
 import 'package:recetas/ui/theme/theme.dart';
@@ -29,6 +33,7 @@ class SettingsView extends StackedView<SettingsViewModel> {
     final colors = context.colors;
     final locale = context.localeCode;
     final rate = viewModel.latestRate;
+    final lastBackup = viewModel.lastBackupAt;
 
     String formatDateLabel() {
       if (rate == null) return l10n.rateHistoryToday;
@@ -58,20 +63,43 @@ class SettingsView extends StackedView<SettingsViewModel> {
       }
     }
 
-    Future<void> runBackupFlow() async {
-      await showSteppedProgressSheet(
-        context,
-        activeTitle: l10n.settingsBackupTitle,
-        doneTitle: l10n.loadingSaved,
-        doneSubtitle: l10n.settingsBackupDone,
-        doneActionLabel: l10n.actionClose,
-        activeSubtitleBuilder: (step, total, _) =>
-            l10n.loadingStepOf(step, total),
-        tasks: [
-          (l10n.settingsBackupStep1, viewModel.collectBackupStep),
-          (l10n.settingsBackupStep2, viewModel.finalizeBackupStep),
-        ],
+    Future<void> runBackupFlow(BuildContext rowContext) async {
+      final messenger = ScaffoldMessenger.of(context);
+      // En iPad la hoja del sistema sale desde esta fila.
+      final row = rowContext.findRenderObject()! as RenderBox;
+      final corner = row.localToGlobal(Offset.zero);
+      final origin = Rectangle(
+        corner.dx,
+        corner.dy,
+        row.size.width,
+        row.size.height,
       );
+      try {
+        late String path;
+        await showSteppedProgressSheet(
+          context,
+          activeTitle: l10n.settingsBackupTitle,
+          activeSubtitleBuilder: (_, _, _) => l10n.settingsBackupKeepOpen,
+          tasks: [
+            (
+              l10n.settingsBackupStep,
+              () async => path = await viewModel.createBackup(),
+            ),
+          ],
+        );
+        final shared = await viewModel.shareBackup(path, origin);
+        showBackupMessage(
+          messenger,
+          shared ? l10n.settingsBackupDone : l10n.settingsBackupNotSaved,
+        );
+      } on BackupException catch (e) {
+        showBackupMessage(
+          messenger,
+          e.error == BackupError.onlySampleData
+              ? l10n.settingsBackupOnlySample
+              : l10n.settingsBackupFailed,
+        );
+      }
     }
 
     Future<void> confirmClearSample() async {
@@ -338,11 +366,31 @@ class SettingsView extends StackedView<SettingsViewModel> {
                       ),
                       child: Column(
                         children: [
+                          Builder(
+                            builder: (rowContext) => _SettingsRow(
+                              icon: Symbols.ios_share_rounded,
+                              title: l10n.settingsBackupTitle,
+                              subtitle: lastBackup == null
+                                  ? l10n.settingsBackupNone
+                                  : l10n.settingsBackupLast(
+                                      MaterialLocalizations.of(
+                                        context,
+                                      ).formatShortDate(lastBackup),
+                                    ),
+                              onTap: () => runBackupFlow(rowContext),
+                              trailing: AppIcon(
+                                Symbols.chevron_right_rounded,
+                                size: 22,
+                                color: colors.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                          const AppDivider(),
                           _SettingsRow(
-                            icon: Symbols.download_rounded,
-                            title: l10n.settingsBackupTitle,
-                            subtitle: l10n.settingsBackupSub,
-                            onTap: runBackupFlow,
+                            icon: Symbols.settings_backup_restore_rounded,
+                            title: l10n.restoreTitle,
+                            subtitle: l10n.restoreSub,
+                            onTap: () => showRestoreBackupFlow(context),
                             trailing: AppIcon(
                               Symbols.chevron_right_rounded,
                               size: 22,

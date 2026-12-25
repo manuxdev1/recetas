@@ -1963,20 +1963,79 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSectionData => 'Backup & data';
 
   @override
-  String get settingsBackupTitle => 'Save backup on device';
+  String get settingsBackupTitle => 'Save a backup';
 
   @override
-  String get settingsBackupSub =>
-      'Lightweight file with your recipes and numbers';
+  String get settingsBackupNone => 'You don\'t have a backup yet';
 
   @override
-  String get settingsBackupStep1 => 'Gathering your recipes and supplies…';
+  String settingsBackupLast(String date) {
+    return 'Last backup: $date';
+  }
 
   @override
-  String get settingsBackupStep2 => 'Building backup file…';
+  String get settingsBackupStep =>
+      'Gathering recipes, numbers, photos and voice notes…';
 
   @override
-  String get settingsBackupDone => 'Backup ready to save or share';
+  String get settingsBackupKeepOpen => 'Keep the app open';
+
+  @override
+  String get settingsBackupDone =>
+      'Backup made. Keep it outside this phone too, in case you lose it.';
+
+  @override
+  String get settingsBackupNotSaved =>
+      'The backup was not saved: you closed it without choosing where.';
+
+  @override
+  String get settingsBackupOnlySample =>
+      'There is only sample data right now. Tap “Start clean” and make the backup once you have your own data.';
+
+  @override
+  String get settingsBackupFailed =>
+      'Could not make the backup. Check that the phone has free space and try again.';
+
+  @override
+  String get restoreTitle => 'Restore a backup';
+
+  @override
+  String get restoreSub => 'Bring back what you saved before';
+
+  @override
+  String get restoreFromWelcome => 'I already have a backup';
+
+  @override
+  String get restoreCheckStep => 'Checking that the backup is complete…';
+
+  @override
+  String get restoreConfirmTitle => 'Restore this backup?';
+
+  @override
+  String restoreConfirmBody(String date) {
+    return 'It is from $date. It will replace everything on this phone: recipes, sales, photos and voice notes.';
+  }
+
+  @override
+  String get restoreConfirmAction => 'Restore';
+
+  @override
+  String get restoreSwapStep => 'Putting your data back…';
+
+  @override
+  String get restoreDone => 'Your data is now on this phone';
+
+  @override
+  String get restoreErrorInvalid =>
+      'That file is not a Recetas backup, or it is damaged. Nothing changed on this phone.';
+
+  @override
+  String get restoreErrorNewer =>
+      'That backup was made with a newer version of the app. Update the app and try again. Nothing changed on this phone.';
+
+  @override
+  String get restoreErrorFailed =>
+      'Could not restore the backup. What you have on this phone is unchanged. If the file is in the cloud, download it first.';
 
   @override
   String get settingsClearSampleTitle => 'Start clean (clear sample data)';

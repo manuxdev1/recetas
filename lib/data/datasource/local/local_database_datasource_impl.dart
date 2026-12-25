@@ -15,6 +15,14 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
   static const int _dbVersion = 6;
   static const String _backupSuffix = '.pre_sample';
 
+  /// Archivos que acompañan a la base y se mueven con ella al reemplazarla.
+  static const List<String> _companionSuffixes = [
+    '-wal',
+    '-shm',
+    '-journal',
+    _backupSuffix,
+  ];
+
   final DatabaseFactory? _customFactory;
   final String? _customPath;
 
@@ -33,15 +41,21 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
   }
 
   @override
+  int get schemaVersion => _dbVersion;
+
+  DatabaseFactory get _factory => _customFactory ?? databaseFactory;
+
+  /// Ruta del archivo, disponible también antes de [init].
+  Future<String> _filePath() async => _resolvedPath ??=
+      _customPath ?? p.join(await _factory.getDatabasesPath(), _dbName);
+
+  @override
   Future<void> init() async {
     if (_db != null && _db!.isOpen) return;
 
-    final factory = _customFactory ?? databaseFactory;
-    final path =
-        _customPath ?? p.join(await factory.getDatabasesPath(), _dbName);
-    _resolvedPath = path;
+    final path = await _filePath();
 
-    _db = await factory.openDatabase(
+    _db = await _factory.openDatabase(
       path,
       options: OpenDatabaseOptions(
         version: _dbVersion,
@@ -492,11 +506,8 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
   }
 
   @override
-  Future<bool> hasBackupBeforeSample() async {
-    final backupPath = _backupPath;
-    if (backupPath == null) return false;
-    return File(backupPath).exists();
-  }
+  Future<bool> hasBackupBeforeSample() async =>
+      File('${await _filePath()}$_backupSuffix').exists();
 
   @override
   Future<void> restoreBackupBeforeSample() async {
@@ -531,11 +542,120 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
 
   Future<void> _deleteDbFiles(String path) async {
     for (final filePath in [path, '$path-wal', '$path-shm']) {
-      final file = File(filePath);
-      if (await file.exists()) {
-        await file.delete();
+      await _deleteIfExists(filePath);
+    }
+  }
+
+  @override
+  Future<void> copyTo(String targetPath, {bool fromPreSample = false}) async {
+    final path = await _filePath();
+    if (fromPreSample) {
+      await File('$path$_backupSuffix').copy(targetPath);
+      return;
+    }
+    // Cerrar fuerza checkpoint del WAL sobre el archivo principal.
+    await close();
+    try {
+      await File(path).copy(targetPath);
+    } finally {
+      await init();
+    }
+  }
+
+  @override
+  Future<int> verifyFile(String filePath) async {
+    final database = await _factory.openDatabase(
+      filePath,
+      options: OpenDatabaseOptions(singleInstance: false),
+    );
+    try {
+      final check = await database.rawQuery('PRAGMA integrity_check');
+      if (check.isEmpty || check.first.values.first != 'ok') {
+        throw const FormatException('Base dañada');
+      }
+      final version = await database.getVersion();
+      // Una base vacía también es «sana», pero al abrirla la app quedaría en
+      // blanco: exige versión y una tabla nuestra.
+      if (version < 1) throw const FormatException('Base sin versión');
+      await database.rawQuery('SELECT 1 FROM products LIMIT 1');
+      return version;
+    } finally {
+      await database.close();
+    }
+  }
+
+  @override
+  Future<String> incomingPath() async =>
+      '${await _filePath()}${LocalDatabaseDt.incomingSuffix}';
+
+  @override
+  Future<void> beginReplace() async {
+    final path = await _filePath();
+    // Sin un cambio pendiente, estos restos son de uno ya confirmado: si este
+    // se deshiciera, volverían junto a una base que no es la suya.
+    for (final suffix in _companionSuffixes) {
+      await _deleteIfExists('$path$suffix${LocalDatabaseDt.asideSuffix}');
+    }
+    await close();
+    // Primero la base principal: que esté apartada es la señal de «cambio sin
+    // confirmar» si el sistema cierra la app a la mitad.
+    await File(path).rename('$path${LocalDatabaseDt.asideSuffix}');
+    for (final suffix in _companionSuffixes) {
+      await _renameIfExists(
+        '$path$suffix',
+        '$path$suffix${LocalDatabaseDt.asideSuffix}',
+      );
+    }
+    await File(await incomingPath()).rename(path);
+    await init();
+    // Falla aquí, y no más tarde en pantalla, si faltan tablas principales.
+    await hasBusinessData();
+  }
+
+  @override
+  Future<bool> hasPendingReplace() async =>
+      File('${await _filePath()}${LocalDatabaseDt.asideSuffix}').exists();
+
+  @override
+  Future<void> commitReplace() async {
+    final path = await _filePath();
+    await File('$path${LocalDatabaseDt.asideSuffix}').delete();
+    for (final suffix in _companionSuffixes) {
+      try {
+        await _deleteIfExists('$path$suffix${LocalDatabaseDt.asideSuffix}');
+      } catch (_) {
+        // El cambio ya quedó firme; un resto suelto no lo invalida.
       }
     }
+  }
+
+  @override
+  Future<void> rollbackReplace() async {
+    await close();
+    final path = await _filePath();
+    // Sin base principal en su lugar, los acompañantes que haya son los
+    // originales que no se llegaron a apartar.
+    if (await File(path).exists()) {
+      for (final suffix in [..._companionSuffixes, '']) {
+        await _deleteIfExists('$path$suffix');
+      }
+    }
+    for (final suffix in [..._companionSuffixes, '']) {
+      await _renameIfExists(
+        '$path$suffix${LocalDatabaseDt.asideSuffix}',
+        '$path$suffix',
+      );
+    }
+  }
+
+  Future<void> _renameIfExists(String from, String to) async {
+    final file = File(from);
+    if (await file.exists()) await file.rename(to);
+  }
+
+  Future<void> _deleteIfExists(String path) async {
+    final file = File(path);
+    if (await file.exists()) await file.delete();
   }
 
   @override

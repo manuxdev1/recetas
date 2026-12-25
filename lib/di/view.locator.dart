@@ -1,5 +1,6 @@
 import 'package:recetas/app/app_viewmodel.dart';
 import 'package:recetas/di/locator.dart';
+import 'package:recetas/domain/repository/backup/repositories.dart';
 import 'package:recetas/domain/repository/batch/repositories.dart';
 import 'package:recetas/domain/repository/catalog/repositories.dart';
 import 'package:recetas/domain/repository/commerce/repositories.dart';
@@ -7,6 +8,7 @@ import 'package:recetas/domain/repository/dashboard/repositories.dart';
 import 'package:recetas/domain/repository/device/repositories.dart';
 import 'package:recetas/domain/repository/onboarding/repositories.dart';
 import 'package:recetas/domain/repository/settings/repositories.dart';
+import 'package:recetas/ui/component/components.dart';
 import 'package:recetas/ui/guide/guide.dart';
 import 'package:recetas/ui/screen/alerts_advice/screens.dart';
 import 'package:recetas/ui/screen/bake_ingredients/screens.dart';
@@ -203,7 +205,11 @@ void viewLocator() {
       getIt<SettingsRepository>(),
       getIt<CatalogRepository>(),
       getIt<OnboardingRepository>(),
+      getIt<BackupRepository>(),
     ),
+  );
+  getIt.registerFactory<RestoreBackupViewModel>(
+    () => RestoreBackupViewModel(getIt<BackupRepository>()),
   );
   getIt.registerFactory<NotificationPermissionViewModel>(
     () => NotificationPermissionViewModel(

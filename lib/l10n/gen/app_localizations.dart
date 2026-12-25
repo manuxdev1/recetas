@@ -3454,32 +3454,128 @@ abstract class AppLocalizations {
   /// No description provided for @settingsBackupTitle.
   ///
   /// In es, this message translates to:
-  /// **'Guardar copia en el teléfono'**
+  /// **'Guardar una copia'**
   String get settingsBackupTitle;
 
-  /// No description provided for @settingsBackupSub.
+  /// No description provided for @settingsBackupNone.
   ///
   /// In es, this message translates to:
-  /// **'Archivo ligero con tus recetas y cuentas'**
-  String get settingsBackupSub;
+  /// **'Aún no tienes ninguna copia'**
+  String get settingsBackupNone;
 
-  /// No description provided for @settingsBackupStep1.
+  /// No description provided for @settingsBackupLast.
   ///
   /// In es, this message translates to:
-  /// **'Juntando tus recetas e insumos…'**
-  String get settingsBackupStep1;
+  /// **'Última copia: {date}'**
+  String settingsBackupLast(String date);
 
-  /// No description provided for @settingsBackupStep2.
+  /// No description provided for @settingsBackupStep.
   ///
   /// In es, this message translates to:
-  /// **'Armando copia de seguridad…'**
-  String get settingsBackupStep2;
+  /// **'Juntando recetas, cuentas, fotos y notas de voz…'**
+  String get settingsBackupStep;
+
+  /// No description provided for @settingsBackupKeepOpen.
+  ///
+  /// In es, this message translates to:
+  /// **'No cierres la app'**
+  String get settingsBackupKeepOpen;
 
   /// No description provided for @settingsBackupDone.
   ///
   /// In es, this message translates to:
-  /// **'Copia lista para compartir o guardar'**
+  /// **'Copia hecha. Tenla también fuera de este teléfono, por si lo pierdes.'**
   String get settingsBackupDone;
+
+  /// No description provided for @settingsBackupNotSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'No guardaste la copia: se cerró sin elegir dónde.'**
+  String get settingsBackupNotSaved;
+
+  /// No description provided for @settingsBackupOnlySample.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahora solo hay datos de ejemplo. Toca «Empezar limpio» y haz la copia cuando tengas tus propios datos.'**
+  String get settingsBackupOnlySample;
+
+  /// No description provided for @settingsBackupFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo hacer la copia. Revisa que haya espacio libre en el teléfono y prueba otra vez.'**
+  String get settingsBackupFailed;
+
+  /// No description provided for @restoreTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Recuperar una copia'**
+  String get restoreTitle;
+
+  /// No description provided for @restoreSub.
+  ///
+  /// In es, this message translates to:
+  /// **'Vuelve a poner lo que guardaste antes'**
+  String get restoreSub;
+
+  /// No description provided for @restoreFromWelcome.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya tengo una copia'**
+  String get restoreFromWelcome;
+
+  /// No description provided for @restoreCheckStep.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisando que la copia esté completa…'**
+  String get restoreCheckStep;
+
+  /// No description provided for @restoreConfirmTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Recuperar esta copia?'**
+  String get restoreConfirmTitle;
+
+  /// No description provided for @restoreConfirmBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Es del {date}. Va a reemplazar todo lo que hay en este teléfono: recetas, ventas, fotos y notas de voz.'**
+  String restoreConfirmBody(String date);
+
+  /// No description provided for @restoreConfirmAction.
+  ///
+  /// In es, this message translates to:
+  /// **'Recuperar'**
+  String get restoreConfirmAction;
+
+  /// No description provided for @restoreSwapStep.
+  ///
+  /// In es, this message translates to:
+  /// **'Poniendo tus datos de vuelta…'**
+  String get restoreSwapStep;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus datos ya están en este teléfono'**
+  String get restoreDone;
+
+  /// No description provided for @restoreErrorInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese archivo no es una copia de Recetas o está dañado. No se cambió nada en este teléfono.'**
+  String get restoreErrorInvalid;
+
+  /// No description provided for @restoreErrorNewer.
+  ///
+  /// In es, this message translates to:
+  /// **'Esa copia se hizo con una versión más nueva de la app. Actualiza la app y prueba otra vez. No se cambió nada en este teléfono.'**
+  String get restoreErrorNewer;
+
+  /// No description provided for @restoreErrorFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo recuperar la copia. Lo que tienes en este teléfono sigue igual. Si el archivo está en la nube, descárgalo primero.'**
+  String get restoreErrorFailed;
 
   /// No description provided for @settingsClearSampleTitle.
   ///

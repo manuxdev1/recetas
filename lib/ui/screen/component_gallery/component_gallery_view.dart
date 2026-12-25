@@ -573,8 +573,8 @@ class _LoadingShowcaseSection extends HookWidget {
         activeSubtitleBuilder: (step, total, _) =>
             l10n.loadingStepOf(step, total),
         tasks: [
-          (l10n.settingsBackupStep1, () async {}),
-          (l10n.settingsBackupStep2, () async {}),
+          (l10n.settingsBackupStep, () async {}),
+          (l10n.restoreCheckStep, () async {}),
         ],
       );
     }

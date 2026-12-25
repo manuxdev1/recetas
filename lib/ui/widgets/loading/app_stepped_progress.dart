@@ -193,12 +193,14 @@ class _ProgressStepRow extends StatelessWidget {
 }
 
 /// Abre una hoja modal con progreso real paso a paso mientras ejecuta [tasks].
+/// No se puede cerrar hasta que terminan. Si una falla, la hoja se cierra y el
+/// error sale por este `Future`. Sin [doneActionLabel] se cierra sola al acabar.
 Future<void> showSteppedProgressSheet(
   BuildContext context, {
   required String activeTitle,
-  required String doneTitle,
-  required String doneSubtitle,
-  required String doneActionLabel,
+  String? doneTitle,
+  String? doneSubtitle,
+  String? doneActionLabel,
   required String Function(int step, int total, String label)
   activeSubtitleBuilder,
   required List<(String label, Future<void> Function() task)> tasks,
@@ -207,7 +209,7 @@ Future<void> showSteppedProgressSheet(
   final colors = context.colors;
   final tokens = context.tokens;
 
-  await showModalBottomSheet<void>(
+  final failure = await showModalBottomSheet<(Object, StackTrace)>(
     context: context,
     isDismissible: false,
     enableDrag: false,
@@ -230,6 +232,7 @@ Future<void> showSteppedProgressSheet(
       );
     },
   );
+  if (failure != null) Error.throwWithStackTrace(failure.$1, failure.$2);
 }
 
 class _SteppedProgressSheetBody extends HookWidget {
@@ -244,9 +247,9 @@ class _SteppedProgressSheetBody extends HookWidget {
   });
 
   final String activeTitle;
-  final String doneTitle;
-  final String doneSubtitle;
-  final String doneActionLabel;
+  final String? doneTitle;
+  final String? doneSubtitle;
+  final String? doneActionLabel;
   final String Function(int step, int total, String label)
   activeSubtitleBuilder;
   final List<(String label, Future<void> Function() task)> tasks;
@@ -263,10 +266,18 @@ class _SteppedProgressSheetBody extends HookWidget {
       Future<void>(() async {
         for (var i = 0; i < tasks.length; i++) {
           if (cancelled) return;
-          await tasks[i].$2();
+          try {
+            await tasks[i].$2();
+          } catch (error, stack) {
+            if (context.mounted) Navigator.of(context).pop((error, stack));
+            return;
+          }
           if (!cancelled) {
             completed.value = i + 1;
           }
+        }
+        if (doneActionLabel == null && context.mounted) {
+          Navigator.of(context).pop();
         }
       });
       return () => cancelled = true;
@@ -278,7 +289,7 @@ class _SteppedProgressSheetBody extends HookWidget {
         ? tasks[completed.value].$1
         : '';
 
-    return Container(
+    final sheet = Container(
       decoration: BoxDecoration(
         color: sheetColor,
         borderRadius: AppRadius.sheetBorder,
@@ -312,23 +323,27 @@ class _SteppedProgressSheetBody extends HookWidget {
           AppSteppedProgressCard(
             steps: tasks.map((e) => e.$1).toList(),
             completedSteps: completed.value,
-            title: isDone ? doneTitle : activeTitle,
+            title: isDone ? (doneTitle ?? activeTitle) : activeTitle,
             subtitle: isDone
-                ? doneSubtitle
+                ? (doneSubtitle ?? '')
                 : activeSubtitleBuilder(
                     completed.value + 1,
                     total,
                     currentLabel,
                   ),
           ),
-          verticalSpaceM,
-          AppButton.primary(
-            label: doneActionLabel,
-            expanded: true,
-            onPressed: isDone ? () => Navigator.of(context).pop() : null,
-          ),
+          if (doneActionLabel case final label?) ...[
+            verticalSpaceM,
+            AppButton.primary(
+              label: label,
+              expanded: true,
+              onPressed: isDone ? () => Navigator.of(context).pop() : null,
+            ),
+          ],
         ],
       ),
     );
+    // «Atrás» en Android cerraría la hoja con el trabajo a medias.
+    return PopScope(canPop: isDone, child: sheet);
   }
 }

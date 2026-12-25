@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:recetas/app/app.router.dart';
 import 'package:recetas/core/core.dart';
 import 'package:recetas/domain/model/catalog/models.dart';
 import 'package:recetas/domain/model/settings/models.dart';
+import 'package:recetas/domain/repository/backup/repositories.dart';
 import 'package:recetas/domain/repository/catalog/repositories.dart';
 import 'package:recetas/domain/repository/onboarding/repositories.dart';
 import 'package:recetas/domain/repository/settings/repositories.dart';
@@ -17,6 +19,7 @@ class SettingsViewModel extends BaseViewModel with NavigatorMixin {
     this._settingsRepository,
     this._catalogRepository,
     this._onboardingRepository,
+    this._backupRepository,
   ) {
     _settingsSub = _settingsRepository.watch.listen((_) => notifyListeners());
     _catalogSub = _catalogRepository.watchChanges.listen((_) {
@@ -27,6 +30,7 @@ class SettingsViewModel extends BaseViewModel with NavigatorMixin {
   final SettingsRepository _settingsRepository;
   final CatalogRepository _catalogRepository;
   final OnboardingRepository _onboardingRepository;
+  final BackupRepository _backupRepository;
 
   StreamSubscription<AppSettings>? _settingsSub;
   StreamSubscription<void>? _catalogSub;
@@ -102,14 +106,15 @@ class SettingsViewModel extends BaseViewModel with NavigatorMixin {
 
   Future<void> openGuideHub() => navigationService.navigateToGuideHubView();
 
-  /// Ejecuta los pasos ligeros para armar el resumen de respaldo local (L6).
-  Future<void> collectBackupStep() async {
-    await _catalogRepository.getAllSupplies();
-    await _catalogRepository.getProductsWithHomeStock();
-  }
+  DateTime? get lastBackupAt => _backupRepository.lastBackupAt;
 
-  Future<void> finalizeBackupStep() async {
-    await _catalogRepository.getExchangeRateHistory(limit: 6);
+  Future<String> createBackup() => _backupRepository.createBackup();
+
+  /// Devuelve `false` si se cerró la hoja del sistema sin elegir destino.
+  Future<bool> shareBackup(String path, Rectangle<double> origin) async {
+    final shared = await _backupRepository.shareBackup(path, origin: origin);
+    notifyListeners();
+    return shared;
   }
 
   Future<void> clearSampleData() async {

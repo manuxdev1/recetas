@@ -253,7 +253,7 @@ class MediaImplDt implements MediaDt {
         onComplete();
       });
 
-      await _player!.play(DeviceFileSource(path));
+      await _player!.play(DeviceFileSource(resolved));
       return true;
     } on MissingPluginException {
       return false;

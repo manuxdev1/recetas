@@ -1,3 +1,4 @@
+import 'package:recetas/data/datasource/backup/datasources.dart';
 import 'package:recetas/data/datasource/batch/datasources.dart';
 import 'package:recetas/data/datasource/catalog/datasources.dart';
 import 'package:recetas/data/datasource/commerce/datasources.dart';
@@ -6,6 +7,7 @@ import 'package:recetas/data/datasource/device/datasources.dart';
 import 'package:recetas/data/datasource/local/datasources.dart';
 import 'package:recetas/data/datasource/onboarding/datasources.dart';
 import 'package:recetas/data/datasource/settings/datasources.dart';
+import 'package:recetas/data/repository/backup/repositories.dart';
 import 'package:recetas/data/repository/batch/repositories.dart';
 import 'package:recetas/data/repository/catalog/repositories.dart';
 import 'package:recetas/data/repository/commerce/repositories.dart';
@@ -14,6 +16,7 @@ import 'package:recetas/data/repository/device/repositories.dart';
 import 'package:recetas/data/repository/onboarding/repositories.dart';
 import 'package:recetas/data/repository/settings/repositories.dart';
 import 'package:recetas/di/locator.dart';
+import 'package:recetas/domain/repository/backup/repositories.dart';
 import 'package:recetas/domain/repository/batch/repositories.dart';
 import 'package:recetas/domain/repository/catalog/repositories.dart';
 import 'package:recetas/domain/repository/commerce/repositories.dart';
@@ -33,8 +36,13 @@ Future<void> dataLocator({DatabaseFactory? dbFactory, String? dbPath}) async {
     databaseFactory: dbFactory,
     databasePath: dbPath,
   );
+  final backupDt = BackupImplDt(localDb, getIt<LocalPreferencesDt>());
+  // Antes de abrir la base: si quedó una recuperación a medias, `init()` crearía
+  // una base vacía en lugar de la que está apartada.
+  await backupDt.recoverInterruptedSwap();
   await localDb.init();
   getIt.registerSingleton<LocalDatabaseDt>(localDb);
+  getIt.registerSingleton<BackupDt>(backupDt);
 
   // Settings
   getIt.registerLazySingleton<SettingsDt>(
@@ -96,6 +104,16 @@ Future<void> dataLocator({DatabaseFactory? dbFactory, String? dbPath}) async {
   );
   getIt.registerLazySingleton<MediaRepository>(
     () => MediaRepositoryImpl(getIt<MediaDt>()),
+  );
+
+  // Copia de seguridad: guardar y recuperar todos los datos
+  getIt.registerLazySingleton<BackupRepository>(
+    () => BackupRepositoryImpl(
+      getIt<BackupDt>(),
+      getIt<SettingsDt>(),
+      getIt<OnboardingDt>(),
+      getIt<NotificationsDt>(),
+    ),
   );
 
   // Dashboard

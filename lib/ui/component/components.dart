@@ -10,3 +10,4 @@
 //
 // TODO(S25): Agregar aquí los componentes con comportamiento C12 VoiceNote
 // y C13 BatchPhoto cuando se incorporen los plugins de audio y cámara.
+export 'package:recetas/ui/component/restore_backup/components.dart';

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:recetas/core/core.dart';
 import 'package:recetas/di/di.dart';
+import 'package:recetas/ui/component/components.dart';
 import 'package:recetas/ui/screen/welcome/welcome_viewmodel.dart';
 import 'package:recetas/ui/theme/theme.dart';
 import 'package:recetas/ui/widgets/widgets.dart';
@@ -163,6 +164,29 @@ class WelcomeView extends StackedView<WelcomeViewModel> {
                   expanded: true,
                   onPressed: viewModel.isBusy ? null : viewModel.seeHowItWorks,
                   variant: AppButtonVariant.secondary,
+                ),
+                verticalSpaceXs,
+                // No usa `AppButton.text`: su `onSurface` no contrasta sobre
+                // mantequilla en tema oscuro.
+                TextButton(
+                  onPressed: viewModel.isBusy
+                      ? null
+                      : AppHaptics.wrap(() => showRestoreBackupFlow(context)),
+                  style: TextButton.styleFrom(
+                    foregroundColor: colors.onPrimary,
+                    minimumSize: const Size(
+                      AppSpacing.minTouch48,
+                      AppSpacing.minTouch48,
+                    ),
+                  ),
+                  child: Text(
+                    l10n.restoreFromWelcome,
+                    style: context.text.button.copyWith(
+                      color: colors.onPrimary,
+                      decoration: TextDecoration.underline,
+                      decorationColor: colors.onPrimary,
+                    ),
+                  ),
                 ),
               ],
             ],

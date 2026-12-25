@@ -1060,11 +1060,37 @@
   "settingsPermOff": "Desactivado",
   "settingsSectionScreen": "Pantalla e idioma",
   "settingsSectionData": "Copia y datos",
-  "settingsBackupTitle": "Guardar copia en el teléfono",
-  "settingsBackupSub": "Archivo ligero con tus recetas y cuentas",
-  "settingsBackupStep1": "Juntando tus recetas e insumos…",
-  "settingsBackupStep2": "Armando copia de seguridad…",
-  "settingsBackupDone": "Copia lista para compartir o guardar",
+  "settingsBackupTitle": "Guardar una copia",
+  "settingsBackupNone": "Aún no tienes ninguna copia",
+  "settingsBackupLast": "Última copia: {date}",
+  "@settingsBackupLast": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "settingsBackupStep": "Juntando recetas, cuentas, fotos y notas de voz…",
+  "settingsBackupKeepOpen": "No cierres la app",
+  "settingsBackupDone": "Copia hecha. Tenla también fuera de este teléfono, por si lo pierdes.",
+  "settingsBackupNotSaved": "No guardaste la copia: se cerró sin elegir dónde.",
+  "settingsBackupOnlySample": "Ahora solo hay datos de ejemplo. Toca «Empezar limpio» y haz la copia cuando tengas tus propios datos.",
+  "settingsBackupFailed": "No se pudo hacer la copia. Revisa que haya espacio libre en el teléfono y prueba otra vez.",
+  "restoreTitle": "Recuperar una copia",
+  "restoreSub": "Vuelve a poner lo que guardaste antes",
+  "restoreFromWelcome": "Ya tengo una copia",
+  "restoreCheckStep": "Revisando que la copia esté completa…",
+  "restoreConfirmTitle": "¿Recuperar esta copia?",
+  "restoreConfirmBody": "Es del {date}. Va a reemplazar todo lo que hay en este teléfono: recetas, ventas, fotos y notas de voz.",
+  "@restoreConfirmBody": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "restoreConfirmAction": "Recuperar",
+  "restoreSwapStep": "Poniendo tus datos de vuelta…",
+  "restoreDone": "Tus datos ya están en este teléfono",
+  "restoreErrorInvalid": "Ese archivo no es una copia de Recetas o está dañado. No se cambió nada en este teléfono.",
+  "restoreErrorNewer": "Esa copia se hizo con una versión más nueva de la app. Actualiza la app y prueba otra vez. No se cambió nada en este teléfono.",
+  "restoreErrorFailed": "No se pudo recuperar la copia. Lo que tienes en este teléfono sigue igual. Si el archivo está en la nube, descárgalo primero.",
   "settingsClearSampleTitle": "Empezar limpio (borrar ejemplos)",
   "settingsClearSampleSub": "Quita los datos de prueba",
   "settingsClearSampleConfirmTitle": "¿Borrar los datos de ejemplo?",
