@@ -16,8 +16,10 @@ class BatchesViewModel extends BaseViewModel with NavigatorMixin {
     this._batchRepository,
     this._commerceRepository,
     this._onboardingRepository,
+    this._planRepository,
   ) {
-    _batchSub = _batchRepository.watchChanges.listen((_) => load());
+    // También avisa cuando cambian las tandas.
+    _planSub = _planRepository.watchChanges.listen((_) => load());
     _commerceSub = _commerceRepository.watchChanges.listen((_) => load());
     _onboardingSub = _onboardingRepository.watch.listen((_) => load());
   }
@@ -25,15 +27,18 @@ class BatchesViewModel extends BaseViewModel with NavigatorMixin {
   final BatchRepository _batchRepository;
   final CommerceRepository _commerceRepository;
   final OnboardingRepository _onboardingRepository;
+  final BakePlanRepository _planRepository;
 
-  StreamSubscription<void>? _batchSub;
+  StreamSubscription<void>? _planSub;
   StreamSubscription<void>? _commerceSub;
   StreamSubscription<OnboardingState>? _onboardingSub;
 
   List<Batch> _allBatches = const [];
+  int _plannedCount = 0;
   String? _selectedProductId;
 
   String? get selectedProductId => _selectedProductId;
+  int get plannedCount => _plannedCount;
   bool get hasAnyBatches => _allBatches.isNotEmpty;
 
   /// Pares únicos `(productId, productName)` presentes para los chips de filtro.
@@ -65,6 +70,7 @@ class BatchesViewModel extends BaseViewModel with NavigatorMixin {
       _batchRepository.getAllBatches(),
       busyObject: 'batches_load',
     );
+    _plannedCount = (await _planRepository.getItems()).length;
     if (_selectedProductId != null &&
         !_allBatches.any((b) => b.productId == _selectedProductId)) {
       _selectedProductId = null;
@@ -82,6 +88,8 @@ class BatchesViewModel extends BaseViewModel with NavigatorMixin {
     navigationService.navigateToBakeSelectView();
   }
 
+  void openBakePlan() => navigationService.navigateToBakePlanView();
+
   void openOvenTimer(Batch batch) {
     navigationService.navigateToOvenTimerView(batchId: batch.id);
   }
@@ -96,7 +104,7 @@ class BatchesViewModel extends BaseViewModel with NavigatorMixin {
 
   @override
   void dispose() {
-    _batchSub?.cancel();
+    _planSub?.cancel();
     _commerceSub?.cancel();
     _onboardingSub?.cancel();
     super.dispose();

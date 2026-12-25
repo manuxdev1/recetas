@@ -22,6 +22,9 @@ class QuickPurchaseViewModel extends BaseViewModel with NavigatorMixin {
   String? _selectedSupplyId;
   List<String> _queue = const [];
   int _queueIndex = 0;
+
+  /// Lo que falta para el plan; cada uno sale al comprarlo.
+  Map<String, double> _plannedQuantities = {};
   double _quantity = 1.0;
   int _totalPaidCup = 500;
   int _usdRate = 980;
@@ -84,7 +87,9 @@ class QuickPurchaseViewModel extends BaseViewModel with NavigatorMixin {
   Future<void> init({
     String? initialSupplyId,
     List<String>? queuedSupplyIds,
+    Map<String, double>? plannedQuantities,
   }) async {
+    _plannedQuantities = {...?plannedQuantities};
     _queue = queuedSupplyIds ?? const [];
     _queueIndex = 0;
     final firstId = _queue.isNotEmpty ? _queue.first : initialSupplyId;
@@ -134,7 +139,9 @@ class QuickPurchaseViewModel extends BaseViewModel with NavigatorMixin {
   }
 
   Future<void> _prefillForSupply(Supply supply) async {
-    final lastQty = await _catalogRepository.getLastPurchaseQuantity(supply.id);
+    final lastQty =
+        _plannedQuantities[supply.id] ??
+        await _catalogRepository.getLastPurchaseQuantity(supply.id);
     _quantity = (lastQty != null && lastQty > 0)
         ? double.parse(lastQty.toStringAsFixed(2))
         : 1.0;
@@ -234,6 +241,7 @@ class QuickPurchaseViewModel extends BaseViewModel with NavigatorMixin {
       busyObject: 'purchase_save',
     );
     _lastSaved = recorded;
+    _plannedQuantities.remove(sup.id);
     _showSavedStamp = true;
     await _notificationsRepository.playSound(BakerySound.basketBought);
     await load(initialSupplyId: sup.id);

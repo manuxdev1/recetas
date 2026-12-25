@@ -4,7 +4,6 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:recetas/core/core.dart';
 import 'package:recetas/di/di.dart';
 import 'package:recetas/domain/model/commerce/models.dart';
-import 'package:recetas/ui/base/base.dart';
 import 'package:recetas/ui/screen/order_editor/order_editor_viewmodel.dart';
 import 'package:recetas/ui/theme/theme.dart';
 import 'package:recetas/ui/widgets/widgets.dart';
@@ -105,24 +104,6 @@ class _OrderForm extends HookWidget {
 
   final OrderEditorViewModel viewModel;
 
-  Future<void> _pickDay(BuildContext context) async {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final due = viewModel.dueDay;
-    final initial = due == null
-        ? today
-        : DateTime(due.year, due.month, due.day);
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: initial,
-      // Un encargo atrasado conserva su fecha mientras no la cambie.
-      firstDate: initial.isBefore(today) ? initial : today,
-      lastDate: DateTime(now.year + 2, now.month, now.day),
-      initialEntryMode: DatePickerEntryMode.calendarOnly,
-    );
-    if (picked != null) viewModel.setDueDay(picked);
-  }
-
   Future<void> _pickTime(BuildContext context) async {
     final minutes = viewModel.dueMinutes ?? 15 * 60;
     final picked = await showTimePicker(
@@ -143,11 +124,6 @@ class _OrderForm extends HookWidget {
     final note = useTextEditingController(text: viewModel.note);
     final showExtras = useState(viewModel.hasExtras);
 
-    final now = DateTime.now();
-    final today = DateTime.utc(now.year, now.month, now.day);
-    final tomorrow = DateTime.utc(now.year, now.month, now.day + 1);
-    final due = viewModel.dueDay;
-    final isOtherDay = due != null && due != today && due != tomorrow;
     final minutes = viewModel.dueMinutes;
     final suggestions = viewModel.suggestions;
 
@@ -217,28 +193,10 @@ class _OrderForm extends HookWidget {
           verticalSpaceXl,
           Text(l10n.orderWhenLabel, style: context.text.heading),
           verticalSpaceS,
-          Wrap(
-            spacing: AppSpacing.s8,
-            runSpacing: AppSpacing.s8,
-            children: [
-              AppChip(
-                label: l10n.salesDayToday,
-                selected: due == today,
-                onTap: () => viewModel.setDueDay(today),
-              ),
-              AppChip(
-                label: l10n.orderDayTomorrow,
-                selected: due == tomorrow,
-                onTap: () => viewModel.setDueDay(tomorrow),
-              ),
-              AppChip(
-                label: isOtherDay
-                    ? orderDayLabel(context, due)
-                    : l10n.orderOtherDay,
-                icon: Symbols.calendar_month_rounded,
-                selected: isOtherDay,
-                onTap: () => _pickDay(context),
-              ),
+          DayChips(
+            day: viewModel.dueDay,
+            onChanged: viewModel.setDueDay,
+            trailing: [
               AppChip(
                 label: minutes == null
                     ? l10n.orderAddTime

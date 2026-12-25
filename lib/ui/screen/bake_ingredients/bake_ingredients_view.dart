@@ -83,33 +83,10 @@ class BakeIngredientsView extends StackedView<BakeIngredientsViewModel> {
                     title: l10n.guideBakeIngScaleTitle,
                     description: l10n.guideBakeIngScaleBody,
                     targetBorderRadius: AppRadius.pillBorder,
-                    child: Row(
-                      children: [
-                        for (
-                          var i = 0;
-                          i < BakeIngredientsViewModel.multiplierOptions.length;
-                          i++
-                        ) ...[
-                          if (i > 0) horizontalSpaceS,
-                          Expanded(
-                            child: _MultiplierPill(
-                              multiplier:
-                                  BakeIngredientsViewModel.multiplierOptions[i],
-                              expectedUnits:
-                                  (currentDraft.baseYield *
-                                          BakeIngredientsViewModel
-                                              .multiplierOptions[i])
-                                      .round(),
-                              selected:
-                                  currentDraft.multiplier ==
-                                  BakeIngredientsViewModel.multiplierOptions[i],
-                              onTap: () => viewModel.setMultiplier(
-                                BakeIngredientsViewModel.multiplierOptions[i],
-                              ),
-                            ),
-                          ),
-                        ],
-                      ],
+                    child: BatchSizePills(
+                      baseYield: currentDraft.baseYield,
+                      selected: currentDraft.multiplier,
+                      onChanged: viewModel.setMultiplier,
                     ),
                   ),
                   verticalSpaceM,
@@ -406,81 +383,6 @@ class BakeIngredientsView extends StackedView<BakeIngredientsViewModel> {
   @override
   BakeIngredientsViewModel viewModelBuilder(BuildContext context) =>
       getIt<BakeIngredientsViewModel>();
-}
-
-class _MultiplierPill extends StatelessWidget {
-  const _MultiplierPill({
-    required this.multiplier,
-    required this.expectedUnits,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final double multiplier;
-  final int expectedUnits;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final colors = context.colors;
-    final tokens = context.tokens;
-    final animations = context.animations;
-
-    final label = switch (multiplier) {
-      0.5 => l10n.bakeMultiplierHalf,
-      1.0 => l10n.bakeMultiplierOne,
-      1.5 => l10n.bakeMultiplierOneHalf,
-      _ => l10n.bakeMultiplierDouble,
-    };
-
-    final bg = selected ? tokens.chipSelectedBg : colors.surface;
-    final fg = selected ? tokens.chipSelectedFg : colors.onSurface;
-
-    return Pressable(
-      onTap: onTap,
-      effect: PressableEffect.scale,
-      pressedScale: AppAnimations.pressedScaleChip,
-      hasShadow: false,
-      borderRadius: AppRadius.pillBorder,
-      semanticLabel: '$label ($expectedUnits ${l10n.unitShort})',
-      child: AnimatedContainer(
-        duration: animations.quick,
-        curve: animations.quickCurve,
-        constraints: const BoxConstraints(minHeight: AppSpacing.minTouch48),
-        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: AppRadius.pillBorder,
-          border: Border.all(color: colors.outline, width: tokens.borderWidth),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              label,
-              style: AppTextStyles.style(
-                size: 14,
-                weight: FontWeight.w800,
-                height: 1.1,
-                color: fg,
-              ),
-            ),
-            Text(
-              l10n.unitsShortCount(expectedUnits),
-              style: AppTextStyles.style(
-                size: 11,
-                weight: FontWeight.w400,
-                height: 1.1,
-                color: fg,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }
 
 class _IngredientPriceRow extends StatelessWidget {

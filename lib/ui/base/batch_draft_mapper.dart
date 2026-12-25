@@ -1,8 +1,12 @@
 import 'package:recetas/domain/model/batch/models.dart';
 import 'package:recetas/domain/model/catalog/models.dart';
 
-/// Construye un [NewBatchDraft] listo para S22 desde el detalle completo de una versión.
-NewBatchDraft buildBatchDraftFromDetail(RecipeVersionDetail detail) {
+/// Construye un [NewBatchDraft] listo para S22 desde el detalle completo de una
+/// versión; con [planItem], a su tamaño y para sacarlo del plan al hornearlo.
+NewBatchDraft buildBatchDraftFromDetail(
+  RecipeVersionDetail detail, {
+  BakePlanItem? planItem,
+}) {
   return NewBatchDraft(
     productId: detail.product.id,
     productName: detail.product.name,
@@ -10,9 +14,9 @@ NewBatchDraft buildBatchDraftFromDetail(RecipeVersionDetail detail) {
     versionCode: detail.summary.code,
     versionTitle: detail.summary.title,
     batchNumber: detail.nextBatchNumber,
-    multiplier: 1.0,
+    multiplier: planItem?.multiplier ?? 1.0,
     baseYield: detail.summary.expectedYield,
-    expectedUnits: detail.summary.expectedYield,
+    expectedUnits: planItem?.units ?? detail.summary.expectedYield,
     ingredients: detail.ingredients
         .map(
           (i) => DraftIngredientLine(
@@ -29,5 +33,6 @@ NewBatchDraft buildBatchDraftFromDetail(RecipeVersionDetail detail) {
         .toList(),
     stages: detail.stages,
     extraCosts: const [],
+    planItemId: planItem?.id,
   );
 }

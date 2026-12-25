@@ -16,16 +16,21 @@ class QuickPurchaseView extends StackedView<QuickPurchaseViewModel> {
     super.key,
     this.initialSupplyId,
     this.queuedSupplyIds,
+    this.plannedQuantities,
   });
 
   final String? initialSupplyId;
   final List<String>? queuedSupplyIds;
+
+  /// Lo que falta comprar de cada insumo para «Voy a hornear».
+  final Map<String, double>? plannedQuantities;
 
   @override
   void onViewModelReady(QuickPurchaseViewModel viewModel) {
     viewModel.init(
       initialSupplyId: initialSupplyId,
       queuedSupplyIds: queuedSupplyIds,
+      plannedQuantities: plannedQuantities,
     );
   }
 

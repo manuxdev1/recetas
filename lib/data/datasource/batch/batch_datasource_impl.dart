@@ -292,7 +292,8 @@ class BatchImplDt implements BatchDt {
     return created!;
   }
 
-  /// Ingredientes congelados, gastos extra, etapas y descuento de almacén.
+  /// Ingredientes congelados, gastos extra, etapas y descuento de almacén; y lo
+  /// que ya se horneó sale del plan.
   Future<void> _writeBatchIngredientsExtrasStagesAndStock(
     Transaction txn, {
     required NewBatchDraft draft,
@@ -300,6 +301,15 @@ class BatchImplDt implements BatchDt {
     required int nowMs,
     required int defaultStageMinutes,
   }) async {
+    // En la misma transacción: si la tanda no se guarda, sigue en el plan.
+    if (draft.planItemId case final planItemId?) {
+      await txn.delete(
+        'bake_plan_items',
+        where: 'id = ?',
+        whereArgs: [planItemId],
+      );
+    }
+
     for (var i = 0; i < draft.ingredients.length; i++) {
       final ing = draft.ingredients[i];
       await txn.insert('batch_ingredients', {
@@ -612,9 +622,7 @@ class BatchImplDt implements BatchDt {
     // En horno: reponer almacén y borrar (misma lógica que cancelar).
     if (current.statusRaw == 'baking') {
       final cancelled = await cancelBakingBatch(batchId);
-      return cancelled
-          ? DeleteBatchResult.deleted
-          : DeleteBatchResult.notFound;
+      return cancelled ? DeleteBatchResult.deleted : DeleteBatchResult.notFound;
     }
 
     // Completada / QC sin movimientos: borrar sin reponer insumos.
@@ -1441,8 +1449,7 @@ class BatchImplDt implements BatchDt {
       for (final row in ingRows) {
         final sid = row['supply_id'] as String?;
         final recipeUnit = row['unit']! as String;
-        final buyUnit =
-            (row['supply_buy_unit'] as String?) ?? recipeUnit;
+        final buyUnit = (row['supply_buy_unit'] as String?) ?? recipeUnit;
         final qty = (row['quantity']! as num).toDouble();
         final price = (row['frozen_unit_price_cup']! as num).toInt();
         final lineCost = SupplyCostMath.lineCostCup(

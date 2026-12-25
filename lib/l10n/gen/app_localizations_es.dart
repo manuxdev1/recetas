@@ -4882,4 +4882,157 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get permOrderDeniedBody =>
       'Los verás en Inicio cuando abras la app. Puedes activar los avisos luego en Ajustes.';
+
+  @override
+  String get bakePlanTitle => 'Voy a hornear';
+
+  @override
+  String get bakePlanSubtitle => 'Lo que harás y lo que falta comprar';
+
+  @override
+  String bakePlanEntry(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cosas por hornear',
+      one: '1 cosa por hornear',
+      zero: 'Anota lo que harás y te decimos qué comprar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bakePlanEmptyTitle => '¿Qué vas a hornear?';
+
+  @override
+  String get bakePlanEmptyBody =>
+      'Anota lo de los próximos días y te decimos justo lo que te falta comprar.';
+
+  @override
+  String get bakePlanAdd => 'Agregar algo';
+
+  @override
+  String get bakePlanAddCta => 'Agregar';
+
+  @override
+  String bakePlanBatches(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$amount tandas',
+      one: '$amount tanda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bakePlanItemAmount(String batches, int units, String product) {
+    return '$batches · $units $product';
+  }
+
+  @override
+  String bakePlanMissing(int units, String product) {
+    return 'Te falta hornear $units $product';
+  }
+
+  @override
+  String bakePlanMissingFor(String day) {
+    return 'Para tus encargos · $day';
+  }
+
+  @override
+  String bakePlanAddBatches(String batches, int units) {
+    return 'Agregar $batches ($units u)';
+  }
+
+  @override
+  String get bakePlanNoRecipe => 'Ponerle receta';
+
+  @override
+  String bakePlanEdit(String product) {
+    return 'Cambiar $product';
+  }
+
+  @override
+  String get bakePlanVersion => 'Qué versión';
+
+  @override
+  String get bakePlanHowMuch => 'Cuánto';
+
+  @override
+  String get bakePlanMoreHint => '¿Vas a hacer más? Agrégalo otra vez.';
+
+  @override
+  String get bakePlanWhen => 'Para qué día (si quieres)';
+
+  @override
+  String get bakePlanRemove => 'Quitar de la lista';
+
+  @override
+  String bakePlanRemoved(String product) {
+    return 'Quitaste $product';
+  }
+
+  @override
+  String bakePlanToBuy(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Te faltan $count cosas',
+      one: 'Te falta 1 cosa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bakePlanReady => 'Tienes todo';
+
+  @override
+  String bakePlanToReview(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Revisa la medida de $count: no sabemos cuánto falta.',
+      one: 'Revisa la medida de 1: no sabemos cuánto falta.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bakePlanOpenShopping => 'Ver qué comprar';
+
+  @override
+  String get orderPlanCta => 'Planear lo que falta hornear';
+
+  @override
+  String get verDetailDeletePlanned => 'También se quita de «Voy a hornear».';
+
+  @override
+  String get shoppingListPlanSubtitle => 'Lo justo para lo que vas a hornear';
+
+  @override
+  String get shoppingListByMinimum => 'Por el mínimo';
+
+  @override
+  String get shoppingListForPlan => 'Para hornear';
+
+  @override
+  String shoppingListPlanLine(String needed, String unit, String current) {
+    return 'Necesitas $needed $unit · hay $current';
+  }
+
+  @override
+  String get shoppingListPlanEmptyBody =>
+      'Con lo que hay en casa alcanza para todo lo que vas a hornear.';
+
+  @override
+  String get shoppingListCovered => 'Esto ya te alcanza';
+
+  @override
+  String get shoppingListReview => 'revisa la medida';
+
+  @override
+  String shoppingListReviewBody(String amounts, String unit) {
+    return 'La receta pide $amounts y lo compras por $unit. Toca para decir a cuánto equivale.';
+  }
 }

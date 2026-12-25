@@ -2,33 +2,63 @@ import 'dart:async';
 
 import 'package:recetas/app/app.router.dart';
 import 'package:recetas/core/core.dart';
+import 'package:recetas/domain/model/batch/models.dart';
 import 'package:recetas/domain/model/catalog/models.dart';
 import 'package:recetas/domain/model/device/models.dart';
+import 'package:recetas/domain/repository/batch/repositories.dart';
 import 'package:recetas/domain/repository/catalog/repositories.dart';
 import 'package:recetas/domain/repository/device/repositories.dart';
 import 'package:recetas/ui/base/base.dart';
 import 'package:stacked/stacked.dart';
 
-/// ViewModel de S54 "Para comprar": agrupa insumos bajo mínimo y permite
-/// copiar la lista o ir anotando compras en serie en S53.
+/// ViewModel de S54 "Para comprar": lo que está bajo el mínimo o lo que falta
+/// para «Voy a hornear». Permite copiar la lista o ir anotando compras en serie
+/// en S53.
 class ShoppingListViewModel extends BaseViewModel with NavigatorMixin {
   ShoppingListViewModel(
     this._catalogRepository,
     this._notificationsRepository,
+    this._planRepository,
   ) {
-    _catalogSub = _catalogRepository.watchChanges.listen((_) => load());
+    // También avisa cuando cambian los insumos.
+    _planSub = _planRepository.watchChanges.listen((_) => load());
   }
 
   final CatalogRepository _catalogRepository;
   final NotificationsRepository _notificationsRepository;
-  StreamSubscription<void>? _catalogSub;
+  final BakePlanRepository _planRepository;
+  StreamSubscription<void>? _planSub;
 
-  List<ShoppingListItem> _items = const [];
+  List<ShoppingListItem> _belowMinimum = const [];
+  BakePlan? _plan;
+  bool _openedFromPlan = false;
+  bool _wantsPlan = false;
   final Set<String> _selectedIds = <String>{};
   bool _hasLoaded = false;
   bool _hasError = false;
 
-  List<ShoppingListItem> get items => _items;
+  /// Llegó desde el plan: volver atrás ya lo lleva a él.
+  bool get openedFromPlan => _openedFromPlan;
+  int get plannedCount => _plan?.items.length ?? 0;
+
+  /// Muestra lo del plan; sin plan solo existe la lista por el mínimo.
+  bool get showsPlan => _wantsPlan && plannedCount > 0;
+
+  /// Lo que hay que comprar, y por eso se puede marcar.
+  List<ShoppingListItem> get items =>
+      showsPlan ? _plan!.shopping.toBuy : _belowMinimum;
+
+  /// Del plan, lo que no se sabe cuánto falta.
+  List<ShoppingListItem> get toReview =>
+      showsPlan ? _plan!.shopping.toReview : const [];
+
+  /// Del plan, lo que ya alcanza con lo que hay.
+  List<ShoppingListItem> get covered => showsPlan
+      ? _plan!.shopping.supplies
+            .where((s) => s.suggestedBuyQty <= 0 && !s.needsUnitReview)
+            .toList()
+      : const [];
+
   Set<String> get selectedIds => _selectedIds;
   bool get hasLoaded => _hasLoaded;
   @override
@@ -37,8 +67,8 @@ class ShoppingListViewModel extends BaseViewModel with NavigatorMixin {
 
   /// Lo marcado, o todo si no marcó nada: es lo que suma el total.
   Iterable<ShoppingListItem> get _counted => _selectedIds.isEmpty
-      ? _items
-      : _items.where((i) => _selectedIds.contains(i.supplyId));
+      ? items
+      : items.where((i) => _selectedIds.contains(i.supplyId));
 
   int get selectedEstimatedCostCup =>
       _counted.fold<int>(0, (sum, item) => sum + item.estimatedCostCup);
@@ -46,18 +76,31 @@ class ShoppingListViewModel extends BaseViewModel with NavigatorMixin {
   /// Los que no tienen precio y por eso no entran en el total.
   int get unpricedCount => _counted.where((i) => i.unitPriceCup <= 0).length;
 
-  Future<void> init() => load();
+  Future<void> init({bool forPlan = false}) {
+    _openedFromPlan = forPlan;
+    _wantsPlan = forPlan;
+    return load();
+  }
+
+  void showPlan(bool next) {
+    if (_wantsPlan == next) return;
+    _wantsPlan = next;
+    // Lo marcado era de la otra lista, con otras cantidades.
+    _selectedIds.clear();
+    notifyListeners();
+  }
 
   Future<void> load() async {
     _hasError = false;
     notifyListeners();
     try {
-      final loaded = await runBusyFuture(
-        _catalogRepository.getShoppingList(),
+      final (belowMinimum, plan) = await runBusyFuture(
+        (_catalogRepository.getShoppingList(), _planRepository.getPlan()).wait,
         busyObject: 'shopping_list_load',
       );
-      _items = loaded;
-      final availableIds = loaded.map((e) => e.supplyId).toSet();
+      _belowMinimum = belowMinimum;
+      _plan = plan;
+      final availableIds = items.map((e) => e.supplyId).toSet();
       if (!_hasLoaded) {
         // Inicia sin marcar para mostrar tarjetas listas para tachar al tocar.
         _selectedIds.clear();
@@ -83,39 +126,57 @@ class ShoppingListViewModel extends BaseViewModel with NavigatorMixin {
     notifyListeners();
   }
 
-  String buildShareText({required String header, required String locale}) {
-    final source = _selectedIds.isEmpty
-        ? _items
-        : _items.where((i) => _selectedIds.contains(i.supplyId)).toList();
+  /// Lo que se copia: lo marcado, o todo. [review] dice qué hacer con lo que no
+  /// se sabe cuánto falta.
+  String buildShareText({
+    required String header,
+    required String review,
+    required String locale,
+  }) {
+    // Lo del plan es exacto; lo del mínimo es una sugerencia.
+    final about = showsPlan ? '' : '~';
     final buffer = StringBuffer(header);
-    for (final item in source) {
+    for (final item in _counted) {
       final buyStr = QuantityFormat.decimal(
         item.suggestedBuyQty,
         locale: locale,
       );
       buffer.writeln();
-      buffer.write('• ${item.supplyName}: ~$buyStr ${item.buyUnit}');
+      buffer.write('• ${item.supplyName}: $about$buyStr ${item.buyUnit}');
+    }
+    if (_selectedIds.isEmpty) {
+      for (final item in toReview) {
+        buffer.writeln();
+        buffer.write('• ${item.supplyName}: $review');
+      }
     }
     return buffer.toString();
   }
 
   Future<void> startBuyingSelected() async {
-    final queue = _items
-        .where((i) => _selectedIds.contains(i.supplyId))
-        .map((i) => i.supplyId)
-        .toList();
-    if (queue.isEmpty) return;
+    if (_selectedIds.isEmpty) return;
+    final selected = _counted.toList();
+    final queue = [for (final item in selected) item.supplyId];
     await navigationService.navigateToQuickPurchaseView(
       initialSupplyId: queue.first,
       queuedSupplyIds: queue,
+      plannedQuantities: showsPlan
+          ? {for (final item in selected) item.supplyId: item.suggestedBuyQty}
+          : null,
     );
   }
+
+  /// Para que le ponga la equivalencia que falta.
+  void editSupply(String supplyId) =>
+      navigationService.navigateToSupplyEditorView(supplyId: supplyId);
+
+  void openPlan() => navigationService.navigateToBakePlanView();
 
   void goBack() => navigationService.back();
 
   @override
   void dispose() {
-    _catalogSub?.cancel();
+    _planSub?.cancel();
     super.dispose();
   }
 }

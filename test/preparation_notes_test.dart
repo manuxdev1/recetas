@@ -208,7 +208,7 @@ void main() {
     await db.close();
 
     await db.init();
-    expect(await db.db.getVersion(), 8);
+    expect(await db.db.getVersion(), 9);
     for (final MapEntry(:key, :value) in before.entries) {
       expect(await db.db.query(key), value);
     }

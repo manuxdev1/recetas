@@ -31,10 +31,17 @@ class OrderRepositoryImpl implements OrderRepository {
       (await _datasource.fetchOrder(orderId))?.toDomain();
 
   @override
-  Future<OrderNeeds> getNeeds() async => OrderNeeds.calculate(
-    orders: await getPendingOrders(),
-    stockAtHome: await _datasource.fetchHomeStock(),
-  );
+  Future<OrderNeeds> getNeeds({Map<String, int> alsoCovered = const {}}) async {
+    final stock = await _datasource.fetchHomeStock();
+    return OrderNeeds.calculate(
+      orders: await getPendingOrders(),
+      stockAtHome: {
+        ...stock,
+        for (final MapEntry(:key, :value) in alsoCovered.entries)
+          key: (stock[key] ?? 0) + value,
+      },
+    );
+  }
 
   @override
   Future<List<OrderCustomer>> getCustomers() async {

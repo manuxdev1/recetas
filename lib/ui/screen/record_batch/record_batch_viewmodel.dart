@@ -40,8 +40,7 @@ class RecordBatchViewModel extends BaseViewModel with NavigatorMixin {
   int get estimatedUnitCostCup =>
       _goodUnits > 0 ? (_draft.totalCostCup / _goodUnits).round() : 0;
 
-  bool get canSave =>
-      _ready && _goodUnits > 0 && !busy('record_batch_save');
+  bool get canSave => _ready && _goodUnits > 0 && !busy('record_batch_save');
 
   Future<void> init({required NewBatchDraft draft}) async {
     _baseDraft = draft;

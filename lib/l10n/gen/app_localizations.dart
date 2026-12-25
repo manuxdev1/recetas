@@ -7969,6 +7969,210 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Los verás en Inicio cuando abras la app. Puedes activar los avisos luego en Ajustes.'**
   String get permOrderDeniedBody;
+
+  /// No description provided for @bakePlanTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Voy a hornear'**
+  String get bakePlanTitle;
+
+  /// No description provided for @bakePlanSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que harás y lo que falta comprar'**
+  String get bakePlanSubtitle;
+
+  /// No description provided for @bakePlanEntry.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Anota lo que harás y te decimos qué comprar} =1{1 cosa por hornear} other{{count} cosas por hornear}}'**
+  String bakePlanEntry(int count);
+
+  /// No description provided for @bakePlanEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué vas a hornear?'**
+  String get bakePlanEmptyTitle;
+
+  /// No description provided for @bakePlanEmptyBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Anota lo de los próximos días y te decimos justo lo que te falta comprar.'**
+  String get bakePlanEmptyBody;
+
+  /// No description provided for @bakePlanAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar algo'**
+  String get bakePlanAdd;
+
+  /// No description provided for @bakePlanAddCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar'**
+  String get bakePlanAddCta;
+
+  /// No description provided for @bakePlanBatches.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{{amount} tanda} other{{amount} tandas}}'**
+  String bakePlanBatches(int count, String amount);
+
+  /// No description provided for @bakePlanItemAmount.
+  ///
+  /// In es, this message translates to:
+  /// **'{batches} · {units} {product}'**
+  String bakePlanItemAmount(String batches, int units, String product);
+
+  /// No description provided for @bakePlanMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'Te falta hornear {units} {product}'**
+  String bakePlanMissing(int units, String product);
+
+  /// No description provided for @bakePlanMissingFor.
+  ///
+  /// In es, this message translates to:
+  /// **'Para tus encargos · {day}'**
+  String bakePlanMissingFor(String day);
+
+  /// No description provided for @bakePlanAddBatches.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar {batches} ({units} u)'**
+  String bakePlanAddBatches(String batches, int units);
+
+  /// No description provided for @bakePlanNoRecipe.
+  ///
+  /// In es, this message translates to:
+  /// **'Ponerle receta'**
+  String get bakePlanNoRecipe;
+
+  /// No description provided for @bakePlanEdit.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar {product}'**
+  String bakePlanEdit(String product);
+
+  /// No description provided for @bakePlanVersion.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué versión'**
+  String get bakePlanVersion;
+
+  /// No description provided for @bakePlanHowMuch.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuánto'**
+  String get bakePlanHowMuch;
+
+  /// No description provided for @bakePlanMoreHint.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Vas a hacer más? Agrégalo otra vez.'**
+  String get bakePlanMoreHint;
+
+  /// No description provided for @bakePlanWhen.
+  ///
+  /// In es, this message translates to:
+  /// **'Para qué día (si quieres)'**
+  String get bakePlanWhen;
+
+  /// No description provided for @bakePlanRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar de la lista'**
+  String get bakePlanRemove;
+
+  /// No description provided for @bakePlanRemoved.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitaste {product}'**
+  String bakePlanRemoved(String product);
+
+  /// No description provided for @bakePlanToBuy.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Te falta 1 cosa} other{Te faltan {count} cosas}}'**
+  String bakePlanToBuy(int count);
+
+  /// No description provided for @bakePlanReady.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienes todo'**
+  String get bakePlanReady;
+
+  /// No description provided for @bakePlanToReview.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Revisa la medida de 1: no sabemos cuánto falta.} other{Revisa la medida de {count}: no sabemos cuánto falta.}}'**
+  String bakePlanToReview(int count);
+
+  /// No description provided for @bakePlanOpenShopping.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver qué comprar'**
+  String get bakePlanOpenShopping;
+
+  /// No description provided for @orderPlanCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Planear lo que falta hornear'**
+  String get orderPlanCta;
+
+  /// No description provided for @verDetailDeletePlanned.
+  ///
+  /// In es, this message translates to:
+  /// **'También se quita de «Voy a hornear».'**
+  String get verDetailDeletePlanned;
+
+  /// No description provided for @shoppingListPlanSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo justo para lo que vas a hornear'**
+  String get shoppingListPlanSubtitle;
+
+  /// No description provided for @shoppingListByMinimum.
+  ///
+  /// In es, this message translates to:
+  /// **'Por el mínimo'**
+  String get shoppingListByMinimum;
+
+  /// No description provided for @shoppingListForPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Para hornear'**
+  String get shoppingListForPlan;
+
+  /// No description provided for @shoppingListPlanLine.
+  ///
+  /// In es, this message translates to:
+  /// **'Necesitas {needed} {unit} · hay {current}'**
+  String shoppingListPlanLine(String needed, String unit, String current);
+
+  /// No description provided for @shoppingListPlanEmptyBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Con lo que hay en casa alcanza para todo lo que vas a hornear.'**
+  String get shoppingListPlanEmptyBody;
+
+  /// No description provided for @shoppingListCovered.
+  ///
+  /// In es, this message translates to:
+  /// **'Esto ya te alcanza'**
+  String get shoppingListCovered;
+
+  /// No description provided for @shoppingListReview.
+  ///
+  /// In es, this message translates to:
+  /// **'revisa la medida'**
+  String get shoppingListReview;
+
+  /// No description provided for @shoppingListReviewBody.
+  ///
+  /// In es, this message translates to:
+  /// **'La receta pide {amounts} y lo compras por {unit}. Toca para decir a cuánto equivale.'**
+  String shoppingListReviewBody(String amounts, String unit);
 }
 
 class _AppLocalizationsDelegate

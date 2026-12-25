@@ -12,7 +12,7 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
       _customPath = databasePath;
 
   static const String _dbName = 'recetas.db';
-  static const int _dbVersion = 8;
+  static const int _dbVersion = 9;
   static const String _backupSuffix = '.pre_sample';
 
   /// Archivos que acompañan a la base y se mueven con ella al reemplazarla.
@@ -93,6 +93,9 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
     }
     if (oldVersion < 8) {
       await _createV8Changes(database);
+    }
+    if (oldVersion < 9) {
+      await _createV9Changes(database);
     }
   }
 
@@ -323,6 +326,21 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
     await _createV6Changes(database);
     await _createV7Changes(database);
     await _createV8Changes(database);
+    await _createV9Changes(database);
+  }
+
+  /// Incorpora «Voy a hornear». Cada fila es una horneada; borrar la versión de
+  /// la receta también la quita del plan. El día va como en los encargos.
+  Future<void> _createV9Changes(Database database) async {
+    await database.execute('''
+      CREATE TABLE IF NOT EXISTS bake_plan_items (
+        id TEXT PRIMARY KEY,
+        version_id TEXT NOT NULL REFERENCES recipe_versions(id) ON DELETE CASCADE,
+        multiplier REAL NOT NULL,
+        day TEXT,
+        created_at INTEGER NOT NULL
+      )
+    ''');
   }
 
   /// Incorpora los encargos de clientes. Un producto con encargos no se puede
@@ -485,6 +503,7 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
     await db.transaction((txn) async {
       const tables = [
         'dismissed_alerts',
+        'bake_plan_items',
         'order_lines',
         'orders',
         'losses',
@@ -527,6 +546,7 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
       'selling_points',
       'supply_purchases',
       'orders',
+      'bake_plan_items',
     ];
     for (final table in probes) {
       final rows = await database.rawQuery('SELECT 1 FROM $table LIMIT 1');

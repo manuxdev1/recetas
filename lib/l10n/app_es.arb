@@ -2898,5 +2898,107 @@
   "permOrderBody": "Tu encargo ya está guardado. Si quieres, te avisamos la tarde antes de cada entrega.",
   "permOrderStepBody": "Así te llega el recordatorio aunque la app esté cerrada.",
   "permOrderGrantedBody": "Te avisaremos la tarde antes de cada encargo.",
-  "permOrderDeniedBody": "Los verás en Inicio cuando abras la app. Puedes activar los avisos luego en Ajustes."
+  "permOrderDeniedBody": "Los verás en Inicio cuando abras la app. Puedes activar los avisos luego en Ajustes.",
+  "bakePlanTitle": "Voy a hornear",
+  "bakePlanSubtitle": "Lo que harás y lo que falta comprar",
+  "bakePlanEntry": "{count, plural, =0{Anota lo que harás y te decimos qué comprar} =1{1 cosa por hornear} other{{count} cosas por hornear}}",
+  "@bakePlanEntry": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "bakePlanEmptyTitle": "¿Qué vas a hornear?",
+  "bakePlanEmptyBody": "Anota lo de los próximos días y te decimos justo lo que te falta comprar.",
+  "bakePlanAdd": "Agregar algo",
+  "bakePlanAddCta": "Agregar",
+  "bakePlanBatches": "{count, plural, =1{{amount} tanda} other{{amount} tandas}}",
+  "@bakePlanBatches": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "amount": { "type": "String" }
+    }
+  },
+  "bakePlanItemAmount": "{batches} · {units} {product}",
+  "@bakePlanItemAmount": {
+    "placeholders": {
+      "batches": { "type": "String" },
+      "units": { "type": "int" },
+      "product": { "type": "String" }
+    }
+  },
+  "bakePlanMissing": "Te falta hornear {units} {product}",
+  "@bakePlanMissing": {
+    "placeholders": {
+      "units": { "type": "int" },
+      "product": { "type": "String" }
+    }
+  },
+  "bakePlanMissingFor": "Para tus encargos · {day}",
+  "@bakePlanMissingFor": {
+    "placeholders": {
+      "day": { "type": "String" }
+    }
+  },
+  "bakePlanAddBatches": "Agregar {batches} ({units} u)",
+  "@bakePlanAddBatches": {
+    "placeholders": {
+      "batches": { "type": "String" },
+      "units": { "type": "int" }
+    }
+  },
+  "bakePlanNoRecipe": "Ponerle receta",
+  "bakePlanEdit": "Cambiar {product}",
+  "@bakePlanEdit": {
+    "placeholders": {
+      "product": { "type": "String" }
+    }
+  },
+  "bakePlanVersion": "Qué versión",
+  "bakePlanHowMuch": "Cuánto",
+  "bakePlanMoreHint": "¿Vas a hacer más? Agrégalo otra vez.",
+  "bakePlanWhen": "Para qué día (si quieres)",
+  "bakePlanRemove": "Quitar de la lista",
+  "bakePlanRemoved": "Quitaste {product}",
+  "@bakePlanRemoved": {
+    "placeholders": {
+      "product": { "type": "String" }
+    }
+  },
+  "bakePlanToBuy": "{count, plural, =1{Te falta 1 cosa} other{Te faltan {count} cosas}}",
+  "@bakePlanToBuy": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "bakePlanReady": "Tienes todo",
+  "bakePlanToReview": "{count, plural, =1{Revisa la medida de 1: no sabemos cuánto falta.} other{Revisa la medida de {count}: no sabemos cuánto falta.}}",
+  "@bakePlanToReview": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "bakePlanOpenShopping": "Ver qué comprar",
+  "orderPlanCta": "Planear lo que falta hornear",
+  "verDetailDeletePlanned": "También se quita de «Voy a hornear».",
+  "shoppingListPlanSubtitle": "Lo justo para lo que vas a hornear",
+  "shoppingListByMinimum": "Por el mínimo",
+  "shoppingListForPlan": "Para hornear",
+  "shoppingListPlanLine": "Necesitas {needed} {unit} · hay {current}",
+  "@shoppingListPlanLine": {
+    "placeholders": {
+      "needed": { "type": "String" },
+      "unit": { "type": "String" },
+      "current": { "type": "String" }
+    }
+  },
+  "shoppingListPlanEmptyBody": "Con lo que hay en casa alcanza para todo lo que vas a hornear.",
+  "shoppingListCovered": "Esto ya te alcanza",
+  "shoppingListReview": "revisa la medida",
+  "shoppingListReviewBody": "La receta pide {amounts} y lo compras por {unit}. Toca para decir a cuánto equivale.",
+  "@shoppingListReviewBody": {
+    "placeholders": {
+      "amounts": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  }
 }

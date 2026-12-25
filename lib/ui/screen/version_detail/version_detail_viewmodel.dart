@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:recetas/app/app.router.dart';
 import 'package:recetas/domain/model/catalog/models.dart';
+import 'package:recetas/domain/repository/batch/repositories.dart';
 import 'package:recetas/domain/repository/catalog/repositories.dart';
 import 'package:recetas/ui/base/base.dart';
 import 'package:stacked/stacked.dart';
@@ -11,7 +12,11 @@ enum VersionDetailTab { recipe, history }
 
 /// ViewModel de S42 Detalle de versión (costo de hoy, receta e historial).
 class VersionDetailViewModel extends BaseViewModel with NavigatorMixin {
-  VersionDetailViewModel(this._catalogRepository, this._shareRepository) {
+  VersionDetailViewModel(
+    this._catalogRepository,
+    this._shareRepository,
+    this._planRepository,
+  ) {
     _catalogSub = _catalogRepository.watchChanges.listen(
       (_) => unawaited(load()),
     );
@@ -19,6 +24,7 @@ class VersionDetailViewModel extends BaseViewModel with NavigatorMixin {
 
   final CatalogRepository _catalogRepository;
   final RecipeShareRepository _shareRepository;
+  final BakePlanRepository _planRepository;
   StreamSubscription<void>? _catalogSub;
 
   late String _versionId;
@@ -112,6 +118,11 @@ class VersionDetailViewModel extends BaseViewModel with NavigatorMixin {
   void openBatchDetail(String batchId) {
     navigationService.navigateToBatchDetailView(batchId: batchId);
   }
+
+  /// Está en «Voy a hornear» y borrarla la quita de ahí.
+  Future<bool> isPlanned() async => (await _planRepository.getItems()).any(
+    (item) => item.versionId == _versionId,
+  );
 
   /// Borra la versión si no tiene tandas y no es la única del producto.
   /// La UI muestra el snack y luego hace [goBack] si el resultado es `deleted`.

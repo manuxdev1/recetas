@@ -70,7 +70,8 @@ class SupplyBatchCapacity {
   final int estimatedBatches;
 }
 
-/// Renglón sugerido en la lista de compras "Para comprar" (S54).
+/// Renglón de la lista de compras "Para comprar" (S54): por el mínimo o para lo
+/// que se va a hornear.
 class ShoppingListItem {
   const ShoppingListItem({
     required this.supplyId,
@@ -78,6 +79,8 @@ class ShoppingListItem {
     required this.buyUnit,
     required this.currentStock,
     required this.minStock,
+    this.neededQty,
+    this.recipeAmounts = const {},
     required this.suggestedBuyQty,
     required this.unitPriceCup,
     required this.estimatedCostCup,
@@ -89,10 +92,19 @@ class ShoppingListItem {
   final String buyUnit;
   final double currentStock;
   final double minStock;
+
+  /// Lo que piden las recetas del plan; `null` en la lista por el mínimo.
+  final double? neededQty;
+
+  /// Lo que piden las recetas en su propia medida, solo cuando no se sabe pasar
+  /// a [buyUnit]: entonces no hay cantidad ni costo que decir.
+  final Map<String, double> recipeAmounts;
   final double suggestedBuyQty;
   final int unitPriceCup;
   final int estimatedCostCup;
   final bool isCritical;
+
+  bool get needsUnitReview => recipeAmounts.isNotEmpty;
 }
 
 /// Motivo seleccionado al ajustar un conteo físico de almacén (S55).

@@ -1,6 +1,7 @@
 import 'package:recetas/ui/screen/alerts_advice/screens.dart';
 import 'package:recetas/ui/screen/bake_ingredients/screens.dart';
 import 'package:recetas/ui/screen/bake_oven/screens.dart';
+import 'package:recetas/ui/screen/bake_plan/screens.dart';
 import 'package:recetas/ui/screen/bake_select/screens.dart';
 import 'package:recetas/ui/screen/batch_detail/screens.dart';
 import 'package:recetas/ui/screen/batch_events/screens.dart';
@@ -51,6 +52,7 @@ import 'package:stacked/stacked_annotations.dart';
   routes: [
     MaterialRoute(page: WelcomeView, initial: true),
     MaterialRoute(page: ShellView),
+    MaterialRoute(page: BakePlanView),
     MaterialRoute(page: BakeSelectView),
     MaterialRoute(page: BakeIngredientsView),
     MaterialRoute(page: BakeOvenView),

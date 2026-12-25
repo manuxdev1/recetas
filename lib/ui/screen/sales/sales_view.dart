@@ -123,8 +123,12 @@ class SalesView extends StackedView<SalesViewModel> {
                                 ),
                                 Padding(
                                   padding: const EdgeInsets.all(AppSpacing.l16),
-                                  child: _OrdersCard(
-                                    pending: viewModel.pendingOrders,
+                                  child: AppNavCard(
+                                    icon: Symbols.shopping_bag_rounded,
+                                    title: l10n.ordersTitle,
+                                    help: l10n.ordersPending(
+                                      viewModel.pendingOrders,
+                                    ),
                                     onTap: viewModel.openOrders,
                                   ),
                                 ),
@@ -419,8 +423,12 @@ class SalesView extends StackedView<SalesViewModel> {
                                 ),
                               ),
                               verticalSpaceM,
-                              _OrdersCard(
-                                pending: viewModel.pendingOrders,
+                              AppNavCard(
+                                icon: Symbols.shopping_bag_rounded,
+                                title: l10n.ordersTitle,
+                                help: l10n.ordersPending(
+                                  viewModel.pendingOrders,
+                                ),
                                 onTap: viewModel.openOrders,
                               ),
                               verticalSpaceM,
@@ -527,48 +535,6 @@ class SalesView extends StackedView<SalesViewModel> {
   @override
   SalesViewModel viewModelBuilder(BuildContext context) =>
       getIt<SalesViewModel>();
-}
-
-/// Entrada a los encargos, con cuántos faltan por entregar.
-class _OrdersCard extends StatelessWidget {
-  const _OrdersCard({required this.pending, required this.onTap});
-
-  final int pending;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final colors = context.colors;
-    return AppCard(
-      onTap: onTap,
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-      child: Row(
-        children: [
-          AppIcon(
-            Symbols.shopping_bag_rounded,
-            size: 24,
-            color: colors.onSurface,
-          ),
-          horizontalSpaceM,
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l10n.ordersTitle, style: context.text.heading),
-                Text(l10n.ordersPending(pending), style: context.text.help),
-              ],
-            ),
-          ),
-          AppIcon(
-            Symbols.chevron_right_rounded,
-            size: 22,
-            color: colors.onSurfaceVariant,
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 class _CompactActionPill extends StatelessWidget {

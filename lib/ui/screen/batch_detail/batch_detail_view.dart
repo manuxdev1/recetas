@@ -226,10 +226,7 @@ class BatchDetailView extends StackedView<BatchDetailViewModel> {
 
     final newCost = await viewModel.recalculateCost();
     if (!context.mounted || newCost == null) return;
-    final formatted = MoneyFormat.groupInt(
-      newCost,
-      locale: context.localeCode,
-    );
+    final formatted = MoneyFormat.groupInt(newCost, locale: context.localeCode);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(l10n.batchDetailRecalcCostSnack(formatted))),
     );

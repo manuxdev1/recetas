@@ -101,6 +101,20 @@ Future<void> dataLocator({DatabaseFactory? dbFactory, String? dbPath}) async {
     () => OrderRepositoryImpl(getIt<OrderDt>(), getIt<CommerceRepository>()),
   );
 
+  // Voy a hornear: junta recetas, almacén, tandas y encargos
+  getIt.registerLazySingleton<BakePlanDt>(
+    () => BakePlanImplDt(getIt<LocalDatabaseDt>()),
+  );
+  getIt.registerLazySingleton<BakePlanRepository>(
+    () => BakePlanRepositoryImpl(
+      getIt<BakePlanDt>(),
+      getIt<CatalogRepository>(),
+      getIt<OrderRepository>(),
+      getIt<BatchRepository>(),
+    ),
+    dispose: (repo) => repo.dispose(),
+  );
+
   // Dispositivo: notificaciones locales (N1–N3) y multimedia (cámara/micrófono)
   // Cuando se inyecta dbFactory en pruebas de VM, se desactivan plugins nativos.
   final nativePluginsEnabled = dbFactory == null;

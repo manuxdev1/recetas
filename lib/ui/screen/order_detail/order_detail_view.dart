@@ -99,13 +99,13 @@ class OrderDetailView extends StackedView<OrderDetailViewModel> {
   ) async {
     final l10n = context.l10n;
     if (viewModel.shortages.isNotEmpty) {
-      await _showSheet<void>(
+      await showAppSheet<void>(
         context,
         (_) => _ShortageSheet(viewModel: viewModel),
       );
       return;
     }
-    final method = await _showSheet<PaymentMethod>(
+    final method = await showAppSheet<PaymentMethod>(
       context,
       (_) => _DeliverSheet(
         order: order,
@@ -131,39 +131,6 @@ void _showMessage(BuildContext context, String message) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(message)));
-}
-
-/// Hoja inferior con el mismo marco que [showAppConfirmSheet].
-Future<T?> _showSheet<T>(BuildContext context, WidgetBuilder builder) {
-  final animations = context.animations;
-  return showModalBottomSheet<T>(
-    context: context,
-    useSafeArea: true,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
-    barrierColor: context.tokens.scrim,
-    sheetAnimationStyle: AnimationStyle(
-      duration: animations.sheetIn,
-      reverseDuration: animations.sheetOut,
-    ),
-    builder: (sheetContext) => Container(
-      decoration: BoxDecoration(
-        color: sheetContext.colors.surface,
-        borderRadius: AppRadius.sheetBorder,
-        border: Border.all(
-          color: sheetContext.colors.outline,
-          width: sheetContext.tokens.borderWidth,
-        ),
-      ),
-      padding: EdgeInsets.fromLTRB(
-        AppSpacing.l16,
-        AppSpacing.xl20,
-        AppSpacing.l16,
-        MediaQuery.paddingOf(sheetContext).bottom + AppSpacing.l16,
-      ),
-      child: SingleChildScrollView(child: builder(sheetContext)),
-    ),
-  );
 }
 
 class _OrderBody extends StatelessWidget {
@@ -193,6 +160,15 @@ class _OrderBody extends StatelessWidget {
               ],
             ),
           ),
+          if (viewModel.needsBaking) ...[
+            verticalSpaceS,
+            AppButton.secondary(
+              label: l10n.orderPlanCta,
+              icon: Symbols.event_note_rounded,
+              expanded: true,
+              onPressed: viewModel.openBakePlan,
+            ),
+          ],
           verticalSpaceM,
         ],
         AppCard(
@@ -289,7 +265,7 @@ class _OrderBody extends StatelessWidget {
       );
       keepAdvance = confirmed ? false : null;
     } else {
-      keepAdvance = await _showSheet<bool>(
+      keepAdvance = await showAppSheet<bool>(
         context,
         (_) => _CancelAdvanceSheet(advanceCup: order.advanceCup),
       );

@@ -81,20 +81,29 @@ class BatchesView extends StackedView<BatchesViewModel> {
                   child: !viewModel.hasAnyBatches
                       ? SingleChildScrollView(
                           padding: EdgeInsets.only(bottom: navClearance),
-                          child: GuideShowcase(
-                            showcaseKey: GuideKeys.bakeFirstBatch,
-                            title: l10n.guideBakeListTitle,
-                            description: l10n.guideBakeListBody,
-                            targetBorderRadius: AppRadius.cardBorder,
-                            child: AppEmptyState(
-                              icon: Symbols.local_fire_department_rounded,
-                              badgeColor: colors.primary,
-                              title: l10n.emptyBatchesTitle,
-                              description: l10n.emptyBatchesBody,
-                              actionLabel: l10n.emptyBatchesCta,
-                              actionIcon: Symbols.local_fire_department_rounded,
-                              onAction: viewModel.openBakeFlow,
-                            ),
+                          child: Column(
+                            children: [
+                              GuideShowcase(
+                                showcaseKey: GuideKeys.bakeFirstBatch,
+                                title: l10n.guideBakeListTitle,
+                                description: l10n.guideBakeListBody,
+                                targetBorderRadius: AppRadius.cardBorder,
+                                child: AppEmptyState(
+                                  icon: Symbols.local_fire_department_rounded,
+                                  badgeColor: colors.primary,
+                                  title: l10n.emptyBatchesTitle,
+                                  description: l10n.emptyBatchesBody,
+                                  actionLabel: l10n.emptyBatchesCta,
+                                  actionIcon:
+                                      Symbols.local_fire_department_rounded,
+                                  onAction: viewModel.openBakeFlow,
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(AppSpacing.l16),
+                                child: _planCard(context, viewModel),
+                              ),
+                            ],
                           ),
                         )
                       : ListView(
@@ -105,6 +114,8 @@ class BatchesView extends StackedView<BatchesViewModel> {
                             navClearance,
                           ),
                           children: [
+                            _planCard(context, viewModel),
+                            verticalSpaceL,
                             if (viewModel.bakingBatches.isNotEmpty) ...[
                               Text(
                                 l10n.batchesSectionOven,
@@ -295,6 +306,14 @@ class BatchesView extends StackedView<BatchesViewModel> {
       ),
     );
   }
+
+  Widget _planCard(BuildContext context, BatchesViewModel viewModel) =>
+      AppNavCard(
+        icon: Symbols.event_note_rounded,
+        title: context.l10n.bakePlanTitle,
+        help: context.l10n.bakePlanEntry(viewModel.plannedCount),
+        onTap: viewModel.openBakePlan,
+      );
 
   Widget _maybeGuideBatch(
     BuildContext context, {

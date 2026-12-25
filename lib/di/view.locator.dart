@@ -13,6 +13,7 @@ import 'package:recetas/ui/guide/guide.dart';
 import 'package:recetas/ui/screen/alerts_advice/screens.dart';
 import 'package:recetas/ui/screen/bake_ingredients/screens.dart';
 import 'package:recetas/ui/screen/bake_oven/screens.dart';
+import 'package:recetas/ui/screen/bake_plan/screens.dart';
 import 'package:recetas/ui/screen/bake_select/screens.dart';
 import 'package:recetas/ui/screen/batch_detail/screens.dart';
 import 'package:recetas/ui/screen/batch_events/screens.dart';
@@ -118,6 +119,13 @@ void viewLocator() {
       getIt<BatchRepository>(),
       getIt<CommerceRepository>(),
       getIt<OnboardingRepository>(),
+      getIt<BakePlanRepository>(),
+    ),
+  );
+  getIt.registerFactory<BakePlanViewModel>(
+    () => BakePlanViewModel(
+      getIt<BakePlanRepository>(),
+      getIt<CatalogRepository>(),
     ),
   );
   getIt.registerFactory<BakeSelectViewModel>(
@@ -261,6 +269,7 @@ void viewLocator() {
     () => VersionDetailViewModel(
       getIt<CatalogRepository>(),
       getIt<RecipeShareRepository>(),
+      getIt<BakePlanRepository>(),
     ),
   );
   getIt.registerFactory<VersionEditorViewModel>(
@@ -291,6 +300,7 @@ void viewLocator() {
     () => ShoppingListViewModel(
       getIt<CatalogRepository>(),
       getIt<NotificationsRepository>(),
+      getIt<BakePlanRepository>(),
     ),
   );
   getIt.registerFactory<OfferCompareViewModel>(OfferCompareViewModel.new);

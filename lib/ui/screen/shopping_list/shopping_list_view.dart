@@ -9,14 +9,18 @@ import 'package:recetas/ui/theme/theme.dart';
 import 'package:recetas/ui/widgets/widgets.dart';
 import 'package:stacked/stacked.dart';
 
-/// S54: Lista "Para comprar" con insumos por debajo del mínimo, casillas
+/// S54: Lista "Para comprar" con insumos por debajo del mínimo o lo exacto que
+/// falta para «Voy a hornear», casillas
 /// de selección estilo Papel de panadería, estimado en CUP y anotado en serie en S53.
 class ShoppingListView extends StackedView<ShoppingListViewModel> {
-  const ShoppingListView({super.key});
+  const ShoppingListView({super.key, this.forPlan = false});
+
+  /// Abre con lo que falta para «Voy a hornear» en vez de lo del mínimo.
+  final bool forPlan;
 
   @override
   void onViewModelReady(ShoppingListViewModel viewModel) {
-    viewModel.init();
+    viewModel.init(forPlan: forPlan);
   }
 
   @override
@@ -39,9 +43,12 @@ class ShoppingListView extends StackedView<ShoppingListViewModel> {
           children: [
             AppScreenHeader(
               title: l10n.shoppingListTitle,
-              subtitle: l10n.shoppingListSubtitle,
+              subtitle: viewModel.showsPlan
+                  ? l10n.shoppingListPlanSubtitle
+                  : l10n.shoppingListSubtitle,
               onBack: viewModel.goBack,
-              trailing: viewModel.items.isNotEmpty
+              trailing:
+                  viewModel.items.isNotEmpty || viewModel.toReview.isNotEmpty
                   ? AppIconButton(
                       icon: Symbols.share_rounded,
                       semanticLabel: l10n.shoppingListShareTooltip,
@@ -66,73 +73,114 @@ class ShoppingListView extends StackedView<ShoppingListViewModel> {
                   showHeroCard: false,
                   rowCount: 4,
                 ),
-                child: viewModel.items.isEmpty
-                    ? AppEmptyState(
-                        icon: Symbols.check_circle_rounded,
-                        badgeColor: tokens.successContainer,
-                        badgeForegroundColor: tokens.onSuccessContainer,
-                        title: l10n.shoppingListEmptyTitle,
-                        description: l10n.shoppingListEmptyBody,
-                      )
-                    : AppCroissantRefresh(
-                        onRefresh: viewModel.load,
-                        child: ListView(
-                          padding: const EdgeInsets.fromLTRB(
-                            AppSpacing.l16,
-                            AppSpacing.s8,
-                            AppSpacing.l16,
-                            AppSpacing.xxl24,
+                child: AppCroissantRefresh(
+                  onRefresh: viewModel.load,
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.l16,
+                      AppSpacing.s8,
+                      AppSpacing.l16,
+                      AppSpacing.xxl24,
+                    ),
+                    children: [
+                      if (viewModel.plannedCount > 0) ...[
+                        AppSegmentedControl<bool>(
+                          expanded: true,
+                          options: [
+                            AppChipOption(
+                              value: false,
+                              label: l10n.shoppingListByMinimum,
+                            ),
+                            AppChipOption(
+                              value: true,
+                              label: l10n.shoppingListForPlan,
+                            ),
+                          ],
+                          selected: viewModel.showsPlan,
+                          onChanged: viewModel.showPlan,
+                        ),
+                        verticalSpaceM,
+                      ],
+                      if (viewModel.items.isEmpty && viewModel.toReview.isEmpty)
+                        AppEmptyState(
+                          icon: Symbols.check_circle_rounded,
+                          badgeColor: tokens.successContainer,
+                          badgeForegroundColor: tokens.onSuccessContainer,
+                          title: viewModel.showsPlan
+                              ? l10n.bakePlanReady
+                              : l10n.shoppingListEmptyTitle,
+                          description: viewModel.showsPlan
+                              ? l10n.shoppingListPlanEmptyBody
+                              : l10n.shoppingListEmptyBody,
+                        ),
+                      for (var i = 0; i < viewModel.items.length; i++) ...[
+                        if (i > 0) verticalSpace(10),
+                        _ShoppingRowCard(
+                          item: viewModel.items[i],
+                          selected: viewModel.isSelected(
+                            viewModel.items[i].supplyId,
                           ),
-                          children: [
-                            for (
-                              var i = 0;
-                              i < viewModel.items.length;
-                              i++
-                            ) ...[
-                              if (i > 0) verticalSpace(10),
-                              _ShoppingRowCard(
-                                item: viewModel.items[i],
-                                selected: viewModel.isSelected(
-                                  viewModel.items[i].supplyId,
-                                ),
-                                locale: locale,
-                                onTap: () => viewModel.toggleItem(
-                                  viewModel.items[i].supplyId,
+                          locale: locale,
+                          onTap: () =>
+                              viewModel.toggleItem(viewModel.items[i].supplyId),
+                        ),
+                      ],
+                      for (final item in viewModel.toReview) ...[
+                        verticalSpace(10),
+                        _ReviewCard(
+                          item: item,
+                          onTap: () => viewModel.editSupply(item.supplyId),
+                        ),
+                      ],
+                      if (viewModel.covered.isNotEmpty) ...[
+                        verticalSpaceL,
+                        _CoveredCard(items: viewModel.covered),
+                      ],
+                      // El consejo habla de la cantidad sugerida.
+                      if (!viewModel.showsPlan &&
+                          viewModel.items.isNotEmpty) ...[
+                        verticalSpace(10),
+                        AppCard(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 10,
+                          ),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              AppIcon(
+                                Symbols.lightbulb_rounded,
+                                size: 22,
+                                color: colors.onSurface,
+                              ),
+                              horizontalSpace(10),
+                              Expanded(
+                                child: Text(
+                                  l10n.shoppingListTipBody,
+                                  style: AppTextStyles.style(
+                                    size: 13,
+                                    weight: FontWeight.w400,
+                                    height: 1.4,
+                                    color: colors.onSurface,
+                                  ),
                                 ),
                               ),
                             ],
-                            verticalSpace(10),
-                            AppCard(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 14,
-                                vertical: 10,
-                              ),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  AppIcon(
-                                    Symbols.lightbulb_rounded,
-                                    size: 22,
-                                    color: colors.onSurface,
-                                  ),
-                                  horizontalSpace(10),
-                                  Expanded(
-                                    child: Text(
-                                      l10n.shoppingListTipBody,
-                                      style: AppTextStyles.style(
-                                        size: 13,
-                                        weight: FontWeight.w400,
-                                        height: 1.4,
-                                        color: colors.onSurface,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
+                          ),
                         ),
-                      ),
+                      ],
+                      if (!viewModel.openedFromPlan) ...[
+                        verticalSpaceM,
+                        AppNavCard(
+                          icon: Symbols.event_note_rounded,
+                          title: l10n.bakePlanTitle,
+                          help: l10n.bakePlanEntry(viewModel.plannedCount),
+                          onTap: viewModel.openPlan,
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
               ),
             ),
             if (viewModel.items.isNotEmpty)
@@ -226,6 +274,7 @@ class ShoppingListView extends StackedView<ShoppingListViewModel> {
     final l10n = context.l10n;
     final text = viewModel.buildShareText(
       header: l10n.shoppingListShareHeader,
+      review: l10n.shoppingListReview,
       locale: context.localeCode,
     );
     await Clipboard.setData(ClipboardData(text: text));
@@ -257,6 +306,7 @@ class _ShoppingRowCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final colors = context.colors;
+    final needed = item.neededQty;
 
     final currentStr = QuantityFormat.decimal(
       item.currentStock,
@@ -319,11 +369,17 @@ class _ShoppingRowCard extends StatelessWidget {
                     ),
                     verticalSpace(2),
                     Text(
-                      l10n.shoppingListNeedLine(
-                        currentStr,
-                        item.buyUnit,
-                        minStr,
-                      ),
+                      needed == null
+                          ? l10n.shoppingListNeedLine(
+                              currentStr,
+                              item.buyUnit,
+                              minStr,
+                            )
+                          : l10n.shoppingListPlanLine(
+                              QuantityFormat.decimal(needed, locale: locale),
+                              item.buyUnit,
+                              currentStr,
+                            ),
                       style: AppTextStyles.style(
                         size: 12,
                         weight: FontWeight.w400,
@@ -364,6 +420,66 @@ class _ShoppingRowCard extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Un insumo del plan que la receta pide en una medida que no se sabe pasar a
+/// la de compra.
+class _ReviewCard extends StatelessWidget {
+  const _ReviewCard({required this.item, required this.onTap});
+
+  final ShoppingListItem item;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = context.colors;
+    final amounts = [
+      for (final MapEntry(key: unit, value: quantity)
+          in item.recipeAmounts.entries)
+        '${QuantityFormat.decimal(quantity, locale: context.localeCode)} $unit',
+    ].join(' + ');
+    return AppNavCard(
+      icon: Symbols.straighten_rounded,
+      title: '${item.supplyName} · ${l10n.shoppingListReview}',
+      help: l10n.shoppingListReviewBody(amounts, item.buyUnit),
+      onTap: onTap,
+      backgroundColor: colors.secondaryContainer,
+    );
+  }
+}
+
+/// Lo del plan que ya alcanza con lo que hay en casa.
+class _CoveredCard extends StatelessWidget {
+  const _CoveredCard({required this.items});
+
+  final List<ShoppingListItem> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final locale = context.localeCode;
+    return AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.shoppingListCovered, style: context.text.heading),
+          for (final item in items) ...[
+            verticalSpaceS,
+            Text(item.supplyName, style: context.text.body),
+            Text(
+              l10n.shoppingListPlanLine(
+                QuantityFormat.decimal(item.neededQty ?? 0, locale: locale),
+                item.buyUnit,
+                QuantityFormat.decimal(item.currentStock, locale: locale),
+              ),
+              style: context.text.help,
+            ),
+          ],
+        ],
       ),
     );
   }

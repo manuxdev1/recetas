@@ -55,8 +55,11 @@ class OrderDetailViewModel extends BaseViewModel with NavigatorMixin {
         ),
   ];
 
+  /// Algo no está ni en casa libre de otros encargos.
+  bool get needsBaking => _coverage.any((l) => l.toBake > 0);
+
   /// Entregarlo ahora deja corto a un encargo anterior.
-  bool get usesPromisedUnits => _coverage.any((l) => l.toBake > 0);
+  bool get usesPromisedUnits => needsBaking;
 
   Future<void> init(String orderId) {
     _orderId = orderId;
@@ -125,6 +128,8 @@ class OrderDetailViewModel extends BaseViewModel with NavigatorMixin {
       draft: buildBatchDraftFromDetail(detail),
     );
   }
+
+  void openBakePlan() => navigationService.navigateToBakePlanView();
 
   void goBack() => navigationService.back();
 

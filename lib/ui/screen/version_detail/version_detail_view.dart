@@ -197,10 +197,14 @@ class VersionDetailView extends StackedView<VersionDetailViewModel> {
     VersionDetailViewModel viewModel,
   ) async {
     final l10n = context.l10n;
+    final planned = await viewModel.isPlanned();
+    if (!context.mounted) return;
     final confirmed = await showAppConfirmSheet(
       context,
       title: l10n.verDetailDeleteConfirmTitle,
-      message: l10n.verDetailDeleteConfirmBody,
+      message: planned
+          ? '${l10n.verDetailDeleteConfirmBody} ${l10n.verDetailDeletePlanned}'
+          : l10n.verDetailDeleteConfirmBody,
       cancelLabel: l10n.verDetailDeleteKeep,
       confirmLabel: l10n.verDetailDeleteConfirm,
       destructive: true,

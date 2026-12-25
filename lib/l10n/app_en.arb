@@ -1398,5 +1398,107 @@
   "permOrderBody": "Your order is saved. If you like, we'll remind you the evening before each delivery.",
   "permOrderStepBody": "That way the reminder arrives even with the app closed.",
   "permOrderGrantedBody": "We'll remind you the evening before each order.",
-  "permOrderDeniedBody": "You'll see them on Home when you open the app. You can turn alerts on later in Settings."
+  "permOrderDeniedBody": "You'll see them on Home when you open the app. You can turn alerts on later in Settings.",
+  "bakePlanTitle": "Baking plan",
+  "bakePlanSubtitle": "What you'll bake and what to buy",
+  "bakePlanEntry": "{count, plural, =0{Write down what you'll bake and we'll tell you what to buy} =1{1 thing to bake} other{{count} things to bake}}",
+  "@bakePlanEntry": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "bakePlanEmptyTitle": "What will you bake?",
+  "bakePlanEmptyBody": "Write down the next few days and we'll tell you exactly what to buy.",
+  "bakePlanAdd": "Add something",
+  "bakePlanAddCta": "Add",
+  "bakePlanBatches": "{count, plural, =1{{amount} batch} other{{amount} batches}}",
+  "@bakePlanBatches": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "amount": { "type": "String" }
+    }
+  },
+  "bakePlanItemAmount": "{batches} · {units} {product}",
+  "@bakePlanItemAmount": {
+    "placeholders": {
+      "batches": { "type": "String" },
+      "units": { "type": "int" },
+      "product": { "type": "String" }
+    }
+  },
+  "bakePlanMissing": "You still need to bake {units} {product}",
+  "@bakePlanMissing": {
+    "placeholders": {
+      "units": { "type": "int" },
+      "product": { "type": "String" }
+    }
+  },
+  "bakePlanMissingFor": "For your orders · {day}",
+  "@bakePlanMissingFor": {
+    "placeholders": {
+      "day": { "type": "String" }
+    }
+  },
+  "bakePlanAddBatches": "Add {batches} ({units} u)",
+  "@bakePlanAddBatches": {
+    "placeholders": {
+      "batches": { "type": "String" },
+      "units": { "type": "int" }
+    }
+  },
+  "bakePlanNoRecipe": "Add a recipe",
+  "bakePlanEdit": "Change {product}",
+  "@bakePlanEdit": {
+    "placeholders": {
+      "product": { "type": "String" }
+    }
+  },
+  "bakePlanVersion": "Which version",
+  "bakePlanHowMuch": "How much",
+  "bakePlanMoreHint": "Making more? Add it again.",
+  "bakePlanWhen": "For which day (optional)",
+  "bakePlanRemove": "Remove from the list",
+  "bakePlanRemoved": "Removed {product}",
+  "@bakePlanRemoved": {
+    "placeholders": {
+      "product": { "type": "String" }
+    }
+  },
+  "bakePlanToBuy": "{count, plural, =1{1 thing missing} other{{count} things missing}}",
+  "@bakePlanToBuy": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "bakePlanReady": "You have everything",
+  "bakePlanToReview": "{count, plural, =1{Check the unit of 1: we can't tell how much is missing.} other{Check the unit of {count}: we can't tell how much is missing.}}",
+  "@bakePlanToReview": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "bakePlanOpenShopping": "See what to buy",
+  "orderPlanCta": "Plan what's left to bake",
+  "verDetailDeletePlanned": "It is also removed from your baking plan.",
+  "shoppingListPlanSubtitle": "Just what your baking plan needs",
+  "shoppingListByMinimum": "By minimum",
+  "shoppingListForPlan": "For baking",
+  "shoppingListPlanLine": "You need {needed} {unit} · {current} at home",
+  "@shoppingListPlanLine": {
+    "placeholders": {
+      "needed": { "type": "String" },
+      "unit": { "type": "String" },
+      "current": { "type": "String" }
+    }
+  },
+  "shoppingListPlanEmptyBody": "What you have at home covers everything you plan to bake.",
+  "shoppingListCovered": "You already have enough",
+  "shoppingListReview": "check the unit",
+  "shoppingListReviewBody": "The recipe asks for {amounts} and you buy it by {unit}. Tap to set how they convert.",
+  "@shoppingListReviewBody": {
+    "placeholders": {
+      "amounts": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  }
 }

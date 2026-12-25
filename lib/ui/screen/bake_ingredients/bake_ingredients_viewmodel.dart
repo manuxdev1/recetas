@@ -24,8 +24,6 @@ class BakeIngredientsViewModel extends BaseViewModel with NavigatorMixin {
   List<BatchStockPreviewLine> get shortageLines =>
       _stockPreview.where((e) => e.hasShortage).toList();
 
-  static const List<double> multiplierOptions = [0.5, 1.0, 1.5, 2.0];
-
   Future<void> init({
     required NewBatchDraft draft,
     int? previousBatchNumber,
@@ -53,8 +51,10 @@ class BakeIngredientsViewModel extends BaseViewModel with NavigatorMixin {
 
   Future<void> setMultiplier(double mult) async {
     if (_draft.multiplier == mult) return;
-    final scaledUnits = (_draft.baseYield * mult).round().clamp(1, 9999);
-    _draft = _draft.copyWith(multiplier: mult, expectedUnits: scaledUnits);
+    _draft = _draft.copyWith(
+      multiplier: mult,
+      expectedUnits: BakeScale.unitsFor(_draft.baseYield, mult),
+    );
     await _refreshStockPreview();
     notifyListeners();
   }

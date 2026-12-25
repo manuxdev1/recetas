@@ -60,6 +60,7 @@ class NewBatchDraft {
     required this.ingredients,
     required this.stages,
     this.extraCosts = const [],
+    this.planItemId,
   });
 
   final String productId;
@@ -74,6 +75,10 @@ class NewBatchDraft {
   final List<DraftIngredientLine> ingredients;
   final List<RecipeStage> stages;
   final List<BatchExtraCost> extraCosts;
+
+  /// Lo que se está horneando de «Voy a hornear»; sale del plan al guardarse la
+  /// tanda, no antes.
+  final String? planItemId;
 
   int get ingredientsCostCup => ingredients.fold<int>(
     0,
@@ -114,6 +119,7 @@ class NewBatchDraft {
       ingredients: ingredients ?? this.ingredients,
       stages: stages ?? this.stages,
       extraCosts: extraCosts ?? this.extraCosts,
+      planItemId: planItemId,
     );
   }
 }
