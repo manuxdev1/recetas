@@ -1,4 +1,5 @@
 export 'package:recetas/domain/model/catalog/cost_calculator.dart';
+export 'package:recetas/domain/model/catalog/package_offer.dart';
 export 'package:recetas/domain/model/catalog/product.dart';
 export 'package:recetas/domain/model/catalog/recipe_book_models.dart';
 export 'package:recetas/domain/model/catalog/recipe_version.dart';
