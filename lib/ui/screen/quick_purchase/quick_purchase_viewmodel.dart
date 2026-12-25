@@ -18,6 +18,7 @@ class QuickPurchaseViewModel extends BaseViewModel with NavigatorMixin {
   final NotificationsRepository _notificationsRepository;
 
   List<Supply> _supplies = const [];
+  Map<String, Map<String, double>> _conversionsBySupply = const {};
   String? _selectedSupplyId;
   List<String> _queue = const [];
   int _queueIndex = 0;
@@ -51,6 +52,17 @@ class QuickPurchaseViewModel extends BaseViewModel with NavigatorMixin {
   /// Stock total proyectado en almacén tras guardar esta compra.
   double get previewNewStock =>
       (selectedSupply?.stockQuantity ?? 0.0) + _quantity;
+
+  /// Equivalencias propias del insumo elegido.
+  Map<String, double> get selectedConversions =>
+      _conversionsBySupply[selectedSupply?.id] ?? const {};
+
+  /// Indica si un envase se puede pasar a la unidad del insumo elegido.
+  bool get canUsePackage {
+    final sup = selectedSupply;
+    return sup != null &&
+        PackageOffer.unitsFor(sup.buyUnit, selectedConversions).isNotEmpty;
+  }
 
   Supply? get selectedSupply {
     for (final s in _supplies) {
@@ -86,6 +98,9 @@ class QuickPurchaseViewModel extends BaseViewModel with NavigatorMixin {
       _catalogRepository.getAllSupplies(),
       busyObject: 'purchase_load',
     );
+    _conversionsBySupply = await _catalogRepository.getConversionsBySupplyIds([
+      for (final s in _supplies) s.id,
+    ]);
     final rate = await _catalogRepository.getLatestUsdRate();
     _usdRate = rate?.rateCupPerUsd ?? 980;
 
@@ -139,6 +154,20 @@ class QuickPurchaseViewModel extends BaseViewModel with NavigatorMixin {
     notifyListeners();
   }
 
+  /// Fija cantidad y total de una compra por envases en un solo paso. La
+  /// cantidad no se redondea: 355 ml son 0,355 L y no 0,36.
+  Future<void> applyPackage(PackageOffer offer) async {
+    final sup = selectedSupply;
+    if (sup == null || !offer.isComplete) return;
+    final quantity = offer.quantityIn(sup.buyUnit, selectedConversions);
+    if (quantity == null) return;
+    _quantity = quantity;
+    _totalPaidCup = offer.totalCup;
+    _showSavedStamp = false;
+    await _refreshImpact();
+    notifyListeners();
+  }
+
   Future<void> stepQuantity(int direction) =>
       setQuantity(_quantity + direction * quantityStep);
 
@@ -174,6 +203,7 @@ class QuickPurchaseViewModel extends BaseViewModel with NavigatorMixin {
     required String name,
     required String buyUnit,
     required int initialPriceCup,
+    PackageOffer? package,
   }) async {
     final created = await runBusyFuture(
       _catalogRepository.createSupply(
@@ -185,6 +215,7 @@ class QuickPurchaseViewModel extends BaseViewModel with NavigatorMixin {
     );
     _showSavedStamp = false;
     await load(initialSupplyId: created.id);
+    if (package != null) await applyPackage(package);
   }
 
   Future<RecordedSupplyPurchase?> savePurchase() async {

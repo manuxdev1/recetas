@@ -859,6 +859,60 @@
     }
   },
 
+  "packageCalcCta": "Sacar la cuenta por envase",
+  "packageCalcTitle": "Precio por envase",
+  "packageCountLabel": "¿Cuántos son?",
+  "packageCountHint": "Pomos, paquetes, cajas…",
+  "packageContentLabel": "¿Cuánto trae cada uno?",
+  "packageTotalLabel": "¿Cuánto cuestan todos juntos?",
+  "packageTotalHint": "El precio de todo, no el de uno solo",
+  "packageResultPrice": "Sale a {price} CUP por {unit}",
+  "@packageResultPrice": {
+    "placeholders": {
+      "price": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "packageResultContent": "{qty} {unit} en total",
+  "@packageResultContent": {
+    "placeholders": {
+      "qty": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "packageResultEmpty": "Llena los datos y te digo a cómo sale.",
+  "packageRoundingWarning": "Se guardará como {price} CUP por {unit}, sin decimales, así que el costo no será exacto.",
+  "@packageRoundingWarning": {
+    "placeholders": {
+      "price": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "packageApplyCta": "Usar este precio",
+  "offerCompareTitle": "Comparar ofertas",
+  "offerCompareName": "Oferta {letter}",
+  "@offerCompareName": {
+    "placeholders": {
+      "letter": { "type": "String" }
+    }
+  },
+  "offerCompareWinner": "Te conviene la oferta {letter}",
+  "@offerCompareWinner": {
+    "placeholders": {
+      "letter": { "type": "String" }
+    }
+  },
+  "offerCompareCheaper": "Cada {unit} te sale {pct}% más barato",
+  "@offerCompareCheaper": {
+    "placeholders": {
+      "unit": { "type": "String" },
+      "pct": { "type": "int" }
+    }
+  },
+  "offerCompareTie": "Las dos salen casi igual",
+  "offerCompareEmpty": "Llena las dos ofertas y te digo cuál conviene.",
+  "offerCompareIncompatible": "Estas ofertas no se miden igual. Usa ml o L en las dos, o g, kg, lb u oz en las dos.",
+
   "salesPeriodToday": "Hoy",
   "salesPeriodWeek": "Semana",
   "salesReceivedToday": "Me entró hoy",

@@ -225,6 +225,15 @@ class QuickPurchaseView extends StackedView<QuickPurchaseViewModel> {
                           ),
                         ),
                       ),
+                      if (viewModel.canUsePackage) ...[
+                        verticalSpaceS,
+                        AppDashedButton(
+                          label: l10n.packageCalcCta,
+                          icon: Symbols.calculate_rounded,
+                          onTap: () =>
+                              _openPackagePrice(context, viewModel, supply),
+                        ),
+                      ],
                       verticalSpaceS,
                       // Banner verde con la proyección en vivo de entrada al almacén.
                       Container(
@@ -352,8 +361,23 @@ class QuickPurchaseView extends StackedView<QuickPurchaseViewModel> {
         name: created.name,
         buyUnit: created.buyUnit,
         initialPriceCup: created.initialPriceCup,
+        package: created.package,
       );
     }
+  }
+
+  Future<void> _openPackagePrice(
+    BuildContext context,
+    QuickPurchaseViewModel viewModel,
+    Supply supply,
+  ) async {
+    final offer = await showPackagePriceSheet(
+      context,
+      buyUnit: supply.buyUnit,
+      customConversions: viewModel.selectedConversions,
+      usdRate: viewModel.usdRate,
+    );
+    if (offer != null) await viewModel.applyPackage(offer);
   }
 
   Future<void> _openQuantityKeypad(

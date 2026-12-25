@@ -25,6 +25,12 @@ abstract final class QuantityFormat {
     return raw.replaceAll('.', sep);
   }
 
+  /// Formatea un precio por unidad: con decimales solo si es menor que 100,
+  /// donde redondear a CUP enteros escondería la diferencia.
+  static String unitPrice(double value, {String locale = 'es'}) => value < 100
+      ? decimal(value, locale: locale)
+      : MoneyFormat.groupInt(value.round(), locale: locale);
+
   /// Formatea cantidad decimal con unidad (`1,25 lb` o `6 taza`).
   static String quantityWithUnit(
     double value,

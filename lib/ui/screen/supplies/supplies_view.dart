@@ -103,14 +103,24 @@ class SuppliesView extends StackedView<SuppliesViewModel> {
                     child: !viewModel.hasSupplies
                         ? SingleChildScrollView(
                             padding: EdgeInsets.only(bottom: navClearance),
-                            child: AppEmptyState(
-                              icon: Symbols.inventory_2_rounded,
-                              badgeColor: colors.primary,
-                              title: l10n.emptySuppliesTitle,
-                              description: l10n.emptySuppliesBody,
-                              actionLabel: l10n.emptySuppliesCta,
-                              actionIcon: Symbols.shopping_basket_rounded,
-                              onAction: () => viewModel.openSupplyEditor(),
+                            child: Column(
+                              children: [
+                                AppEmptyState(
+                                  icon: Symbols.inventory_2_rounded,
+                                  badgeColor: colors.primary,
+                                  title: l10n.emptySuppliesTitle,
+                                  description: l10n.emptySuppliesBody,
+                                  actionLabel: l10n.emptySuppliesCta,
+                                  actionIcon: Symbols.shopping_basket_rounded,
+                                  onAction: () => viewModel.openSupplyEditor(),
+                                ),
+                                AppDashedButton(
+                                  label: l10n.offerCompareTitle,
+                                  icon: Symbols.compare_arrows_rounded,
+                                  expanded: false,
+                                  onTap: viewModel.openOfferCompare,
+                                ),
+                              ],
                             ),
                           )
                         : ListView(
@@ -291,6 +301,13 @@ class SuppliesView extends StackedView<SuppliesViewModel> {
                                 label: l10n.suppliesAddNew,
                                 minHeight: AppSpacing.buttonHeight52,
                                 onTap: () => viewModel.openSupplyEditor(),
+                              ),
+                              verticalSpaceS,
+                              AppDashedButton(
+                                label: l10n.offerCompareTitle,
+                                icon: Symbols.compare_arrows_rounded,
+                                minHeight: AppSpacing.buttonHeight52,
+                                onTap: viewModel.openOfferCompare,
                               ),
                             ],
                           ),

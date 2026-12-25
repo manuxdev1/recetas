@@ -2749,6 +2749,120 @@ abstract class AppLocalizations {
   /// **'Precio por {unit}'**
   String supplyNewPriceLabel(String unit);
 
+  /// No description provided for @packageCalcCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Sacar la cuenta por envase'**
+  String get packageCalcCta;
+
+  /// No description provided for @packageCalcTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio por envase'**
+  String get packageCalcTitle;
+
+  /// No description provided for @packageCountLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuántos son?'**
+  String get packageCountLabel;
+
+  /// No description provided for @packageCountHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Pomos, paquetes, cajas…'**
+  String get packageCountHint;
+
+  /// No description provided for @packageContentLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuánto trae cada uno?'**
+  String get packageContentLabel;
+
+  /// No description provided for @packageTotalLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuánto cuestan todos juntos?'**
+  String get packageTotalLabel;
+
+  /// No description provided for @packageTotalHint.
+  ///
+  /// In es, this message translates to:
+  /// **'El precio de todo, no el de uno solo'**
+  String get packageTotalHint;
+
+  /// No description provided for @packageResultPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Sale a {price} CUP por {unit}'**
+  String packageResultPrice(String price, String unit);
+
+  /// No description provided for @packageResultContent.
+  ///
+  /// In es, this message translates to:
+  /// **'{qty} {unit} en total'**
+  String packageResultContent(String qty, String unit);
+
+  /// No description provided for @packageResultEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Llena los datos y te digo a cómo sale.'**
+  String get packageResultEmpty;
+
+  /// No description provided for @packageRoundingWarning.
+  ///
+  /// In es, this message translates to:
+  /// **'Se guardará como {price} CUP por {unit}, sin decimales, así que el costo no será exacto.'**
+  String packageRoundingWarning(String price, String unit);
+
+  /// No description provided for @packageApplyCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar este precio'**
+  String get packageApplyCta;
+
+  /// No description provided for @offerCompareTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Comparar ofertas'**
+  String get offerCompareTitle;
+
+  /// No description provided for @offerCompareName.
+  ///
+  /// In es, this message translates to:
+  /// **'Oferta {letter}'**
+  String offerCompareName(String letter);
+
+  /// No description provided for @offerCompareWinner.
+  ///
+  /// In es, this message translates to:
+  /// **'Te conviene la oferta {letter}'**
+  String offerCompareWinner(String letter);
+
+  /// No description provided for @offerCompareCheaper.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada {unit} te sale {pct}% más barato'**
+  String offerCompareCheaper(String unit, int pct);
+
+  /// No description provided for @offerCompareTie.
+  ///
+  /// In es, this message translates to:
+  /// **'Las dos salen casi igual'**
+  String get offerCompareTie;
+
+  /// No description provided for @offerCompareEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Llena las dos ofertas y te digo cuál conviene.'**
+  String get offerCompareEmpty;
+
+  /// No description provided for @offerCompareIncompatible.
+  ///
+  /// In es, this message translates to:
+  /// **'Estas ofertas no se miden igual. Usa ml o L en las dos, o g, kg, lb u oz en las dos.'**
+  String get offerCompareIncompatible;
+
   /// No description provided for @salesPeriodToday.
   ///
   /// In es, this message translates to:

@@ -77,10 +77,7 @@ class SupplyEditorViewModel extends BaseViewModel with NavigatorMixin {
       );
       // factor == 1.0 con unidades distintas ⇒ par desconocido.
       if (factor == 1.0) continue;
-      out.add((
-        recipeUnit: unit,
-        costCup: (_priceCup * factor).round(),
-      ));
+      out.add((recipeUnit: unit, costCup: (_priceCup * factor).round()));
     }
     return out;
   }
@@ -128,6 +125,27 @@ class SupplyEditorViewModel extends BaseViewModel with NavigatorMixin {
 
   void setPriceCup(int next) {
     _priceCup = next < 0 ? 0 : next;
+    notifyListeners();
+  }
+
+  /// Equivalencias del formulario como mapa unidad → cantidad por unidad de compra.
+  Map<String, double> get conversionMap => {
+    for (final c in _conversions) c.recipeUnit: c.unitsPerBuyUnit,
+  };
+
+  /// Al editar solo se ofrece si hay forma de pasar un envase a la unidad del
+  /// insumo; uno nuevo toma la unidad que resulte de la cuenta.
+  bool get canUsePackage =>
+      !isEditing || PackageOffer.unitsFor(_buyUnit, conversionMap).isNotEmpty;
+
+  /// Aplica la cuenta por envase. Un insumo existente conserva su unidad porque
+  /// su almacén y su historial ya están expresados en ella.
+  void applyPackage(PackageOffer offer) {
+    final unit = isEditing ? _buyUnit : offer.storageUnit;
+    final price = offer.roundedPricePer(unit, isEditing ? conversionMap : {});
+    if (price == null || price <= 0) return;
+    _buyUnit = unit;
+    _priceCup = price;
     notifyListeners();
   }
 

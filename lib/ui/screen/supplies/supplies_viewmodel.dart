@@ -183,6 +183,10 @@ class SuppliesViewModel extends BaseViewModel with NavigatorMixin {
     navigationService.navigateToSupplyEditorView(supplyId: supplyId);
   }
 
+  void openOfferCompare() {
+    navigationService.navigateToOfferCompareView();
+  }
+
   void openShoppingList() {
     navigationService.navigateToShoppingListView();
   }

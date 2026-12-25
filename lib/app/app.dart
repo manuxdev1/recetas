@@ -11,6 +11,7 @@ import 'package:recetas/ui/screen/guide_hub/screens.dart';
 import 'package:recetas/ui/screen/loss/screens.dart';
 import 'package:recetas/ui/screen/mixed_sale/screens.dart';
 import 'package:recetas/ui/screen/notification_permission/screens.dart';
+import 'package:recetas/ui/screen/offer_compare/screens.dart';
 import 'package:recetas/ui/screen/oven_timer/screens.dart';
 import 'package:recetas/ui/screen/place_detail/screens.dart';
 import 'package:recetas/ui/screen/place_editor/screens.dart';
@@ -75,6 +76,7 @@ import 'package:stacked/stacked_annotations.dart';
     MaterialRoute(page: SupplyDetailView),
     MaterialRoute(page: SupplyEditorView),
     MaterialRoute(page: ShoppingListView),
+    MaterialRoute(page: OfferCompareView),
     MaterialRoute(page: StockCountView),
     MaterialRoute(page: PlacesView),
     MaterialRoute(page: PlaceEditorView),

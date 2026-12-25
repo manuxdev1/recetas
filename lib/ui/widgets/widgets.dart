@@ -26,6 +26,8 @@ export 'package:recetas/ui/widgets/new_supply_sheet.dart';
 export 'package:recetas/ui/widgets/numeric_keypad.dart';
 export 'package:recetas/ui/widgets/oven_conic_ring.dart';
 export 'package:recetas/ui/widgets/oven_status_pill.dart';
+export 'package:recetas/ui/widgets/package_offer_fields.dart';
+export 'package:recetas/ui/widgets/package_price_sheet.dart';
 export 'package:recetas/ui/widgets/photo_source_sheet.dart';
 export 'package:recetas/ui/widgets/product_photo_tile.dart';
 export 'package:recetas/ui/widgets/section_label.dart';

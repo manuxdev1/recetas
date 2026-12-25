@@ -6,7 +6,9 @@ import 'package:recetas/domain/model/catalog/models.dart';
 import 'package:recetas/ui/theme/theme.dart';
 import 'package:recetas/ui/widgets/app_button.dart';
 import 'package:recetas/ui/widgets/app_chip.dart';
+import 'package:recetas/ui/widgets/app_dashed_button.dart';
 import 'package:recetas/ui/widgets/app_text_field.dart';
+import 'package:recetas/ui/widgets/package_price_sheet.dart';
 
 /// Resultado devuelto al crear un nuevo insumo desde [showNewSupplySheet].
 class NewSupplyInput {
@@ -14,11 +16,15 @@ class NewSupplyInput {
     required this.name,
     required this.buyUnit,
     required this.initialPriceCup,
+    this.package,
   });
 
   final String name;
   final String buyUnit;
   final int initialPriceCup;
+
+  /// Envases con los que se sacó el precio, para anotar la compra real en S53.
+  final PackageOffer? package;
 }
 
 /// Hoja modal compartida para crear rápidamente un insumo nuevo desde S53 o S50.
@@ -58,6 +64,7 @@ class _NewSupplySheetBody extends HookWidget {
     final nameText = useValueListenable(nameController).text.trim();
     final selectedUnit = useState('lb');
     final initialPrice = useState(500);
+    final package = useState<PackageOffer?>(null);
 
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
     final bottomPad = MediaQuery.paddingOf(context).bottom;
@@ -111,16 +118,38 @@ class _NewSupplySheetBody extends HookWidget {
                   AppChipOption(value: unit, label: unit),
               ],
               selected: selectedUnit.value,
-              onChanged: (next) => selectedUnit.value = next,
+              onChanged: (next) {
+                // Un cambio a mano deja sin efecto la cuenta por envase.
+                if (next != selectedUnit.value) package.value = null;
+                selectedUnit.value = next;
+              },
             ),
             verticalSpaceM,
             AppAmountField(
               label: l10n.supplyNewPriceLabel(selectedUnit.value),
               value: initialPrice.value,
-              onChanged: (v) => initialPrice.value = v,
+              onChanged: (v) {
+                if (v != initialPrice.value) package.value = null;
+                initialPrice.value = v;
+              },
               suffix: 'CUP',
               usdRate: usdRate,
               keypadTitle: l10n.supplyNewPriceLabel(selectedUnit.value),
+            ),
+            verticalSpaceM,
+            AppDashedButton(
+              label: l10n.packageCalcCta,
+              icon: Symbols.calculate_rounded,
+              onTap: () async {
+                final offer = await showPackagePriceSheet(
+                  context,
+                  usdRate: usdRate,
+                );
+                if (offer == null || !context.mounted) return;
+                selectedUnit.value = offer.storageUnit;
+                initialPrice.value = offer.roundedPricePer(offer.storageUnit)!;
+                package.value = offer;
+              },
             ),
             verticalSpaceXl,
             AppButton.primary(
@@ -134,6 +163,7 @@ class _NewSupplySheetBody extends HookWidget {
                           name: nameText,
                           buyUnit: selectedUnit.value,
                           initialPriceCup: initialPrice.value,
+                          package: package.value,
                         ),
                       );
                     }

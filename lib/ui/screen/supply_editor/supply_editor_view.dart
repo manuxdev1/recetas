@@ -93,6 +93,26 @@ class SupplyEditorView extends StackedView<SupplyEditorViewModel> {
                       ),
                       onChanged: viewModel.setPriceCup,
                     ),
+                    if (viewModel.canUsePackage) ...[
+                      verticalSpaceM,
+                      AppDashedButton(
+                        label: l10n.packageCalcCta,
+                        icon: Symbols.calculate_rounded,
+                        onTap: () async {
+                          final offer = await showPackagePriceSheet(
+                            context,
+                            buyUnit: viewModel.isEditing
+                                ? viewModel.buyUnit
+                                : null,
+                            customConversions: viewModel.isEditing
+                                ? viewModel.conversionMap
+                                : const {},
+                            usdRate: viewModel.usdRate,
+                          );
+                          if (offer != null) viewModel.applyPackage(offer);
+                        },
+                      ),
+                    ],
                     verticalSpaceL,
                     Text(
                       l10n.supplyEditYieldsTitle,

@@ -23,6 +23,7 @@ import 'package:recetas/ui/screen/home/screens.dart';
 import 'package:recetas/ui/screen/loss/screens.dart';
 import 'package:recetas/ui/screen/mixed_sale/screens.dart';
 import 'package:recetas/ui/screen/notification_permission/screens.dart';
+import 'package:recetas/ui/screen/offer_compare/screens.dart';
 import 'package:recetas/ui/screen/oven_timer/screens.dart';
 import 'package:recetas/ui/screen/place_detail/screens.dart';
 import 'package:recetas/ui/screen/place_editor/screens.dart';
@@ -265,6 +266,7 @@ void viewLocator() {
       getIt<NotificationsRepository>(),
     ),
   );
+  getIt.registerFactory<OfferCompareViewModel>(OfferCompareViewModel.new);
   getIt.registerFactory<StockCountViewModel>(
     () => StockCountViewModel(
       getIt<CatalogRepository>(),

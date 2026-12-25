@@ -1577,6 +1577,77 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get packageCalcCta => 'Sacar la cuenta por envase';
+
+  @override
+  String get packageCalcTitle => 'Precio por envase';
+
+  @override
+  String get packageCountLabel => '¿Cuántos son?';
+
+  @override
+  String get packageCountHint => 'Pomos, paquetes, cajas…';
+
+  @override
+  String get packageContentLabel => '¿Cuánto trae cada uno?';
+
+  @override
+  String get packageTotalLabel => '¿Cuánto cuestan todos juntos?';
+
+  @override
+  String get packageTotalHint => 'El precio de todo, no el de uno solo';
+
+  @override
+  String packageResultPrice(String price, String unit) {
+    return 'Sale a $price CUP por $unit';
+  }
+
+  @override
+  String packageResultContent(String qty, String unit) {
+    return '$qty $unit en total';
+  }
+
+  @override
+  String get packageResultEmpty => 'Llena los datos y te digo a cómo sale.';
+
+  @override
+  String packageRoundingWarning(String price, String unit) {
+    return 'Se guardará como $price CUP por $unit, sin decimales, así que el costo no será exacto.';
+  }
+
+  @override
+  String get packageApplyCta => 'Usar este precio';
+
+  @override
+  String get offerCompareTitle => 'Comparar ofertas';
+
+  @override
+  String offerCompareName(String letter) {
+    return 'Oferta $letter';
+  }
+
+  @override
+  String offerCompareWinner(String letter) {
+    return 'Te conviene la oferta $letter';
+  }
+
+  @override
+  String offerCompareCheaper(String unit, int pct) {
+    return 'Cada $unit te sale $pct% más barato';
+  }
+
+  @override
+  String get offerCompareTie => 'Las dos salen casi igual';
+
+  @override
+  String get offerCompareEmpty =>
+      'Llena las dos ofertas y te digo cuál conviene.';
+
+  @override
+  String get offerCompareIncompatible =>
+      'Estas ofertas no se miden igual. Usa ml o L en las dos, o g, kg, lb u oz en las dos.';
+
+  @override
   String get salesPeriodToday => 'Hoy';
 
   @override

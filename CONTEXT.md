@@ -85,6 +85,7 @@ Tablas creadas en `LocalDatabaseImplDt._onCreate` / `_onUpgrade`:
     MaterialRoute(page: SupplyDetailView),
     MaterialRoute(page: SupplyEditorView),
     MaterialRoute(page: ShoppingListView),
+    MaterialRoute(page: OfferCompareView),
     MaterialRoute(page: StockCountView),
     MaterialRoute(page: PlacesView),
     MaterialRoute(page: PlaceEditorView),
@@ -123,6 +124,7 @@ Las 5 pestañas (`HomeView`, `BatchesView`, `SalesView`, `RecipesView`, `Supplie
 - [x] **Fase 3D (Tandas y ventas avanzadas `S27`, `S29`, `S32–S34` + integraciones nativas SO `N1–N3`, `C12`, `C13`):** migración SQLite v3–v4 (`batch_events`, `sales.sale_group_id`, `quality_checks.voice_note_path`), **S27 Detalle de tanda** (foto, ganancia, barra de distribución, nota de voz y movimientos), **S29 Cambios y percances** (5 tarjetas con impacto al costo en vivo y sincronización automática con `+5 min` del horno), **S32 Venta mixta** (reparto proporcional con candados, FIFO y Deshacer), **S33 Detalle de venta** (edición in-place y borrado seguro con respaldo), **S34 Pérdida** (en casa o en un lugar sin doble conteo y Deshacer), notificaciones locales Android/iOS (**N1** horno, **N2** cobro, **N3** frescura con enrutamiento al tocar) y plugins nativos de cámara/galería (`image_picker`) y micrófono/audio (`record` + `audioplayers`) detrás de `NotificationsRepository` y `MediaRepository`.
 - [x] **Fase 4 (Almacén `S50–S55`, `S22`, `N4` + precisión contable + arranque L1 nativo):** motor unificado `SupplyCostMath`/`BatchCostMath`/`PriceMath`, SQLite v5 (`supplies.stock_quantity`, `supplies.min_stock`, `supply_movements`), descuento automático en `buy_unit` al hornear y ajuste en `S29`, **S50 Insumos** con switch `Almacén`/`Precios`, **S51 Detalle** con frasco animado, mínimo y capacidad en tandas, **S53 Compré** decimal y modo en serie, **S54 Para comprar** con lista copiable, **S55 Contar lo que hay** (con merma `count_loss` reflejada en `Ganancia real`), **S22** `"Sale del almacén"` y faltantes, notificación agrupada **N4**, íconos y splash **L1** nativos Android/iOS y captura segura de cámara/audio.
 - [x] **Vibración al tocar (`AppHaptics`):** feedback háptico leve en controles táctiles (`Pressable`, botones, chips, teclado, nav) con preferencia global en **S02 Ajustes** (`hapticsEnabled`, persistida en `LocalPreferencesDt`, activa por defecto).
+- [x] **Precio por envase y comparador de ofertas:** `PackageOffer` / `OfferComparison` (dominio puro) y hoja compartida `showPackagePriceSheet` en **S52**, **S53** y el alta rápida: con cuántos envases son, cuánto trae cada uno y el total, saca el precio por unidad. Los insumos nuevos se guardan por `L`, `kg`, `lb` o `u` (nunca `ml`, `g` ni `oz`, porque el precio es un entero en CUP); los existentes conservan su unidad y se avisa si el redondeo supera 1 %. `OfferCompareView` (desde **S50**) compara dos ofertas por la misma unidad, sin guardar nada.
 
 ### Sonido iOS — causa raíz (2026-12-10)
 
