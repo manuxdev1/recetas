@@ -66,8 +66,12 @@ Future<void> dataLocator({DatabaseFactory? dbFactory, String? dbPath}) async {
     () => CatalogImplDt(getIt<LocalDatabaseDt>()),
   );
   getIt.registerLazySingleton<CatalogRepository>(
-    () => CatalogRepositoryImpl(getIt<CatalogDt>()),
+    () => CatalogRepositoryImpl(getIt<CatalogDt>(), getIt<MediaDt>()),
     dispose: (repo) => repo.dispose(),
+  );
+
+  getIt.registerLazySingleton<RecipeShareRepository>(
+    () => RecipeShareRepositoryImpl(RecipeFileImplDt(), getIt<CatalogDt>()),
   );
 
   // Batch

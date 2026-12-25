@@ -5,6 +5,8 @@ import 'package:recetas/core/core.dart';
 import 'package:recetas/domain/model/catalog/models.dart';
 import 'package:recetas/ui/theme/theme.dart';
 import 'package:recetas/ui/widgets/app_button.dart';
+import 'package:recetas/ui/widgets/app_card.dart';
+import 'package:recetas/ui/widgets/app_checkbox.dart';
 import 'package:recetas/ui/widgets/app_chip.dart';
 import 'package:recetas/ui/widgets/app_dashed_button.dart';
 import 'package:recetas/ui/widgets/app_text_field.dart';
@@ -17,6 +19,7 @@ class NewSupplyInput {
     required this.buyUnit,
     required this.initialPriceCup,
     this.package,
+    this.toBuy = false,
   });
 
   final String name;
@@ -25,12 +28,18 @@ class NewSupplyInput {
 
   /// Envases con los que se sacó el precio, para anotar la compra real en S53.
   final PackageOffer? package;
+
+  /// Pidió anotarlo para comprar (solo se pregunta al revisar una receta).
+  final bool toBuy;
 }
 
 /// Hoja modal compartida para crear rápidamente un insumo nuevo desde S53 o S50.
+/// Con [forRecipe] llega con esos datos, el precio es opcional y pregunta si hay
+/// que comprarlo.
 Future<NewSupplyInput?> showNewSupplySheet(
   BuildContext context, {
   num? usdRate,
+  ({String name, String buyUnit})? forRecipe,
 }) {
   final animations = context.animations;
   return showModalBottomSheet<NewSupplyInput>(
@@ -43,14 +52,16 @@ Future<NewSupplyInput?> showNewSupplySheet(
       duration: animations.sheetIn,
       reverseDuration: animations.sheetOut,
     ),
-    builder: (sheetCtx) => _NewSupplySheetBody(usdRate: usdRate),
+    builder: (sheetCtx) =>
+        _NewSupplySheetBody(usdRate: usdRate, forRecipe: forRecipe),
   );
 }
 
 class _NewSupplySheetBody extends HookWidget {
-  const _NewSupplySheetBody({this.usdRate});
+  const _NewSupplySheetBody({this.usdRate, this.forRecipe});
 
   final num? usdRate;
+  final ({String name, String buyUnit})? forRecipe;
 
   static const List<String> _units = UnitConverter.buyUnits;
 
@@ -60,10 +71,12 @@ class _NewSupplySheetBody extends HookWidget {
     final colors = context.colors;
     final tokens = context.tokens;
 
-    final nameController = useTextEditingController();
+    final recipe = forRecipe;
+    final nameController = useTextEditingController(text: recipe?.name);
     final nameText = useValueListenable(nameController).text.trim();
-    final selectedUnit = useState('lb');
-    final initialPrice = useState(500);
+    final selectedUnit = useState(recipe?.buyUnit ?? 'lb');
+    final initialPrice = useState(recipe == null ? 500 : 0);
+    final toBuy = useState(recipe != null);
     final package = useState<PackageOffer?>(null);
 
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
@@ -134,6 +147,9 @@ class _NewSupplySheetBody extends HookWidget {
               },
               suffix: 'CUP',
               usdRate: usdRate,
+              helperText: recipe == null
+                  ? null
+                  : l10n.supplyNewPriceOptionalHint,
               keypadTitle: l10n.supplyNewPriceLabel(selectedUnit.value),
             ),
             verticalSpaceM,
@@ -151,12 +167,36 @@ class _NewSupplySheetBody extends HookWidget {
                 package.value = offer;
               },
             ),
+            if (recipe != null) ...[
+              verticalSpaceM,
+              Semantics(
+                checked: toBuy.value,
+                child: AppCard(
+                  padding: const EdgeInsets.all(12),
+                  onTap: () => toBuy.value = !toBuy.value,
+                  child: Row(
+                    children: [
+                      AppCheckbox(checked: toBuy.value),
+                      horizontalSpaceM,
+                      Expanded(
+                        child: Text(
+                          l10n.supplyNewToBuy,
+                          style: context.text.body,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
             verticalSpaceXl,
             AppButton.primary(
               label: l10n.actionSave,
               icon: Symbols.check_rounded,
               expanded: true,
-              onPressed: (nameText.isNotEmpty && initialPrice.value > 0)
+              onPressed:
+                  (nameText.isNotEmpty &&
+                      (recipe != null || initialPrice.value > 0))
                   ? () {
                       Navigator.of(context).pop(
                         NewSupplyInput(
@@ -164,6 +204,7 @@ class _NewSupplySheetBody extends HookWidget {
                           buyUnit: selectedUnit.value,
                           initialPriceCup: initialPrice.value,
                           package: package.value,
+                          toBuy: toBuy.value,
                         ),
                       );
                     }

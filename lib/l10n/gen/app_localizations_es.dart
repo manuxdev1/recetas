@@ -2035,6 +2035,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Ese archivo no es una copia de Recetas o está dañado. No se cambió nada en este teléfono.';
 
   @override
+  String get restoreErrorRecipe =>
+      'Este archivo es una receta, no una copia de seguridad. Ábrela desde la pestaña Recetas, en «Abrir receta».';
+
+  @override
   String get restoreErrorNewer =>
       'Esa copia se hizo con una versión más nueva de la app. Actualiza la app y prueba otra vez. No se cambió nada en este teléfono.';
 
@@ -4177,4 +4181,232 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bakeSelectRecordBatchCta => 'Ya lo hice sin temporizador';
+
+  @override
+  String get shareRecipeCta => 'Compartir receta';
+
+  @override
+  String get shareRecipeFailed =>
+      'No se pudo preparar la receta para compartir. Prueba otra vez.';
+
+  @override
+  String get recipesOpenCta => 'Abrir receta';
+
+  @override
+  String get openRecipeErrorInvalid =>
+      'Ese archivo no es una receta de esta app o está dañado. No se cambió nada.';
+
+  @override
+  String get openRecipeErrorBackup =>
+      'Ese archivo es una copia de seguridad, no una receta. Para usarlo ve a Ajustes, «Recuperar una copia».';
+
+  @override
+  String get openRecipeErrorNewer =>
+      'Esa receta se hizo con una versión más nueva de la app. Actualiza la app y prueba otra vez.';
+
+  @override
+  String get openRecipeErrorFailed =>
+      'No se pudo abrir el archivo. Si está en la nube, descárgalo primero.';
+
+  @override
+  String get importTitle => 'Revisar receta';
+
+  @override
+  String importSummary(int have, int total) {
+    return 'Tienes $have de $total';
+  }
+
+  @override
+  String get importSummaryHint => 'Ingredientes para hacer una tanda';
+
+  @override
+  String importPendingIngredients(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Falta decidir $count ingredientes',
+      one: 'Falta decidir 1 ingrediente',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importPendingName => 'Ponle un nombre al producto';
+
+  @override
+  String get importPendingSameName =>
+      'Elige cómo guardarla: ya tienes un producto con ese nombre';
+
+  @override
+  String get importPendingEmpty => 'La receta necesita al menos un ingrediente';
+
+  @override
+  String get importSaveCta => 'Guardar receta';
+
+  @override
+  String get importSaveError => 'No se pudo guardar. Toca para probar otra vez';
+
+  @override
+  String get importAddAllMissing => 'Anotar para comprar lo que no tienes';
+
+  @override
+  String get importStateEnough => 'Lo tienes';
+
+  @override
+  String get importStateLow => 'Tienes poco';
+
+  @override
+  String get importStateMissing => 'Te falta';
+
+  @override
+  String get importStateToBuy => 'Por comprar';
+
+  @override
+  String get importStateAdded => 'Insumo nuevo';
+
+  @override
+  String get importStateMatch => '¿Cuál es?';
+
+  @override
+  String get importStateQuantity => 'Falta la cantidad';
+
+  @override
+  String get importStateUnit => 'Falta la unidad';
+
+  @override
+  String get importStateEquivalence => 'Falta una medida';
+
+  @override
+  String importUses(String name) {
+    return 'Usa tu insumo: $name';
+  }
+
+  @override
+  String importOriginal(String text) {
+    return 'La receta dice: $text';
+  }
+
+  @override
+  String importShortage(String quantity) {
+    return 'Para una tanda necesitas $quantity más';
+  }
+
+  @override
+  String get importToBuyNote => 'Saldrá en tu lista de compras';
+
+  @override
+  String importShared(String name) {
+    return '$name sale más de una vez: se guarda junto, sumado';
+  }
+
+  @override
+  String importMeasureNote(String theirs, String buyUnit, String mine) {
+    return 'Quien la hizo cuenta $theirs por $buyUnit. Tú cuentas $mine: se usa lo tuyo.';
+  }
+
+  @override
+  String importCandidate(String name) {
+    return 'Es $name';
+  }
+
+  @override
+  String get importNoCandidate => 'Ninguno de estos';
+
+  @override
+  String get importBuy => 'Hay que comprarlo';
+
+  @override
+  String get importUseOther => 'Usar otro insumo mío';
+
+  @override
+  String get importAddNew => 'Agregar como insumo nuevo';
+
+  @override
+  String get importRemove => 'Quitar de la receta';
+
+  @override
+  String importMore(String name) {
+    return 'Más opciones para $name';
+  }
+
+  @override
+  String importEquivalenceBody(String name, String buyUnit, String recipeUnit) {
+    return '$name se compra por $buyUnit y la receta lo pide en $recipeUnit. Di cuántos $recipeUnit trae 1 $buyUnit, o cambia la unidad.';
+  }
+
+  @override
+  String importEquivalence(String buyUnit, String amount, String recipeUnit) {
+    return '1 $buyUnit = $amount $recipeUnit';
+  }
+
+  @override
+  String get importQuantityHint => '¿Cuánto?';
+
+  @override
+  String get importUnitHint => '¿Unidad?';
+
+  @override
+  String importUnitTitle(String name) {
+    return '¿En qué unidad lleva $name?';
+  }
+
+  @override
+  String get importNameLabel => 'Nombre del producto';
+
+  @override
+  String importSameNameTitle(String name) {
+    return 'Ya tienes «$name». ¿Cómo guardas esta?';
+  }
+
+  @override
+  String importAsVersion(String name) {
+    return 'Como otra versión de «$name»';
+  }
+
+  @override
+  String get importAsSeparate => 'Como un producto aparte';
+
+  @override
+  String get importYieldMissing =>
+      'La receta no dice cuántos salen: revisa este número.';
+
+  @override
+  String get importNoStages =>
+      'La receta no dice cómo hornearla. Ajusta esta etapa después de guardarla.';
+
+  @override
+  String importUnpricedLead(String names) {
+    return 'Sin precio: $names. ';
+  }
+
+  @override
+  String get importUnpricedBody =>
+      'Hasta que los pongas, el costo saldrá más bajo que el real.';
+
+  @override
+  String get importPickTitle => '¿Cuál de tus insumos usas?';
+
+  @override
+  String get importPickEmpty =>
+      'Todavía no tienes insumos. Agrégalo como nuevo.';
+
+  @override
+  String importPickStock(String quantity) {
+    return 'Tienes $quantity';
+  }
+
+  @override
+  String get supplyNewPriceOptionalHint =>
+      'Si no lo sabes, déjalo en 0 y ponlo cuando compres.';
+
+  @override
+  String get supplyNewToBuy => 'Hay que comprarlo';
+
+  @override
+  String verDetailUnpricedNote(String supplies) {
+    return 'Falta el precio de $supplies: el costo real es más alto.';
+  }
+
+  @override
+  String get verDetailNoSalePriceNote => 'Todavía no tiene precio de venta.';
 }

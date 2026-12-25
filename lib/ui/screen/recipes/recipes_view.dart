@@ -35,6 +35,22 @@ class RecipesView extends StackedView<RecipesViewModel> {
     );
     final fabBottom = HangingTagNavBar.fabBottomOffset(context);
 
+    Future<void> openRecipe() async {
+      final messenger = ScaffoldMessenger.of(context);
+      final error = await viewModel.openReceivedRecipe();
+      if (error == null) return;
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(switch (error) {
+            RecipeFileError.invalidFile => l10n.openRecipeErrorInvalid,
+            RecipeFileError.backupFile => l10n.openRecipeErrorBackup,
+            RecipeFileError.newerVersion => l10n.openRecipeErrorNewer,
+            RecipeFileError.failed => l10n.openRecipeErrorFailed,
+          }),
+        ),
+      );
+    }
+
     return SafeArea(
       bottom: false,
       child: Stack(
@@ -55,6 +71,19 @@ class RecipesView extends StackedView<RecipesViewModel> {
                     compact: true,
                     onPressed: viewModel.openPriceCalculator,
                   ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.l16,
+                  0,
+                  AppSpacing.l16,
+                  AppSpacing.m12,
+                ),
+                child: AppDashedButton(
+                  label: l10n.recipesOpenCta,
+                  icon: Symbols.file_open_rounded,
+                  onTap: viewModel.isOpening ? null : openRecipe,
                 ),
               ),
               Expanded(
@@ -156,11 +185,15 @@ class _RecipeBookCard extends StatelessWidget {
 
     final badgeBg = low ? colors.errorContainer : tokens.successContainer;
     final badgeFg = low ? colors.onErrorContainer : tokens.onSuccessContainer;
-    final marginText =
-        l10n.recipesMarginGainUnit(
-          MoneyFormat.signedNumber(item.unitMarginCup, locale: locale),
-        ) +
-        (low && item.unitMarginCup >= 0 ? l10n.recipesMarginLowSuffix : '');
+    // Sin precio de venta todavía no hay ganancia ni pérdida que mostrar.
+    final marginText = item.product.defaultPriceCup <= 0
+        ? l10n.prodEditNoPrice
+        : l10n.recipesMarginGainUnit(
+                MoneyFormat.signedNumber(item.unitMarginCup, locale: locale),
+              ) +
+              (low && item.unitMarginCup >= 0
+                  ? l10n.recipesMarginLowSuffix
+                  : '');
 
     return AppCard(
       padding: EdgeInsets.zero,

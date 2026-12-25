@@ -67,6 +67,7 @@ Future<void> showRestoreBackupFlow(BuildContext context) async {
   } on BackupException catch (e) {
     showBackupMessage(messenger, switch (e.error) {
       BackupError.invalidFile => l10n.restoreErrorInvalid,
+      BackupError.recipeFile => l10n.restoreErrorRecipe,
       BackupError.newerVersion => l10n.restoreErrorNewer,
       BackupError.failed ||
       BackupError.onlySampleData => l10n.restoreErrorFailed,

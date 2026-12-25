@@ -84,9 +84,7 @@ class RecordBatchView extends StackedView<RecordBatchViewModel> {
                             padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
                             child: AppStepper(
                               label: l10n.recordBatchGoodUnitsLabel,
-                              hint: l10n.recordBatchGoodUnitsHint(
-                                d.baseYield,
-                              ),
+                              hint: l10n.recordBatchGoodUnitsHint(d.baseYield),
                               min: 1,
                               value: viewModel.goodUnits,
                               onChanged: viewModel.setGoodUnits,
@@ -149,6 +147,15 @@ class RecordBatchView extends StackedView<RecordBatchViewModel> {
                               ],
                             ),
                           ),
+                          if (d.unpricedNames.isNotEmpty) ...[
+                            verticalSpaceS,
+                            Text(
+                              l10n.verDetailUnpricedNote(
+                                d.unpricedNames.join(', '),
+                              ),
+                              style: context.text.help,
+                            ),
+                          ],
                           if (shortages.isNotEmpty) ...[
                             verticalSpaceM,
                             Container(
@@ -218,9 +225,11 @@ class RecordBatchView extends StackedView<RecordBatchViewModel> {
                               ),
                               child: Column(
                                 children: [
-                                  for (var i = 0;
-                                      i < viewModel.stockPreview.length;
-                                      i++) ...[
+                                  for (
+                                    var i = 0;
+                                    i < viewModel.stockPreview.length;
+                                    i++
+                                  ) ...[
                                     if (i > 0) const AppDivider(height: 1),
                                     Padding(
                                       padding: const EdgeInsets.symmetric(
@@ -285,9 +294,7 @@ class RecordBatchView extends StackedView<RecordBatchViewModel> {
     final messenger = ScaffoldMessenger.of(context);
     final batch = await viewModel.save();
     if (batch == null || !context.mounted) return;
-    messenger.showSnackBar(
-      SnackBar(content: Text(l10n.recordBatchSavedSnack)),
-    );
+    messenger.showSnackBar(SnackBar(content: Text(l10n.recordBatchSavedSnack)));
     await viewModel.openSavedBatch(batch.id);
   }
 

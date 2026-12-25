@@ -6,6 +6,9 @@ enum BackupError {
   /// El archivo no es una copia de Recetas o está dañado.
   invalidFile,
 
+  /// Es una receta compartida, no una copia.
+  recipeFile,
+
   /// La copia viene de una versión más nueva de la app.
   newerVersion,
 

@@ -70,6 +70,9 @@ abstract class CatalogDt {
     bool forceNewVersion = false,
   });
 
+  /// Inserta producto, insumos, equivalencias y versión en una transacción.
+  Future<String> insertImportedRecipe(RecipeImportDraftDto draft);
+
   /// Borra versión si no tiene tandas y no es la última del producto.
   Future<DeleteRecipeVersionResult> deleteRecipeVersion(String versionId);
 

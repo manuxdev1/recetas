@@ -982,20 +982,7 @@ class CatalogImplDt implements CatalogDt {
       return updated!;
     }
 
-    final maxOrderRow = await db.rawQuery(
-      'SELECT COALESCE(MAX(sort_order), -1) AS max_order FROM products',
-    );
-    final nextOrder = (maxOrderRow.first['max_order']! as num).toInt() + 1;
-    final newId = 'prod_$nowMs';
-    await db.insert('products', {
-      'id': newId,
-      'name': trimmedName,
-      'photo_key': draft.photoKey,
-      'unit_name': draft.unitName,
-      'shelf_life_days': draft.shelfLifeDays,
-      'default_price_cup': draft.defaultPriceCup,
-      'sort_order': nextOrder,
-    });
+    final newId = await _insertProduct(db, draft, nowMs);
     return ProductDto(
       id: newId,
       name: trimmedName,
@@ -1004,6 +991,28 @@ class CatalogImplDt implements CatalogDt {
       shelfLifeDays: draft.shelfLifeDays,
       defaultPriceCup: draft.defaultPriceCup,
     );
+  }
+
+  Future<String> _insertProduct(
+    DatabaseExecutor db,
+    ProductDraftDto draft,
+    int nowMs,
+  ) async {
+    final maxOrderRow = await db.rawQuery(
+      'SELECT COALESCE(MAX(sort_order), -1) AS max_order FROM products',
+    );
+    final nextOrder = (maxOrderRow.first['max_order']! as num).toInt() + 1;
+    final newId = 'prod_$nowMs';
+    await db.insert('products', {
+      'id': newId,
+      'name': draft.name.trim(),
+      'photo_key': draft.photoKey,
+      'unit_name': draft.unitName,
+      'shelf_life_days': draft.shelfLifeDays,
+      'default_price_cup': draft.defaultPriceCup,
+      'sort_order': nextOrder,
+    });
+    return newId;
   }
 
   List<String> _splitTags(String? raw) {
@@ -1207,53 +1216,9 @@ class CatalogImplDt implements CatalogDt {
       return _buildVersionSummary(updatedRows.first);
     }
 
-    final existingRows = await db.query(
-      'recipe_versions',
-      columns: ['is_best'],
-      where: 'product_id = ?',
-      whereArgs: [draft.productId],
+    final newId = await _database.transaction(
+      (txn) => _insertVersion(txn, draft, draft.productId, nowMs),
     );
-    final nextNum = existingRows.length + 1;
-    final hasBest = existingRows.any(
-      (r) => (r['is_best'] as num?)?.toInt() == 1,
-    );
-    final newId = 'ver_${draft.productId}_${nextNum}_$nowMs';
-    final code = 'v$nextNum';
-
-    await _database.transaction((txn) async {
-      await txn.insert('recipe_versions', {
-        'id': newId,
-        'product_id': draft.productId,
-        'code': code,
-        'title': draft.title.trim(),
-        'expected_yield': draft.expectedYield,
-        'is_best': hasBest ? 0 : 1,
-        'created_at': nowMs,
-      });
-      for (var i = 0; i < draft.ingredients.length; i++) {
-        final ing = draft.ingredients[i];
-        await txn.insert('recipe_ingredients', {
-          'id': 'ri_${newId}_$i',
-          'version_id': newId,
-          'supply_id': ing.supplyId,
-          'quantity': ing.quantity,
-          'unit': ing.unit,
-          'sort_order': i,
-        });
-      }
-      for (var i = 0; i < draft.stages.length; i++) {
-        final st = draft.stages[i];
-        await txn.insert('recipe_stages', {
-          'id': 'rs_${newId}_$i',
-          'version_id': newId,
-          'stage_index': i + 1,
-          'name': st.name.trim(),
-          'temperature_note': st.temperatureNote.trim(),
-          'minutes': st.minutes,
-        });
-      }
-    });
-
     final createdRows = await db.query(
       'recipe_versions',
       where: 'id = ?',
@@ -1261,6 +1226,99 @@ class CatalogImplDt implements CatalogDt {
       limit: 1,
     );
     return _buildVersionSummary(createdRows.first);
+  }
+
+  Future<String> _insertVersion(
+    Transaction txn,
+    RecipeVersionDraftDto draft,
+    String productId,
+    int nowMs, {
+    Map<String, String> supplyIds = const {},
+  }) async {
+    final existingRows = await txn.query(
+      'recipe_versions',
+      columns: ['is_best'],
+      where: 'product_id = ?',
+      whereArgs: [productId],
+    );
+    final nextNum = existingRows.length + 1;
+    final hasBest = existingRows.any(
+      (r) => (r['is_best'] as num?)?.toInt() == 1,
+    );
+    final newId = 'ver_${productId}_${nextNum}_$nowMs';
+    final code = 'v$nextNum';
+
+    await txn.insert('recipe_versions', {
+      'id': newId,
+      'product_id': productId,
+      'code': code,
+      'title': draft.title.trim(),
+      'expected_yield': draft.expectedYield,
+      'is_best': hasBest ? 0 : 1,
+      'created_at': nowMs,
+    });
+    for (var i = 0; i < draft.ingredients.length; i++) {
+      final ing = draft.ingredients[i];
+      await txn.insert('recipe_ingredients', {
+        'id': 'ri_${newId}_$i',
+        'version_id': newId,
+        'supply_id': supplyIds[ing.supplyId] ?? ing.supplyId,
+        'quantity': ing.quantity,
+        'unit': ing.unit,
+        'sort_order': i,
+      });
+    }
+    for (var i = 0; i < draft.stages.length; i++) {
+      final st = draft.stages[i];
+      await txn.insert('recipe_stages', {
+        'id': 'rs_${newId}_$i',
+        'version_id': newId,
+        'stage_index': i + 1,
+        'name': st.name.trim(),
+        'temperature_note': st.temperatureNote.trim(),
+        'minutes': st.minutes,
+      });
+    }
+    return newId;
+  }
+
+  @override
+  Future<String> insertImportedRecipe(RecipeImportDraftDto draft) {
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    return _database.transaction((txn) async {
+      final product = draft.newProduct;
+      final productId = product == null
+          ? draft.version.productId
+          : await _insertProduct(txn, product, nowMs);
+
+      final supplyIds = <String, String>{};
+      for (final MapEntry(:key, :value) in draft.newSupplies.entries) {
+        // Varios insumos en el mismo milisegundo necesitan ids distintos.
+        final id = 'sup_${nowMs}_${supplyIds.length}';
+        supplyIds[key] = id;
+        await _insertSupply(txn, value, id, nowMs);
+        await _insertConversions(txn, id, value.conversions, nowMs);
+      }
+      for (final MapEntry(:key, :value) in draft.newConversions.entries) {
+        for (final conversion in value) {
+          // Solo llega aquí si no había una que sirviera (p. ej. valía 0).
+          await txn.delete(
+            'supply_conversions',
+            where: 'supply_id = ? AND recipe_unit = ?',
+            whereArgs: [key, conversion.recipeUnit],
+          );
+        }
+        await _insertConversions(txn, key, value, nowMs);
+      }
+
+      return _insertVersion(
+        txn,
+        draft.version,
+        productId,
+        nowMs,
+        supplyIds: supplyIds,
+      );
+    });
   }
 
   @override
@@ -1468,16 +1526,7 @@ class CatalogImplDt implements CatalogDt {
     await _database.transaction((txn) async {
       if (draft.id == null) {
         supplyId = 'sup_$nowMs';
-        await txn.insert('supplies', {
-          'id': supplyId,
-          'name': cleanName,
-          'buy_unit': cleanUnit,
-          'last_price_cup': draft.priceCup,
-          'previous_price_cup': null,
-          'last_purchased_at': draft.priceCup > 0 ? nowMs : null,
-          'stock_quantity': 0.0,
-          'min_stock': draft.minStock ?? 0.0,
-        });
+        await _insertSupply(txn, draft, supplyId, nowMs);
       } else {
         supplyId = draft.id!;
         final existing = await txn.query(
@@ -1495,7 +1544,8 @@ class CatalogImplDt implements CatalogDt {
           'buy_unit': cleanUnit,
         };
         if (draft.priceCup > 0 && draft.priceCup != oldPrice) {
-          updates['previous_price_cup'] = oldPrice;
+          // Ponerle precio por primera vez no es una subida.
+          if (oldPrice > 0) updates['previous_price_cup'] = oldPrice;
           updates['last_price_cup'] = draft.priceCup;
         }
         if (draft.minStock != null) {
@@ -1514,16 +1564,7 @@ class CatalogImplDt implements CatalogDt {
         );
       }
 
-      for (var i = 0; i < draft.conversions.length; i++) {
-        final conv = draft.conversions[i];
-        if (conv.unitsPerBuyUnit <= 0) continue;
-        await txn.insert('supply_conversions', {
-          'id': 'sc_${supplyId}_${nowMs}_$i',
-          'supply_id': supplyId,
-          'recipe_unit': conv.recipeUnit.trim(),
-          'units_per_buy_unit': conv.unitsPerBuyUnit,
-        });
-      }
+      await _insertConversions(txn, supplyId, draft.conversions, nowMs);
     });
 
     final rows = await _database.db.query(
@@ -1533,6 +1574,39 @@ class CatalogImplDt implements CatalogDt {
       limit: 1,
     );
     return SupplyDto.fromMap(rows.first);
+  }
+
+  Future<void> _insertSupply(
+    Transaction txn,
+    SupplyDraftDto draft,
+    String id,
+    int nowMs,
+  ) => txn.insert('supplies', {
+    'id': id,
+    'name': draft.name.trim(),
+    'buy_unit': draft.buyUnit.trim(),
+    'last_price_cup': draft.priceCup,
+    'previous_price_cup': null,
+    'last_purchased_at': draft.priceCup > 0 ? nowMs : null,
+    'stock_quantity': 0.0,
+    'min_stock': draft.minStock ?? 0.0,
+  });
+
+  Future<void> _insertConversions(
+    Transaction txn,
+    String supplyId,
+    List<SupplyConversionDraftDto> conversions,
+    int nowMs,
+  ) async {
+    for (final (i, conv) in conversions.indexed) {
+      if (conv.unitsPerBuyUnit <= 0) continue;
+      await txn.insert('supply_conversions', {
+        'id': 'sc_${supplyId}_${nowMs}_$i',
+        'supply_id': supplyId,
+        'recipe_unit': conv.recipeUnit.trim(),
+        'units_per_buy_unit': conv.unitsPerBuyUnit,
+      });
+    }
   }
 
   @override

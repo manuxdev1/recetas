@@ -14,23 +14,44 @@ abstract final class SupplyCostMath {
     final normBuy = buyUnit.trim();
     if (normRecipe == normBuy) return 1.0;
 
-    if (customConversions != null && customConversions.isNotEmpty) {
-      final direct = customConversions[normRecipe];
-      if (direct != null && direct > 0) {
-        return 1.0 / direct;
-      }
-      final lowerRecipe = normRecipe.toLowerCase();
-      for (final entry in customConversions.entries) {
-        if (entry.key.trim().toLowerCase() == lowerRecipe && entry.value > 0) {
-          return 1.0 / entry.value;
-        }
-      }
-    }
+    final custom = _customUnitsPerBuyUnit(normRecipe, customConversions);
+    if (custom != null) return 1.0 / custom;
 
     return UnitConverter.toBuyUnitFactor(
       recipeUnit: normRecipe,
       buyUnit: normBuy,
     );
+  }
+
+  static double? _customUnitsPerBuyUnit(
+    String recipeUnit,
+    Map<String, double>? customConversions,
+  ) {
+    if (customConversions == null) return null;
+    final direct = customConversions[recipeUnit];
+    if (direct != null && direct > 0) return direct;
+    final lowerRecipe = recipeUnit.toLowerCase();
+    for (final entry in customConversions.entries) {
+      if (entry.key.trim().toLowerCase() == lowerRecipe && entry.value > 0) {
+        return entry.value;
+      }
+    }
+    return null;
+  }
+
+  /// Indica si [toBuyUnitFactor] sabe pasar [recipeUnit] a [buyUnit]. Cuando no
+  /// sabe devuelve 1, y 400 g de algo que se compra por L contarían como 400 L.
+  static bool isConvertible({
+    required String recipeUnit,
+    required String buyUnit,
+    Map<String, double>? customConversions,
+  }) {
+    final recipe = recipeUnit.trim();
+    final buy = buyUnit.trim();
+    return recipe == buy ||
+        _customUnitsPerBuyUnit(recipe, customConversions) != null ||
+        // Ningún par distinto de la tabla vale 1.
+        UnitConverter.toBuyUnitFactor(recipeUnit: recipe, buyUnit: buy) != 1.0;
   }
 
   /// Convierte [quantity] en [recipeUnit] a cantidad equivalente en [buyUnit].

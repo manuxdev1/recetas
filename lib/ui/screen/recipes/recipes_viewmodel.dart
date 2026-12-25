@@ -11,7 +11,11 @@ import 'package:stacked/stacked.dart';
 
 /// ViewModel de S40 Recetas conectado en vivo a [CatalogRepository].
 class RecipesViewModel extends BaseViewModel with NavigatorMixin {
-  RecipesViewModel(this._catalogRepository, this._onboardingRepository) {
+  RecipesViewModel(
+    this._catalogRepository,
+    this._onboardingRepository,
+    this._shareRepository,
+  ) {
     _catalogSub = _catalogRepository.watchChanges.listen(
       (_) => unawaited(load()),
     );
@@ -22,6 +26,7 @@ class RecipesViewModel extends BaseViewModel with NavigatorMixin {
 
   final CatalogRepository _catalogRepository;
   final OnboardingRepository _onboardingRepository;
+  final RecipeShareRepository _shareRepository;
 
   StreamSubscription<void>? _catalogSub;
   StreamSubscription<OnboardingState>? _onboardingSub;
@@ -56,6 +61,28 @@ class RecipesViewModel extends BaseViewModel with NavigatorMixin {
 
   void openProductDetail(RecipeBookItem item) {
     navigationService.navigateToProductDetailView(productId: item.product.id);
+  }
+
+  bool _isOpening = false;
+  bool get isOpening => _isOpening;
+
+  /// Elige un archivo recibido y pasa a revisarlo. Devuelve por qué no se pudo.
+  Future<RecipeFileError?> openReceivedRecipe() async {
+    if (_isOpening) return null;
+    _isOpening = true;
+    notifyListeners();
+    try {
+      final recipe = await _shareRepository.openRecipe();
+      if (recipe != null) {
+        unawaited(navigationService.navigateToRecipeImportView(recipe: recipe));
+      }
+      return null;
+    } on RecipeFileException catch (e) {
+      return e.error;
+    } finally {
+      _isOpening = false;
+      if (!disposed) notifyListeners();
+    }
   }
 
   void openNewProduct() {

@@ -37,6 +37,7 @@ import 'package:recetas/ui/screen/product_editor/screens.dart';
 import 'package:recetas/ui/screen/quality_check/screens.dart';
 import 'package:recetas/ui/screen/quick_purchase/screens.dart';
 import 'package:recetas/ui/screen/quick_sale/screens.dart';
+import 'package:recetas/ui/screen/recipe_import/screens.dart';
 import 'package:recetas/ui/screen/recipe_ready/screens.dart';
 import 'package:recetas/ui/screen/recipes/screens.dart';
 import 'package:recetas/ui/screen/record_batch/screens.dart';
@@ -161,6 +162,13 @@ void viewLocator() {
     () => RecipesViewModel(
       getIt<CatalogRepository>(),
       getIt<OnboardingRepository>(),
+      getIt<RecipeShareRepository>(),
+    ),
+  );
+  getIt.registerFactory<RecipeImportViewModel>(
+    () => RecipeImportViewModel(
+      getIt<CatalogRepository>(),
+      getIt<RecipeShareRepository>(),
     ),
   );
   getIt.registerFactory<SuppliesViewModel>(
@@ -240,7 +248,10 @@ void viewLocator() {
     () => ProductDetailViewModel(getIt<CatalogRepository>()),
   );
   getIt.registerFactory<VersionDetailViewModel>(
-    () => VersionDetailViewModel(getIt<CatalogRepository>()),
+    () => VersionDetailViewModel(
+      getIt<CatalogRepository>(),
+      getIt<RecipeShareRepository>(),
+    ),
   );
   getIt.registerFactory<VersionEditorViewModel>(
     () => VersionEditorViewModel(getIt<CatalogRepository>()),

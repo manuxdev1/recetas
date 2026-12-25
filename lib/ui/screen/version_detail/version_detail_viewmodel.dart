@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:recetas/app/app.router.dart';
 import 'package:recetas/domain/model/catalog/models.dart';
@@ -10,13 +11,14 @@ enum VersionDetailTab { recipe, history }
 
 /// ViewModel de S42 Detalle de versión (costo de hoy, receta e historial).
 class VersionDetailViewModel extends BaseViewModel with NavigatorMixin {
-  VersionDetailViewModel(this._catalogRepository) {
+  VersionDetailViewModel(this._catalogRepository, this._shareRepository) {
     _catalogSub = _catalogRepository.watchChanges.listen(
       (_) => unawaited(load()),
     );
   }
 
   final CatalogRepository _catalogRepository;
+  final RecipeShareRepository _shareRepository;
   StreamSubscription<void>? _catalogSub;
 
   late String _versionId;
@@ -86,6 +88,25 @@ class VersionDetailViewModel extends BaseViewModel with NavigatorMixin {
     await navigationService.navigateToRecordBatchView(
       draft: buildBatchDraftFromDetail(detail),
     );
+  }
+
+  bool _isSharing = false;
+  bool get isSharing => _isSharing;
+
+  /// `false` si no se pudo preparar el archivo. Cerrar la hoja no es un fallo.
+  Future<bool> shareRecipe(Rectangle<double> origin) async {
+    if (_isSharing) return true;
+    _isSharing = true;
+    notifyListeners();
+    try {
+      await _shareRepository.shareRecipe(_versionId, origin: origin);
+      return true;
+    } on RecipeFileException {
+      return false;
+    } finally {
+      _isSharing = false;
+      if (!disposed) notifyListeners();
+    }
   }
 
   void openBatchDetail(String batchId) {

@@ -221,6 +221,13 @@ class _CostSummaryCard extends StatelessWidget {
               ),
             ],
           ),
+          if (stats.unpricedNames.isNotEmpty) ...[
+            verticalSpaceS,
+            Text(
+              l10n.verDetailUnpricedNote(stats.unpricedNames.join(', ')),
+              style: context.text.help,
+            ),
+          ],
           verticalSpaceS,
           GestureDetector(
             behavior: HitTestBehavior.opaque,

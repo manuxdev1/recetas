@@ -647,51 +647,54 @@ class _PurchaseResultHeroCard extends StatelessWidget {
                   ),
                 ],
               ),
-              verticalSpaceS,
-              Wrap(
-                spacing: AppSpacing.s8,
-                runSpacing: AppSpacing.xs4,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: deltaBg,
-                      borderRadius: AppRadius.pillBorder,
-                      border: Border.all(
-                        color: colors.outline,
-                        width: tokens.borderWidth,
+              // La primera compra no tiene con qué compararse.
+              if (supply.lastPriceCup > 0) ...[
+                verticalSpaceS,
+                Wrap(
+                  spacing: AppSpacing.s8,
+                  runSpacing: AppSpacing.xs4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: deltaBg,
+                        borderRadius: AppRadius.pillBorder,
+                        border: Border.all(
+                          color: colors.outline,
+                          width: tokens.borderWidth,
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          AppIcon(deltaIcon, size: 18, color: deltaFg),
+                          horizontalSpaceXs,
+                          Text(
+                            deltaText,
+                            style: AppTextStyles.style(
+                              size: 14,
+                              weight: FontWeight.w800,
+                              color: deltaFg,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        AppIcon(deltaIcon, size: 18, color: deltaFg),
-                        horizontalSpaceXs,
-                        Text(
-                          deltaText,
-                          style: AppTextStyles.style(
-                            size: 14,
-                            weight: FontWeight.w800,
-                            color: deltaFg,
-                          ),
-                        ),
-                      ],
+                    Text(
+                      '${l10n.purchasePreviousRate(MoneyFormat.groupInt(supply.lastPriceCup, locale: locale))}${daysSinceLast != null ? ' · ${l10n.suppliesDaysAgo(daysSinceLast)}' : ''}',
+                      style: AppTextStyles.style(
+                        size: 13,
+                        weight: FontWeight.w400,
+                        color: colors.onPrimary,
+                      ),
                     ),
-                  ),
-                  Text(
-                    '${l10n.purchasePreviousRate(MoneyFormat.groupInt(supply.lastPriceCup, locale: locale))}${daysSinceLast != null ? ' · ${l10n.suppliesDaysAgo(daysSinceLast)}' : ''}',
-                    style: AppTextStyles.style(
-                      size: 13,
-                      weight: FontWeight.w400,
-                      color: colors.onPrimary,
-                    ),
-                  ),
-                ],
-              ),
+                  ],
+                ),
+              ],
               if (impact != null) ...[
                 verticalSpaceM,
                 Container(

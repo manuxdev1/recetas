@@ -7,6 +7,9 @@ abstract class MediaDt {
 
   Future<PhotoCaptureResult> capturePhoto(PhotoCaptureSource source);
 
+  /// Copia una foto temporal a las propias y devuelve su ruta.
+  Future<String> storePhoto(String sourcePath);
+
   Future<void> deleteLocalFile(String? path);
 
   Future<VoiceRecordStartStatus> startVoiceRecording();

@@ -69,6 +69,10 @@ abstract class CatalogRepository {
     bool forceNewVersion = false,
   });
 
+  /// Guarda en una sola operación una receta que llegó de fuera, con lo nuevo
+  /// que necesita, y devuelve el id de su versión.
+  Future<String> saveImportedRecipe(RecipeImportDraft draft);
+
   /// Borra una versión solo si no tiene tandas y no es la única del producto.
   Future<DeleteRecipeVersionResult> deleteRecipeVersion(String versionId);
 

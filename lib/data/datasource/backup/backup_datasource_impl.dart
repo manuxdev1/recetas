@@ -1,25 +1,23 @@
 import 'dart:convert';
 import 'dart:io';
-import 'dart:math';
-import 'dart:ui';
 
 import 'package:archive/archive_io.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:recetas/core/core.dart';
 import 'package:recetas/data/datasource/backup/backup_datasource.dart';
+import 'package:recetas/data/datasource/catalog/datasources.dart';
+import 'package:recetas/data/datasource/device/datasources.dart';
 import 'package:recetas/data/datasource/local/datasources.dart';
 import 'package:recetas/data/datasource/onboarding/datasources.dart';
 import 'package:recetas/data/model/backup/models.dart';
 import 'package:recetas/data/model/settings/models.dart';
 import 'package:recetas/domain/model/backup/models.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:sqflite/sqflite.dart';
 
 /// Implementación de [BackupDt] con un `.zip` común: manifiesto, base SQLite y
 /// la carpeta de fotos y notas de voz. Las carpetas se inyectan en pruebas.
-class BackupImplDt implements BackupDt {
+class BackupImplDt with FileExchange implements BackupDt {
   BackupImplDt(
     this._database,
     this._prefs, {
@@ -29,7 +27,6 @@ class BackupImplDt implements BackupDt {
   }) : _documentsDir = documentsDir,
        _tempDir = tempDir;
 
-  static const String _manifestEntry = 'manifest.json';
   static const String _databaseEntry = 'recetas.db';
   static const String _mediaPrefix = '${LocalMediaPath.folder}/';
   static const int _maxManifestBytes = 64 * 1024;
@@ -39,8 +36,8 @@ class BackupImplDt implements BackupDt {
   final Future<Directory> Function() _documentsDir;
   final Future<Directory> Function() _tempDir;
 
-  /// Copia del archivo elegido que el selector dejó en nuestros temporales.
-  String? _pickedTempPath;
+  @override
+  Future<Directory> temporaryDir() => _tempDir();
 
   Future<Directory> _workDir() async =>
       Directory(p.join((await _tempDir()).path, 'recetas_backup'));
@@ -87,7 +84,10 @@ class BackupImplDt implements BackupDt {
     final zip = ZipFileEncoder()..create(zipPath);
     try {
       zip.addArchiveFile(
-        ArchiveFile.string(_manifestEntry, jsonEncode(manifest.toJson())),
+        ArchiveFile.string(
+          BackupDt.manifestEntry,
+          jsonEncode(manifest.toJson()),
+        ),
       );
       await zip.addFile(databaseCopy, _databaseEntry);
       final media = await _mediaDir();
@@ -110,36 +110,9 @@ class BackupImplDt implements BackupDt {
   }
 
   @override
-  Future<bool> shareFile(String path, {Rectangle<double>? origin}) async {
-    final result = await SharePlus.instance.share(
-      ShareParams(
-        files: [XFile(path, mimeType: 'application/zip')],
-        sharePositionOrigin: origin == null
-            ? null
-            : Rect.fromLTWH(
-                origin.left,
-                origin.top,
-                origin.width,
-                origin.height,
-              ),
-      ),
-    );
-    return result.status != ShareResultStatus.dismissed;
-  }
-
-  @override
   Future<String?> pickFile() async {
     await clearTemp();
-    // Sin filtro de tipo: algunos chats y nubes de Android entregan el zip como
-    // archivo genérico y no se podría elegir. Lo que valga lo decide [stageFile].
-    final picked = (await FilePicker.pickFile())?.path;
-    if (picked == null) return null;
-    // Solo se podrá borrar si es la copia temporal del selector (Android); en
-    // cualquier otro lugar podría ser el archivo original del usuario.
-    if (p.isWithin((await _tempDir()).path, picked)) {
-      _pickedTempPath = picked;
-    }
-    return picked;
+    return pickAnyFile();
   }
 
   @override
@@ -184,7 +157,11 @@ class BackupImplDt implements BackupDt {
     final input = InputFileStream(zipPath);
     try {
       final archive = ZipDecoder().decodeStream(input, verify: true);
-      final manifestFile = archive.find(_manifestEntry);
+      final manifestFile = archive.find(BackupDt.manifestEntry);
+      if (manifestFile == null &&
+          archive.find(RecipeFileDt.recipeEntry) != null) {
+        throw const BackupException(BackupError.recipeFile);
+      }
       if (manifestFile == null || manifestFile.size > _maxManifestBytes) {
         throw const FormatException('Falta el manifiesto');
       }
@@ -313,10 +290,6 @@ class BackupImplDt implements BackupDt {
     await _deleteIncoming();
     final work = await _workDir();
     if (await work.exists()) await work.delete(recursive: true);
-    final picked = _pickedTempPath;
-    _pickedTempPath = null;
-    if (picked != null && await File(picked).exists()) {
-      await File(picked).delete();
-    }
+    await deletePickedCopy();
   }
 }

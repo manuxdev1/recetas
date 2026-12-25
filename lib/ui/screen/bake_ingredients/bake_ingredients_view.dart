@@ -502,10 +502,9 @@ class _IngredientPriceRow extends StatelessWidget {
     final qtyText = scaledQty % 1 == 0
         ? scaledQty.toInt().toString()
         : scaledQty.toStringAsFixed(2).replaceAll('.', ',');
-    final lineCost = MoneyFormat.cup(
-      line.costForMultiplier(multiplier),
-      locale: locale,
-    );
+    final lineCost = line.unitPriceCup <= 0
+        ? context.l10n.prodEditNoPrice
+        : MoneyFormat.cup(line.costForMultiplier(multiplier), locale: locale);
     final priceChanged = line.unitPriceCup != line.defaultPriceCup;
 
     return AnimatedContainer(

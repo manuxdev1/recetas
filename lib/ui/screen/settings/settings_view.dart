@@ -1,11 +1,10 @@
-import 'dart:math' show Rectangle;
-
 import 'package:flutter/material.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:recetas/core/core.dart';
 import 'package:recetas/di/di.dart';
 import 'package:recetas/domain/model/backup/models.dart';
 import 'package:recetas/ui/component/components.dart';
+import 'package:recetas/ui/base/base.dart';
 import 'package:recetas/ui/screen/settings/exchange_rate_sheet.dart';
 import 'package:recetas/ui/screen/settings/settings_viewmodel.dart';
 import 'package:recetas/ui/theme/theme.dart';
@@ -65,15 +64,7 @@ class SettingsView extends StackedView<SettingsViewModel> {
 
     Future<void> runBackupFlow(BuildContext rowContext) async {
       final messenger = ScaffoldMessenger.of(context);
-      // En iPad la hoja del sistema sale desde esta fila.
-      final row = rowContext.findRenderObject()! as RenderBox;
-      final corner = row.localToGlobal(Offset.zero);
-      final origin = Rectangle(
-        corner.dx,
-        corner.dy,
-        row.size.width,
-        row.size.height,
-      );
+      final origin = shareOriginOf(rowContext);
       try {
         late String path;
         await showSteppedProgressSheet(

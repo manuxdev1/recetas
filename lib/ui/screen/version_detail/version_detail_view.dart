@@ -3,6 +3,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:recetas/core/core.dart';
 import 'package:recetas/di/di.dart';
 import 'package:recetas/domain/model/catalog/models.dart';
+import 'package:recetas/ui/base/base.dart';
 import 'package:recetas/ui/screen/version_detail/version_detail_viewmodel.dart';
 import 'package:recetas/ui/theme/theme.dart';
 import 'package:recetas/ui/widgets/widgets.dart';
@@ -91,6 +92,23 @@ class VersionDetailView extends StackedView<VersionDetailViewModel> {
                               children: [
                                 _CostTodayHeroCard(stats: stats),
                                 verticalSpaceM,
+                                if (stats.ingredients.isNotEmpty) ...[
+                                  Builder(
+                                    builder: (buttonContext) =>
+                                        AppButton.secondary(
+                                          expanded: true,
+                                          icon: Symbols.share_rounded,
+                                          label: l10n.shareRecipeCta,
+                                          onPressed: viewModel.isSharing
+                                              ? null
+                                              : () => _shareRecipe(
+                                                  buttonContext,
+                                                  viewModel,
+                                                ),
+                                        ),
+                                  ),
+                                  verticalSpaceM,
+                                ],
                                 AppSegmentedControl<VersionDetailTab>(
                                   selected: viewModel.tab,
                                   expanded: true,
@@ -143,9 +161,8 @@ class VersionDetailView extends StackedView<VersionDetailViewModel> {
                                   expanded: true,
                                   icon: Symbols.delete_rounded,
                                   label: l10n.verDetailDeleteCta,
-                                  onPressed: viewModel.busy(
-                                        'version_detail_delete',
-                                      )
+                                  onPressed:
+                                      viewModel.busy('version_detail_delete')
                                       ? null
                                       : () => _confirmDeleteVersion(
                                           context,
@@ -163,6 +180,16 @@ class VersionDetailView extends StackedView<VersionDetailViewModel> {
         ),
       ),
     );
+  }
+
+  Future<void> _shareRecipe(
+    BuildContext context,
+    VersionDetailViewModel viewModel,
+  ) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final message = context.l10n.shareRecipeFailed;
+    if (await viewModel.shareRecipe(shareOriginOf(context))) return;
+    messenger.showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _confirmDeleteVersion(
@@ -221,7 +248,12 @@ class _CostTodayHeroCard extends StatelessWidget {
       locale: locale,
     );
     final marginStr = MoneyFormat.signedNumber(margin, locale: locale);
-    final note = stats.risenSupplyNames.isNotEmpty
+    final unpriced = stats.unpricedNames;
+    final note = unpriced.isNotEmpty
+        ? l10n.verDetailUnpricedNote(unpriced.join(', '))
+        : stats.product.defaultPriceCup <= 0
+        ? l10n.verDetailNoSalePriceNote
+        : stats.risenSupplyNames.isNotEmpty
         ? l10n.verDetailCostUpNote(
             stats.risenSupplyNames.join(', '),
             priceStr,
@@ -310,8 +342,9 @@ class _RecipeTabBody extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(l10n.verDetailIngredientsTitle, style: context.text.heading),
             Text(
@@ -361,10 +394,12 @@ class _RecipeTabBody extends StatelessWidget {
                       SizedBox(
                         width: 64,
                         child: Text(
-                          MoneyFormat.groupInt(
-                            stats.ingredients[i].lineCostCup,
-                            locale: locale,
-                          ),
+                          stats.ingredients[i].supplyUnitPriceCup <= 0
+                              ? l10n.prodEditNoPrice
+                              : MoneyFormat.groupInt(
+                                  stats.ingredients[i].lineCostCup,
+                                  locale: locale,
+                                ),
                           textAlign: TextAlign.right,
                           style: context.text.help.copyWith(
                             fontFeatures: const [FontFeature.tabularFigures()],

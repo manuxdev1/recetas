@@ -118,6 +118,12 @@ class VersionFullStats {
 
   int get costDeltaCup =>
       previousUnitCostCup == null ? 0 : todayUnitCostCup - previousUnitCostCup!;
+
+  /// Ingredientes sin precio: el costo real es más alto que el calculado.
+  List<String> get unpricedNames => [
+    for (final line in ingredients)
+      if (line.supplyUnitPriceCup <= 0) line.supplyName,
+  ];
 }
 
 /// Borrador de producto nuevo o editado para S45.

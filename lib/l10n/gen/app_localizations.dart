@@ -3565,6 +3565,12 @@ abstract class AppLocalizations {
   /// **'Ese archivo no es una copia de Recetas o está dañado. No se cambió nada en este teléfono.'**
   String get restoreErrorInvalid;
 
+  /// No description provided for @restoreErrorRecipe.
+  ///
+  /// In es, this message translates to:
+  /// **'Este archivo es una receta, no una copia de seguridad. Ábrela desde la pestaña Recetas, en «Abrir receta».'**
+  String get restoreErrorRecipe;
+
   /// No description provided for @restoreErrorNewer.
   ///
   /// In es, this message translates to:
@@ -6841,6 +6847,360 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ya lo hice sin temporizador'**
   String get bakeSelectRecordBatchCta;
+
+  /// No description provided for @shareRecipeCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir receta'**
+  String get shareRecipeCta;
+
+  /// No description provided for @shareRecipeFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo preparar la receta para compartir. Prueba otra vez.'**
+  String get shareRecipeFailed;
+
+  /// No description provided for @recipesOpenCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir receta'**
+  String get recipesOpenCta;
+
+  /// No description provided for @openRecipeErrorInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese archivo no es una receta de esta app o está dañado. No se cambió nada.'**
+  String get openRecipeErrorInvalid;
+
+  /// No description provided for @openRecipeErrorBackup.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese archivo es una copia de seguridad, no una receta. Para usarlo ve a Ajustes, «Recuperar una copia».'**
+  String get openRecipeErrorBackup;
+
+  /// No description provided for @openRecipeErrorNewer.
+  ///
+  /// In es, this message translates to:
+  /// **'Esa receta se hizo con una versión más nueva de la app. Actualiza la app y prueba otra vez.'**
+  String get openRecipeErrorNewer;
+
+  /// No description provided for @openRecipeErrorFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo abrir el archivo. Si está en la nube, descárgalo primero.'**
+  String get openRecipeErrorFailed;
+
+  /// No description provided for @importTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisar receta'**
+  String get importTitle;
+
+  /// No description provided for @importSummary.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienes {have} de {total}'**
+  String importSummary(int have, int total);
+
+  /// No description provided for @importSummaryHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Ingredientes para hacer una tanda'**
+  String get importSummaryHint;
+
+  /// No description provided for @importPendingIngredients.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Falta decidir 1 ingrediente} other{Falta decidir {count} ingredientes}}'**
+  String importPendingIngredients(int count);
+
+  /// No description provided for @importPendingName.
+  ///
+  /// In es, this message translates to:
+  /// **'Ponle un nombre al producto'**
+  String get importPendingName;
+
+  /// No description provided for @importPendingSameName.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige cómo guardarla: ya tienes un producto con ese nombre'**
+  String get importPendingSameName;
+
+  /// No description provided for @importPendingEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'La receta necesita al menos un ingrediente'**
+  String get importPendingEmpty;
+
+  /// No description provided for @importSaveCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar receta'**
+  String get importSaveCta;
+
+  /// No description provided for @importSaveError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo guardar. Toca para probar otra vez'**
+  String get importSaveError;
+
+  /// No description provided for @importAddAllMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'Anotar para comprar lo que no tienes'**
+  String get importAddAllMissing;
+
+  /// No description provided for @importStateEnough.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo tienes'**
+  String get importStateEnough;
+
+  /// No description provided for @importStateLow.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienes poco'**
+  String get importStateLow;
+
+  /// No description provided for @importStateMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'Te falta'**
+  String get importStateMissing;
+
+  /// No description provided for @importStateToBuy.
+  ///
+  /// In es, this message translates to:
+  /// **'Por comprar'**
+  String get importStateToBuy;
+
+  /// No description provided for @importStateAdded.
+  ///
+  /// In es, this message translates to:
+  /// **'Insumo nuevo'**
+  String get importStateAdded;
+
+  /// No description provided for @importStateMatch.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuál es?'**
+  String get importStateMatch;
+
+  /// No description provided for @importStateQuantity.
+  ///
+  /// In es, this message translates to:
+  /// **'Falta la cantidad'**
+  String get importStateQuantity;
+
+  /// No description provided for @importStateUnit.
+  ///
+  /// In es, this message translates to:
+  /// **'Falta la unidad'**
+  String get importStateUnit;
+
+  /// No description provided for @importStateEquivalence.
+  ///
+  /// In es, this message translates to:
+  /// **'Falta una medida'**
+  String get importStateEquivalence;
+
+  /// No description provided for @importUses.
+  ///
+  /// In es, this message translates to:
+  /// **'Usa tu insumo: {name}'**
+  String importUses(String name);
+
+  /// No description provided for @importOriginal.
+  ///
+  /// In es, this message translates to:
+  /// **'La receta dice: {text}'**
+  String importOriginal(String text);
+
+  /// No description provided for @importShortage.
+  ///
+  /// In es, this message translates to:
+  /// **'Para una tanda necesitas {quantity} más'**
+  String importShortage(String quantity);
+
+  /// No description provided for @importToBuyNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Saldrá en tu lista de compras'**
+  String get importToBuyNote;
+
+  /// No description provided for @importShared.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} sale más de una vez: se guarda junto, sumado'**
+  String importShared(String name);
+
+  /// No description provided for @importMeasureNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Quien la hizo cuenta {theirs} por {buyUnit}. Tú cuentas {mine}: se usa lo tuyo.'**
+  String importMeasureNote(String theirs, String buyUnit, String mine);
+
+  /// No description provided for @importCandidate.
+  ///
+  /// In es, this message translates to:
+  /// **'Es {name}'**
+  String importCandidate(String name);
+
+  /// No description provided for @importNoCandidate.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguno de estos'**
+  String get importNoCandidate;
+
+  /// No description provided for @importBuy.
+  ///
+  /// In es, this message translates to:
+  /// **'Hay que comprarlo'**
+  String get importBuy;
+
+  /// No description provided for @importUseOther.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar otro insumo mío'**
+  String get importUseOther;
+
+  /// No description provided for @importAddNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar como insumo nuevo'**
+  String get importAddNew;
+
+  /// No description provided for @importRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar de la receta'**
+  String get importRemove;
+
+  /// No description provided for @importMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Más opciones para {name}'**
+  String importMore(String name);
+
+  /// No description provided for @importEquivalenceBody.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} se compra por {buyUnit} y la receta lo pide en {recipeUnit}. Di cuántos {recipeUnit} trae 1 {buyUnit}, o cambia la unidad.'**
+  String importEquivalenceBody(String name, String buyUnit, String recipeUnit);
+
+  /// No description provided for @importEquivalence.
+  ///
+  /// In es, this message translates to:
+  /// **'1 {buyUnit} = {amount} {recipeUnit}'**
+  String importEquivalence(String buyUnit, String amount, String recipeUnit);
+
+  /// No description provided for @importQuantityHint.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuánto?'**
+  String get importQuantityHint;
+
+  /// No description provided for @importUnitHint.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Unidad?'**
+  String get importUnitHint;
+
+  /// No description provided for @importUnitTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿En qué unidad lleva {name}?'**
+  String importUnitTitle(String name);
+
+  /// No description provided for @importNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del producto'**
+  String get importNameLabel;
+
+  /// No description provided for @importSameNameTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya tienes «{name}». ¿Cómo guardas esta?'**
+  String importSameNameTitle(String name);
+
+  /// No description provided for @importAsVersion.
+  ///
+  /// In es, this message translates to:
+  /// **'Como otra versión de «{name}»'**
+  String importAsVersion(String name);
+
+  /// No description provided for @importAsSeparate.
+  ///
+  /// In es, this message translates to:
+  /// **'Como un producto aparte'**
+  String get importAsSeparate;
+
+  /// No description provided for @importYieldMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'La receta no dice cuántos salen: revisa este número.'**
+  String get importYieldMissing;
+
+  /// No description provided for @importNoStages.
+  ///
+  /// In es, this message translates to:
+  /// **'La receta no dice cómo hornearla. Ajusta esta etapa después de guardarla.'**
+  String get importNoStages;
+
+  /// No description provided for @importUnpricedLead.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin precio: {names}. '**
+  String importUnpricedLead(String names);
+
+  /// No description provided for @importUnpricedBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Hasta que los pongas, el costo saldrá más bajo que el real.'**
+  String get importUnpricedBody;
+
+  /// No description provided for @importPickTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuál de tus insumos usas?'**
+  String get importPickTitle;
+
+  /// No description provided for @importPickEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no tienes insumos. Agrégalo como nuevo.'**
+  String get importPickEmpty;
+
+  /// No description provided for @importPickStock.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienes {quantity}'**
+  String importPickStock(String quantity);
+
+  /// No description provided for @supplyNewPriceOptionalHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Si no lo sabes, déjalo en 0 y ponlo cuando compres.'**
+  String get supplyNewPriceOptionalHint;
+
+  /// No description provided for @supplyNewToBuy.
+  ///
+  /// In es, this message translates to:
+  /// **'Hay que comprarlo'**
+  String get supplyNewToBuy;
+
+  /// No description provided for @verDetailUnpricedNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Falta el precio de {supplies}: el costo real es más alto.'**
+  String verDetailUnpricedNote(String supplies);
+
+  /// No description provided for @verDetailNoSalePriceNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no tiene precio de venta.'**
+  String get verDetailNoSalePriceNote;
 }
 
 class _AppLocalizationsDelegate

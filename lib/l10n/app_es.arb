@@ -1089,6 +1089,7 @@
   "restoreSwapStep": "Poniendo tus datos de vuelta…",
   "restoreDone": "Tus datos ya están en este teléfono",
   "restoreErrorInvalid": "Ese archivo no es una copia de Recetas o está dañado. No se cambió nada en este teléfono.",
+  "restoreErrorRecipe": "Este archivo es una receta, no una copia de seguridad. Ábrela desde la pestaña Recetas, en «Abrir receta».",
   "restoreErrorNewer": "Esa copia se hizo con una versión más nueva de la app. Actualiza la app y prueba otra vez. No se cambió nada en este teléfono.",
   "restoreErrorFailed": "No se pudo recuperar la copia. Lo que tienes en este teléfono sigue igual. Si el archivo está en la nube, descárgalo primero.",
   "settingsClearSampleTitle": "Empezar limpio (borrar ejemplos)",
@@ -2505,5 +2506,156 @@
   "recordBatchSaveCta": "Registrar tanda",
   "recordBatchSavedSnack": "Tanda registrada. Ya puedes venderla.",
   "recordBatchCta": "Ya lo hice",
-  "bakeSelectRecordBatchCta": "Ya lo hice sin temporizador"
+  "bakeSelectRecordBatchCta": "Ya lo hice sin temporizador",
+  "shareRecipeCta": "Compartir receta",
+  "shareRecipeFailed": "No se pudo preparar la receta para compartir. Prueba otra vez.",
+  "recipesOpenCta": "Abrir receta",
+  "openRecipeErrorInvalid": "Ese archivo no es una receta de esta app o está dañado. No se cambió nada.",
+  "openRecipeErrorBackup": "Ese archivo es una copia de seguridad, no una receta. Para usarlo ve a Ajustes, «Recuperar una copia».",
+  "openRecipeErrorNewer": "Esa receta se hizo con una versión más nueva de la app. Actualiza la app y prueba otra vez.",
+  "openRecipeErrorFailed": "No se pudo abrir el archivo. Si está en la nube, descárgalo primero.",
+  "importTitle": "Revisar receta",
+  "importSummary": "Tienes {have} de {total}",
+  "@importSummary": {
+    "placeholders": {
+      "have": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "importSummaryHint": "Ingredientes para hacer una tanda",
+  "importPendingIngredients": "{count, plural, =1{Falta decidir 1 ingrediente} other{Falta decidir {count} ingredientes}}",
+  "@importPendingIngredients": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "importPendingName": "Ponle un nombre al producto",
+  "importPendingSameName": "Elige cómo guardarla: ya tienes un producto con ese nombre",
+  "importPendingEmpty": "La receta necesita al menos un ingrediente",
+  "importSaveCta": "Guardar receta",
+  "importSaveError": "No se pudo guardar. Toca para probar otra vez",
+  "importAddAllMissing": "Anotar para comprar lo que no tienes",
+  "importStateEnough": "Lo tienes",
+  "importStateLow": "Tienes poco",
+  "importStateMissing": "Te falta",
+  "importStateToBuy": "Por comprar",
+  "importStateAdded": "Insumo nuevo",
+  "importStateMatch": "¿Cuál es?",
+  "importStateQuantity": "Falta la cantidad",
+  "importStateUnit": "Falta la unidad",
+  "importStateEquivalence": "Falta una medida",
+  "importUses": "Usa tu insumo: {name}",
+  "@importUses": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "importOriginal": "La receta dice: {text}",
+  "@importOriginal": {
+    "placeholders": {
+      "text": { "type": "String" }
+    }
+  },
+  "importShortage": "Para una tanda necesitas {quantity} más",
+  "@importShortage": {
+    "placeholders": {
+      "quantity": { "type": "String" }
+    }
+  },
+  "importToBuyNote": "Saldrá en tu lista de compras",
+  "importShared": "{name} sale más de una vez: se guarda junto, sumado",
+  "@importShared": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "importMeasureNote": "Quien la hizo cuenta {theirs} por {buyUnit}. Tú cuentas {mine}: se usa lo tuyo.",
+  "@importMeasureNote": {
+    "placeholders": {
+      "theirs": { "type": "String" },
+      "buyUnit": { "type": "String" },
+      "mine": { "type": "String" }
+    }
+  },
+  "importCandidate": "Es {name}",
+  "@importCandidate": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "importNoCandidate": "Ninguno de estos",
+  "importBuy": "Hay que comprarlo",
+  "importUseOther": "Usar otro insumo mío",
+  "importAddNew": "Agregar como insumo nuevo",
+  "importRemove": "Quitar de la receta",
+  "importMore": "Más opciones para {name}",
+  "@importMore": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "importEquivalenceBody": "{name} se compra por {buyUnit} y la receta lo pide en {recipeUnit}. Di cuántos {recipeUnit} trae 1 {buyUnit}, o cambia la unidad.",
+  "@importEquivalenceBody": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "buyUnit": { "type": "String" },
+      "recipeUnit": { "type": "String" }
+    }
+  },
+  "importEquivalence": "1 {buyUnit} = {amount} {recipeUnit}",
+  "@importEquivalence": {
+    "placeholders": {
+      "buyUnit": { "type": "String" },
+      "amount": { "type": "String" },
+      "recipeUnit": { "type": "String" }
+    }
+  },
+  "importQuantityHint": "¿Cuánto?",
+  "importUnitHint": "¿Unidad?",
+  "importUnitTitle": "¿En qué unidad lleva {name}?",
+  "@importUnitTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "importNameLabel": "Nombre del producto",
+  "importSameNameTitle": "Ya tienes «{name}». ¿Cómo guardas esta?",
+  "@importSameNameTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "importAsVersion": "Como otra versión de «{name}»",
+  "@importAsVersion": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "importAsSeparate": "Como un producto aparte",
+  "importYieldMissing": "La receta no dice cuántos salen: revisa este número.",
+  "importNoStages": "La receta no dice cómo hornearla. Ajusta esta etapa después de guardarla.",
+  "importUnpricedLead": "Sin precio: {names}. ",
+  "@importUnpricedLead": {
+    "placeholders": {
+      "names": { "type": "String" }
+    }
+  },
+  "importUnpricedBody": "Hasta que los pongas, el costo saldrá más bajo que el real.",
+  "importPickTitle": "¿Cuál de tus insumos usas?",
+  "importPickEmpty": "Todavía no tienes insumos. Agrégalo como nuevo.",
+  "importPickStock": "Tienes {quantity}",
+  "@importPickStock": {
+    "placeholders": {
+      "quantity": { "type": "String" }
+    }
+  },
+  "supplyNewPriceOptionalHint": "Si no lo sabes, déjalo en 0 y ponlo cuando compres.",
+  "supplyNewToBuy": "Hay que comprarlo",
+  "verDetailUnpricedNote": "Falta el precio de {supplies}: el costo real es más alto.",
+  "@verDetailUnpricedNote": {
+    "placeholders": {
+      "supplies": { "type": "String" }
+    }
+  },
+  "verDetailNoSalePriceNote": "Todavía no tiene precio de venta."
 }

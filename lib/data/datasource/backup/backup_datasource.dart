@@ -5,6 +5,9 @@ import 'package:recetas/data/model/settings/models.dart';
 
 /// Contrato del archivo de copia: armarlo, enviarlo, elegirlo y ponerlo en uso.
 abstract class BackupDt {
+  /// Entrada que identifica al archivo de una copia.
+  static const String manifestEntry = 'manifest.json';
+
   static const String lastBackupKey = 'backup_last_at';
 
   /// Marca de ejemplo previa al cambio, por si hay que deshacerlo al arrancar.

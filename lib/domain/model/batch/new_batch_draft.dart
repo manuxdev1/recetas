@@ -85,6 +85,12 @@ class NewBatchDraft {
 
   int get totalCostCup => ingredientsCostCup + extrasCostCup;
 
+  /// Ingredientes sin precio: el costo real de la tanda es más alto.
+  List<String> get unpricedNames => [
+    for (final line in ingredients)
+      if (line.unitPriceCup <= 0) line.supplyName,
+  ];
+
   int get estimatedUnitCostCup =>
       expectedUnits > 0 ? (totalCostCup / expectedUnits).round() : 0;
 

@@ -16,12 +16,18 @@ import 'package:record/record.dart';
 /// Implementación nativa Android + iOS de [MediaDt] con `image_picker`,
 /// `record` y `audioplayers`, con respaldo seguro si no hay plugins (tests).
 class MediaImplDt implements MediaDt {
-  MediaImplDt({ImagePicker? picker, bool enabled = true})
-    : _picker = picker ?? ImagePicker(),
-      _enabled = enabled;
+  MediaImplDt({
+    ImagePicker? picker,
+    bool enabled = true,
+    Future<Directory> Function() documentsDir =
+        getApplicationDocumentsDirectory,
+  }) : _picker = picker ?? ImagePicker(),
+       _enabled = enabled,
+       _documentsDir = documentsDir;
 
   final ImagePicker _picker;
   final bool _enabled;
+  final Future<Directory> Function() _documentsDir;
 
   AudioRecorder? _recorder;
   AudioPlayer? _player;
@@ -35,13 +41,13 @@ class MediaImplDt implements MediaDt {
   Future<void> init() async {
     if (!_enabled || kIsWeb) return;
     try {
-      final docs = await getApplicationDocumentsDirectory();
+      final docs = await _documentsDir();
       LocalMediaPath.configure(docs.path);
     } catch (_) {}
   }
 
   Future<Directory> _ensureMediaDir() async {
-    final docs = await getApplicationDocumentsDirectory();
+    final docs = await _documentsDir();
     LocalMediaPath.configure(docs.path);
     final dir = Directory(p.join(docs.path, LocalMediaPath.folder));
     if (!await dir.exists()) {
@@ -70,15 +76,7 @@ class MediaImplDt implements MediaDt {
         return const PhotoCaptureResult(status: PhotoCaptureStatus.cancelled);
       }
 
-      final dir = await _ensureMediaDir();
-      final ext = p.extension(picked.path).isEmpty
-          ? '.jpg'
-          : p.extension(picked.path);
-      final targetPath = p.join(
-        dir.path,
-        'photo_${DateTime.now().millisecondsSinceEpoch}$ext',
-      );
-      await File(picked.path).copy(targetPath);
+      final targetPath = await storePhoto(picked.path);
       await AppAudioSession.ensurePlayback();
       return PhotoCaptureResult(
         status: PhotoCaptureStatus.success,
@@ -119,6 +117,20 @@ class MediaImplDt implements MediaDt {
             : PhotoCaptureStatus.error,
       );
     }
+  }
+
+  @override
+  Future<String> storePhoto(String sourcePath) async {
+    final dir = await _ensureMediaDir();
+    final ext = p.extension(sourcePath).isEmpty
+        ? '.jpg'
+        : p.extension(sourcePath);
+    final targetPath = p.join(
+      dir.path,
+      'photo_${DateTime.now().millisecondsSinceEpoch}$ext',
+    );
+    await File(sourcePath).copy(targetPath);
+    return targetPath;
   }
 
   @override

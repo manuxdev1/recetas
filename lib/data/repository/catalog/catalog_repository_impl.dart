@@ -1,15 +1,17 @@
 import 'dart:async';
 
 import 'package:recetas/data/datasource/catalog/datasources.dart';
+import 'package:recetas/data/datasource/device/datasources.dart';
 import 'package:recetas/data/model/catalog/models.dart';
 import 'package:recetas/domain/model/catalog/models.dart';
 import 'package:recetas/domain/repository/catalog/repositories.dart';
 
 /// Implementación del repositorio de catálogo delegando mapeo a los DTOs.
 class CatalogRepositoryImpl implements CatalogRepository {
-  CatalogRepositoryImpl(this._datasource);
+  CatalogRepositoryImpl(this._datasource, this._media);
 
   final CatalogDt _datasource;
+  final MediaDt _media;
   final StreamController<void> _changesController =
       StreamController<void>.broadcast(sync: true);
 
@@ -218,6 +220,25 @@ class CatalogRepositoryImpl implements CatalogRepository {
     );
     _notifyChanged();
     return dto.toDomain();
+  }
+
+  @override
+  Future<String> saveImportedRecipe(RecipeImportDraft draft) async {
+    final photoPath = draft.newProduct == null ? null : draft.photoPath;
+    final photoKey = photoPath == null
+        ? null
+        : await _media.storePhoto(photoPath);
+    final String versionId;
+    try {
+      versionId = await _datasource.insertImportedRecipe(
+        RecipeImportDraftDto.fromDomain(draft, photoKey: photoKey),
+      );
+    } catch (_) {
+      if (photoKey != null) await _media.deleteLocalFile(photoKey);
+      rethrow;
+    }
+    _notifyChanged();
+    return versionId;
   }
 
   @override
