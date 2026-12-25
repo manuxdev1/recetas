@@ -9,9 +9,32 @@ import 'package:recetas/ui/widgets/app_button.dart';
 import 'package:recetas/ui/widgets/app_icon.dart';
 import 'package:recetas/ui/widgets/motion/pressable.dart';
 
+/// Lo común a los dos teclados: el valor con que se abren se reemplaza al
+/// escribir, para que sobre un 1 escribir 20 dé 20 y no 120.
+abstract class _KeypadController extends ValueNotifier<String> {
+  _KeypadController(super.value) : _replacesOnType = value.isNotEmpty;
+
+  bool _replacesOnType;
+
+  /// La próxima cifra borra lo que hay. Deja de valer con la primera tecla.
+  bool get replacesOnType => _replacesOnType;
+
+  void pressKey(String key) {
+    if (_replacesOnType) {
+      _replacesOnType = false;
+      // Borrar corrige lo que había en vez de empezar de nuevo.
+      if (key != 'del') value = '';
+    }
+    if (key != 'del') return _append(key);
+    if (value.isNotEmpty) value = value.substring(0, value.length - 1);
+  }
+
+  void _append(String key);
+}
+
 /// Controlador puro de entrada de dígitos para [NumericKeypad].
 /// Expuesto para pruebas unitarias y de widgets directas.
-class NumericKeypadController extends ValueNotifier<String> {
+class NumericKeypadController extends _KeypadController {
   NumericKeypadController({int initialValue = 0, this.maxDigits = 7})
     : super(initialValue > 0 ? initialValue.toString() : '');
 
@@ -19,13 +42,8 @@ class NumericKeypadController extends ValueNotifier<String> {
 
   int get intValue => int.tryParse(value) ?? 0;
 
-  void pressKey(String key) {
-    if (key == 'del') {
-      if (value.isNotEmpty) {
-        value = value.substring(0, value.length - 1);
-      }
-      return;
-    }
+  @override
+  void _append(String key) {
     if (value.length >= maxDigits) return;
     if (value.isEmpty || value == '0') {
       if (key == '00' || key == '0') {
@@ -56,7 +74,7 @@ class NumericKeypadController extends ValueNotifier<String> {
 }
 
 /// Controlador puro de entrada decimal para [showDecimalKeypadSheet].
-class DecimalKeypadController extends ValueNotifier<String> {
+class DecimalKeypadController extends _KeypadController {
   DecimalKeypadController({double initialValue = 0, this.maxChars = 6})
     : super(NumericKeypadController._formatInitialDecimal(initialValue));
 
@@ -64,13 +82,8 @@ class DecimalKeypadController extends ValueNotifier<String> {
 
   double get doubleValue => double.tryParse(value.replaceAll(',', '.')) ?? 0.0;
 
-  void pressKey(String key) {
-    if (key == 'del') {
-      if (value.isNotEmpty) {
-        value = value.substring(0, value.length - 1);
-      }
-      return;
-    }
+  @override
+  void _append(String key) {
     if (value.length >= maxChars) return;
     if (key == ',' || key == '.') {
       if (value.contains('.')) return;
@@ -307,6 +320,7 @@ class _KeypadSheetShell extends HookWidget {
   const _KeypadSheetShell({
     this.title,
     required this.displayValue,
+    required this.replacesOnType,
     this.suffix,
     this.helperText,
     this.decimalSeparator,
@@ -320,6 +334,9 @@ class _KeypadSheetShell extends HookWidget {
 
   final String? title;
   final String displayValue;
+
+  /// Marca el número como seleccionado: lo que se escriba lo reemplaza.
+  final bool replacesOnType;
   final String? suffix;
   final String? helperText;
   final String? decimalSeparator;
@@ -395,15 +412,25 @@ class _KeypadSheetShell extends HookWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Flexible(
-                  child: Text(
-                    displayValue,
-                    style: AppTextStyles.style(
-                      size: 36,
-                      weight: FontWeight.w800,
-                      height: 1.05,
-                      letterSpacing: -1.0,
-                      color: colors.onSurface,
-                      tabular: true,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: replacesOnType
+                          ? colors.primary
+                          : colors.surfaceContainerLow,
+                      borderRadius: AppRadius.keyBorder,
+                    ),
+                    child: Text(
+                      displayValue,
+                      style: AppTextStyles.style(
+                        size: 36,
+                        weight: FontWeight.w800,
+                        height: 1.05,
+                        letterSpacing: -1.0,
+                        color: replacesOnType
+                            ? colors.onPrimary
+                            : colors.onSurface,
+                        tabular: true,
+                      ),
                     ),
                   ),
                 ),
@@ -500,6 +527,7 @@ class _NumericKeypadSheetContent extends HookWidget {
         return _KeypadSheetShell(
           title: title,
           displayValue: grouped,
+          replacesOnType: controller.replacesOnType,
           suffix: suffix,
           helperText: helperText,
           onKeyPressed: controller.pressKey,
@@ -549,6 +577,7 @@ class _DecimalKeypadSheetContent extends HookWidget {
         return _KeypadSheetShell(
           title: title,
           displayValue: controller.formatted(locale),
+          replacesOnType: controller.replacesOnType,
           suffix: suffix,
           helperText: helperBuilder?.call(currentVal),
           decimalSeparator: sep,
