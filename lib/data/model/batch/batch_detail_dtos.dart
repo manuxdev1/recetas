@@ -242,6 +242,7 @@ class BatchDetailDto {
     required this.extraCosts,
     required this.events,
     required this.movements,
+    this.suggestedWorkMinutes,
   });
 
   final BatchDto batch;
@@ -253,6 +254,7 @@ class BatchDetailDto {
   final List<BatchExtraCostDto> extraCosts;
   final List<BatchEventDto> events;
   final List<BatchMovementDto> movements;
+  final int? suggestedWorkMinutes;
 
   BatchDetail toDomain() {
     return BatchDetail(
@@ -265,6 +267,7 @@ class BatchDetailDto {
       extraCosts: extraCosts.map((e) => e.toDomain()).toList(),
       events: events.map((e) => e.toDomain()).toList(),
       movements: movements.map((e) => e.toDomain()).toList(),
+      suggestedWorkMinutes: suggestedWorkMinutes,
     );
   }
 }

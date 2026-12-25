@@ -3104,11 +3104,88 @@
     }
   },
   "bakeAdviceHoldHint": "¿Ya no los tienes? Anota la venta, la cuenta del lugar o la pérdida.",
+  "bakeAdvicePlannedTitle": "Ya lo tienes en tu plan",
+  "bakeAdviceOpenPlan": "Abrir «Voy a hornear»",
   "bakeAdviceNothingTitle": "Hoy no te hace falta hornear",
   "bakeAdviceNothingBody": "No tienes encargos sin cubrir ni nada que convenga hacer hoy.",
   "bakeAdviceGapTitle": "Todavía no te podemos aconsejar",
   "bakeAdviceGapRecipes": "Crea una receta y anota lo que vendes. Con eso te decimos qué te conviene hacer.",
   "bakeAdviceGapSales": "No hay ventas en las últimas 2 semanas. Anota lo que vendes en casa y en los lugares.",
   "bakeAdviceGapDays": "Solo hay ventas de un día. Anota otro día más y te decimos cuándo se te acaba.",
-  "bakeAdviceFootnote": "Es solo un consejo, con tus encargos y lo que vendiste en las últimas 2 semanas."
+  "bakeAdviceFootnote": "Es solo un consejo, con tus encargos y lo que vendiste en las últimas 2 semanas.",
+  "settingsHourTitle": "Lo que vale tu hora",
+  "settingsHourOff": "Sin usar. Ponle un valor y te decimos a cuánto te sale cada hora de trabajo.",
+  "settingsHourOn": "{amount}. Solo para comparar: no cambia tu ganancia.",
+  "@settingsHourOn": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "settingsHourAsk": "¿Cuánto vale una hora tuya?",
+  "settingsHourKeypadHelper": "Solo para comparar: no cambia tu ganancia. Con 0 no se usa.",
+  "workTimeTitle": "Tu tiempo",
+  "workTimeAdd": "Anota cuánto trabajas en una tanda y te decimos a cuánto te sale la hora.",
+  "workTimeAddBatch": "Anota cuánto trabajaste en esta tanda y te decimos a cuánto te sale la hora.",
+  "workTimeAskRecipe": "¿Cuánto trabajas en una tanda?",
+  "workTimeAskBatch": "¿Cuánto trabajaste en esta tanda?",
+  "workTimeKeypadHelper": "{time} con las manos ocupadas, sin contar el horno.",
+  "@workTimeKeypadHelper": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "workTimeKeypadEmpty": "Minutos con las manos ocupadas, sin contar el horno. Con 0 queda sin anotar.",
+  "workTimeEditorHint": "Con las manos ocupadas, sin contar el horno. Es igual si haces media tanda o el doble; si un día cambia, lo corriges en la tanda.",
+  "workTimePerHour": "Te sale a {amount} la hora",
+  "@workTimePerHour": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "workTimeCovers": "Cubre tu hora ({value})",
+  "@workTimeCovers": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "workTimeShort": "Te faltan {missing} por hora para llegar a {value}",
+  "@workTimeShort": {
+    "placeholders": {
+      "missing": { "type": "String" },
+      "value": { "type": "String" }
+    }
+  },
+  "workTimeExpected": "Si vendes toda la tanda al precio de hoy.",
+  "workTimeSoFar": "Con lo vendido hasta ahora: todavía {units, plural, =1{queda 1} other{quedan {units}}} por vender.",
+  "@workTimeSoFar": {
+    "placeholders": {
+      "units": { "type": "int" }
+    }
+  },
+  "workTimeNoSales": "Todavía no hay ventas de esta tanda.",
+  "workTimeNoPrice": "Pon el precio de venta para saber a cuánto te sale la hora.",
+  "workTimeNoCost": "No sabemos a cuánto te sale la hora: falta el precio o la medida de {names}.",
+  "@workTimeNoCost": {
+    "placeholders": {
+      "names": { "type": "String" }
+    }
+  },
+  "workTimeReportTitle": "Por hora de trabajo",
+  "workTimeReportNote": "{made, plural, =1{Con lo ganado hasta hoy en la única tanda que hiciste en estos días.} other{Con lo ganado hasta hoy en {counted} de las {made} tandas que hiciste en estos días.}} Solo cuentan las que tienen tu tiempo anotado y ya vendiste algo.",
+  "@workTimeReportNote": {
+    "placeholders": {
+      "counted": { "type": "int" },
+      "made": { "type": "int" }
+    }
+  },
+  "workTimeReportEmpty": "Ninguna tanda de estos días tiene tu tiempo anotado, algo vendido y todos los precios. Ábrela para ver qué le falta.",
+  "workTimeCompareRow": "Por hora",
+  "workTimeCompareHint": "de trabajo",
+  "workTimeCalcNote": "Son {unit} más en cada unidad. Para cubrir también tu hora, véndela al menos a {price}.",
+  "@workTimeCalcNote": {
+    "placeholders": {
+      "unit": { "type": "String" },
+      "price": { "type": "String" }
+    }
+  }
 }

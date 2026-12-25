@@ -127,3 +127,27 @@ abstract final class PriceMath {
     return ((value + 4) ~/ 5) * 5;
   }
 }
+
+/// El valor de su trabajo. Es una lectura aparte: nunca entra en el costo, la
+/// Ganancia ni el Bolsillo, porque ese dinero no salió de ningún lado.
+abstract final class WorkTimeMath {
+  /// Lo que deja cada hora de trabajo; `null` si falta la ganancia o el tiempo.
+  static int? perHourCup({required int? profitCup, required int? minutes}) =>
+      profitCup == null || minutes == null || minutes <= 0
+      ? null
+      : (profitCup * 60 / minutes).round();
+
+  /// El menor precio, en múltiplos de 5, con el que la tanda paga los gastos y
+  /// las horas de trabajo.
+  static int minUnitPriceCup({
+    required int batchCostCup,
+    required int minutes,
+    required int hourlyValueCup,
+    required int units,
+  }) {
+    // En enteros: con decimales, un 45 justo podría subir a 50.
+    final sixtieths = batchCostCup * 60 + hourlyValueCup * minutes;
+    final perUnit = 60 * units;
+    return PriceMath.roundToFiveCeil((sixtieths + perUnit - 1) ~/ perUnit);
+  }
+}

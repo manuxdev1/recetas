@@ -918,6 +918,49 @@ class DashboardImplDt implements DashboardDt {
       byProduct: normalizeRows(rawProd),
       byBatch: normalizeRows(rawBatch),
       byPlace: normalizeRows(rawPlace),
+      workTime: await _fetchWorkTime(fromMs, toMs),
+    );
+  }
+
+  Future<WorkTimeSummaryDto> _fetchWorkTime(int fromMs, int toMs) async {
+    // Con un insumo sin precio, ni corregido después, la ganancia sale inflada: esa tanda no cuenta.
+    final rows = await _database.db.rawQuery(
+      '''
+      SELECT
+        b.id,
+        b.work_minutes > 0 AND NOT EXISTS (
+          SELECT 1 FROM batch_ingredients bi
+          WHERE bi.batch_id = b.id AND bi.frozen_unit_price_cup <= 0
+            AND NOT EXISTS (
+              SELECT 1 FROM batch_events be
+              WHERE be.batch_id = b.id AND be.kind = 'price_override'
+                AND be.supply_id = bi.supply_id AND be.cost_delta_cup > 0
+            )
+        ) AS usable
+      FROM batches b
+      WHERE b.status = 'completed' AND b.started_at >= ? AND b.started_at < ?
+      ''',
+      [fromMs, toMs],
+    );
+    var counted = 0;
+    var minutes = 0;
+    var profit = 0;
+    for (final row in rows) {
+      if (row['usable'] != 1) continue;
+      // La misma cuenta que enseña el detalle de la tanda.
+      final batch = (await _batchDatasource.fetchBatchById(
+        row['id']! as String,
+      ))!.toDomain();
+      if (batch.realizedPerHourCup == null) continue;
+      counted++;
+      minutes += batch.workMinutes!;
+      profit += batch.realizedProfitCup;
+    }
+    return WorkTimeSummaryDto(
+      batchesMade: rows.length,
+      batchesCounted: counted,
+      minutes: minutes,
+      profitCup: profit,
     );
   }
 }

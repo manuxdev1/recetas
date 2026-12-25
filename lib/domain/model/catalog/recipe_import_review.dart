@@ -439,6 +439,7 @@ class RecipeImportReview {
     required List<RecipeStage> stages,
     String? preparationNotes,
     String? sourceUrl,
+    int? workMinutes,
   }) {
     if (!isReady) throw StateError('Quedan ingredientes por resolver');
     final used = {for (final line in _lines) line.supplyKey!};
@@ -461,6 +462,7 @@ class RecipeImportReview {
         stages: stages,
         preparationNotes: preparationNotes,
         sourceUrl: sourceUrl,
+        workMinutes: workMinutes,
       ),
       newSupplies: {
         for (final key in used)

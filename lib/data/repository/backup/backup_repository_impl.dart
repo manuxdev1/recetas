@@ -102,6 +102,7 @@ class BackupRepositoryImpl implements BackupRepository {
     await _settings.writeLanguageCode(dto.languageCode);
     await _settings.writeDefaultExtrasRaw(dto.defaultExtrasRaw!);
     await _settings.writeHapticsEnabled(dto.hapticsEnabled!);
+    await _settings.writeHourlyValue(dto.hourlyValueCup);
   }
 
   @override

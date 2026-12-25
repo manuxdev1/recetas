@@ -133,6 +133,15 @@ class VersionEditorView extends StackedView<VersionEditorViewModel> {
       );
     }
 
+    Future<void> editWorkTime() async {
+      final minutes = await showWorkMinutesSheet(
+        context,
+        minutes: viewModel.workMinutes,
+        title: l10n.workTimeAskRecipe,
+      );
+      if (minutes != null) viewModel.setWorkMinutes(minutes);
+    }
+
     Future<void> handleSave() async {
       if (viewModel.rows.isEmpty) {
         ScaffoldMessenger.of(
@@ -325,6 +334,14 @@ class VersionEditorView extends StackedView<VersionEditorViewModel> {
                               temperatureNote: l10n.verEditStageDefaultTemp,
                             ),
                           ),
+                          if (viewModel.hourlyValueCup != null) ...[
+                            verticalSpaceL,
+                            WorkTimeCard(
+                              minutes: viewModel.workMinutes,
+                              note: l10n.workTimeEditorHint,
+                              onTap: editWorkTime,
+                            ),
+                          ],
                           verticalSpaceL,
                           _NotesField(
                             initialValue: viewModel.preparationNotes,
@@ -495,81 +512,96 @@ class _EditableIngredientTile extends StatelessWidget {
     final tokens = context.tokens;
     final locale = context.localeCode;
 
+    final name = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          row.supply.name,
+          style: AppTextStyles.style(
+            size: 16,
+            weight: FontWeight.w700,
+            color: colors.onSurface,
+          ),
+        ),
+        Text(
+          '${MoneyFormat.groupInt(row.lineCostCup, locale: locale)} CUP',
+          style: context.text.help,
+        ),
+      ],
+    );
+    final amount = Wrap(
+      spacing: 6,
+      runSpacing: 6,
+      children: [
+        Pressable(
+          onTap: onTapQty,
+          hasShadow: false,
+          borderRadius: AppRadius.pillBorder,
+          backgroundColor: colors.surfaceContainerLow,
+          borderColor: colors.outline,
+          child: Container(
+            constraints: const BoxConstraints(minWidth: 68, minHeight: 44),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            alignment: Alignment.center,
+            child: Text(
+              QuantityFormat.decimal(row.quantity, locale: locale),
+              style: AppTextStyles.style(
+                size: 16,
+                weight: FontWeight.w800,
+                color: colors.onSurface,
+                tabular: true,
+              ),
+            ),
+          ),
+        ),
+        Pressable(
+          onTap: onTapUnit,
+          hasShadow: false,
+          borderRadius: AppRadius.pillBorder,
+          backgroundColor: colors.surface,
+          borderColor: colors.outline,
+          child: Container(
+            constraints: const BoxConstraints(minWidth: 56, minHeight: 44),
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  row.unit,
+                  style: AppTextStyles.style(
+                    size: 14,
+                    weight: FontWeight.w700,
+                    color: colors.onSurface,
+                  ),
+                ),
+                horizontalSpace(2),
+                AppIcon(
+                  Symbols.unfold_more_rounded,
+                  size: 16,
+                  color: colors.onSurface,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+    // Con letra muy grande no caben al lado del nombre.
+    final stacked = MediaQuery.textScalerOf(context).scale(1) > 1.5;
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 6, 4, 6),
       child: Row(
         children: [
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  row.supply.name,
-                  style: AppTextStyles.style(
-                    size: 16,
-                    weight: FontWeight.w700,
-                    color: colors.onSurface,
-                  ),
-                ),
-                Text(
-                  '${MoneyFormat.groupInt(row.lineCostCup, locale: locale)} CUP',
-                  style: context.text.help,
-                ),
-              ],
-            ),
+            child: stacked
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [name, verticalSpaceXs, amount],
+                  )
+                : name,
           ),
-          Pressable(
-            onTap: onTapQty,
-            hasShadow: false,
-            borderRadius: AppRadius.pillBorder,
-            backgroundColor: colors.surfaceContainerLow,
-            borderColor: colors.outline,
-            child: Container(
-              constraints: const BoxConstraints(minWidth: 68, minHeight: 44),
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              alignment: Alignment.center,
-              child: Text(
-                QuantityFormat.decimal(row.quantity, locale: locale),
-                style: AppTextStyles.style(
-                  size: 16,
-                  weight: FontWeight.w800,
-                  color: colors.onSurface,
-                  tabular: true,
-                ),
-              ),
-            ),
-          ),
-          horizontalSpace(6),
-          Pressable(
-            onTap: onTapUnit,
-            hasShadow: false,
-            borderRadius: AppRadius.pillBorder,
-            backgroundColor: colors.surface,
-            borderColor: colors.outline,
-            child: Container(
-              constraints: const BoxConstraints(minWidth: 56, minHeight: 44),
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    row.unit,
-                    style: AppTextStyles.style(
-                      size: 14,
-                      weight: FontWeight.w700,
-                      color: colors.onSurface,
-                    ),
-                  ),
-                  horizontalSpace(2),
-                  AppIcon(
-                    Symbols.unfold_more_rounded,
-                    size: 16,
-                    color: colors.onSurface,
-                  ),
-                ],
-              ),
-            ),
-          ),
+          if (!stacked) amount,
           AppIconButton(
             icon: Symbols.remove_circle_outline_rounded,
             outlined: false,

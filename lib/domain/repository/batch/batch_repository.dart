@@ -51,6 +51,12 @@ abstract class BatchRepository {
     required QualityCheck check,
   });
 
+  /// Anota cuánto trabajó en la tanda; 0 lo borra. No toca costos ni ganancia.
+  Future<void> updateBatchWorkMinutes({
+    required String batchId,
+    required int minutes,
+  });
+
   Future<BatchDetail?> getBatchDetail(String batchId);
 
   Future<BatchDetail?> saveBatchEvents({

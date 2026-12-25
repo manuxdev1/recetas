@@ -54,6 +54,8 @@ class SettingsViewModel extends BaseViewModel with NavigatorMixin {
 
   bool get hapticsEnabled => _settingsRepository.current.hapticsEnabled;
 
+  int? get hourlyValueCup => _settingsRepository.current.hourlyValueCup;
+
   bool get alertsGranted =>
       _settingsRepository.current.notificationPermission ==
       AppNotificationPermissionState.granted;
@@ -88,6 +90,9 @@ class SettingsViewModel extends BaseViewModel with NavigatorMixin {
     // Confirma al instante con un toque al activarla.
     if (enabled) AppHaptics.tap();
   }
+
+  Future<void> setHourlyValueCup(int cup) =>
+      _settingsRepository.setHourlyValueCup(cup);
 
   Future<void> toggleDefaultExtra(String extraId) =>
       _settingsRepository.toggleDefaultExtra(extraId);

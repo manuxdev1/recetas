@@ -108,7 +108,18 @@ class _Phone {
     'default_price_cup': 100,
   });
 
-  Future<void> dropPlan() => db.db.execute('DROP TABLE bake_plan_items');
+  /// La base como era antes de la versión 10.
+  Future<void> dropWorkTime() async {
+    for (final table in ['recipe_versions', 'batches']) {
+      await db.db.execute('ALTER TABLE $table DROP COLUMN work_minutes');
+    }
+  }
+
+  /// La base como era antes de la versión 9.
+  Future<void> dropPlan() async {
+    await dropWorkTime();
+    await db.db.execute('DROP TABLE bake_plan_items');
+  }
 
   /// La base como era antes de la versión 8.
   Future<void> dropOrders() async {
@@ -163,10 +174,21 @@ class _Phone {
   }
 }
 
+/// Lo que queda de una copia anterior a la versión 10: igual, sin tiempo anotado.
+Map<String, List<Map<String, Object?>>> _withoutWorkTime(
+  Map<String, List<Map<String, Object?>>> dump,
+) => {
+  ...dump,
+  for (final table in ['recipe_versions', 'batches'])
+    table: [
+      for (final row in dump[table]!) {...row, 'work_minutes': null},
+    ],
+};
+
 Matcher _throwsBackup(BackupError error) =>
     throwsA(isA<BackupException>().having((e) => e.error, 'error', error));
 
-Map<String, Object?> _manifest({int schema = 9, int format = 1}) => {
+Map<String, Object?> _manifest({int schema = 10, int format = 1}) => {
   'app': 'recetas',
   'formatVersion': format,
   'schemaVersion': schema,
@@ -228,10 +250,13 @@ void main() {
         SettingsDt.localeKey: 'en',
         SettingsDt.defaultExtrasKey: 'gas,power',
         SettingsDt.hapticsEnabledKey: false,
+        SettingsDt.hourlyValueKey: 500,
         SettingsDt.notificationPermKey: 'granted',
       },
     );
     await SampleDataSeeder.seed(old.db);
+    await old.db.db.update('batches', {'work_minutes': 180});
+    await old.db.db.update('recipe_versions', {'work_minutes': 90});
     final photo = await old.addMedia(
       'photo_1.jpg',
       List.generate(5000, (i) => i % 251),
@@ -282,6 +307,7 @@ void main() {
     expect(settings.languageCode, 'en');
     expect(settings.defaultExtrasRaw, 'gas,power');
     expect(settings.hapticsEnabled, isFalse);
+    expect(settings.hourlyValueCup, 500);
     expect(settings.notificationPermRaw, 'denied');
     expect(fresh.onboardingDt.readState().hasCompletedWelcome, isTrue);
     expect(fresh.notifications.cancelAllCalls, 1);
@@ -302,7 +328,7 @@ void main() {
     // Copiada desde `.pre_sample`: la base viva ya se habría migrado al abrir.
     await phone.db.backupBeforeSample();
     await phone.prefs.setBool(OnboardingDt.sampleActiveKey, true);
-    expect(await phone.db.db.getVersion(), 9);
+    expect(await phone.db.db.getVersion(), 10);
 
     final zip = await phone.repo.createBackup();
     final manifest =
@@ -324,7 +350,7 @@ void main() {
     await phone.repo.checkBackup(zip);
     await phone.repo.restoreCheckedBackup();
     expect(await phone.productNames(), ['De antes']);
-    expect(await phone.db.db.getVersion(), 9);
+    expect(await phone.db.db.getVersion(), 10);
     await phone.db.db.rawQuery('SELECT stage_paused_at FROM batches');
   });
 
@@ -348,21 +374,60 @@ void main() {
     final fresh = await _Phone.create(root, 'nuevo');
     await fresh.repo.checkBackup(zip);
     await fresh.repo.restoreCheckedBackup();
-    expect(await fresh.db.db.getVersion(), 9);
+    expect(await fresh.db.db.getVersion(), 10);
     final after = await fresh.dump();
     expect(after['recipe_versions'], [
       for (final row in before['recipe_versions']!)
-        {...row, 'preparation_notes': null, 'source_url': null},
+        {
+          ...row,
+          'preparation_notes': null,
+          'source_url': null,
+          'work_minutes': null,
+        },
     ]);
+    final expected = _withoutWorkTime(before)..remove('recipe_versions');
     after.remove('recipe_versions');
-    before.remove('recipe_versions');
     expect(after, {
-      ...before,
+      ...expected,
       'orders': isEmpty,
       'order_lines': isEmpty,
       'bake_plan_items': isEmpty,
     });
   });
+
+  test(
+    'una copia de la versión 9, sin tiempo de trabajo, se recupera',
+    () async {
+      final phone = await _Phone.create(root, 'tel');
+      await SampleDataSeeder.seed(phone.db);
+      await phone.dropWorkTime();
+      await phone.db.db.setVersion(9);
+      final before = await phone.dump();
+      await phone.db.close();
+      // Hecha por la app de antes: sus ajustes no dicen nada de la hora.
+      final zip = await _writeZip(root, {
+        'manifest.json': _json({
+          ..._manifest(schema: 9),
+          'settings': {'themeMode': 'dark', 'hapticsEnabled': false},
+        }),
+        'recetas.db': await File(phone.dbPath).readAsBytes(),
+      });
+
+      final fresh = await _Phone.create(
+        root,
+        'nuevo',
+        prefs: {SettingsDt.hourlyValueKey: 500},
+      );
+      await fresh.repo.checkBackup(zip);
+      await fresh.repo.restoreCheckedBackup();
+      expect(await fresh.db.db.getVersion(), 10);
+      expect(await fresh.dump(), _withoutWorkTime(before));
+      final settings = fresh.settingsDt.readSettings();
+      expect(settings.themeMode, 'dark');
+      // Como los demás ajustes: queda como estaba en la copia, apagado.
+      expect(settings.hourlyValueCup, isNull);
+    },
+  );
 
   test('una copia de la versión 8, sin plan, se recupera igual', () async {
     final phone = await _Phone.create(root, 'tel');
@@ -386,14 +451,20 @@ void main() {
 
     // La misma actualización que recibe quien ya tiene la app.
     await phone.db.init();
-    expect(await phone.db.db.getVersion(), 9);
-    expect(await phone.dump(), {...before, 'bake_plan_items': isEmpty});
+    expect(await phone.db.db.getVersion(), 10);
+    expect(await phone.dump(), {
+      ..._withoutWorkTime(before),
+      'bake_plan_items': isEmpty,
+    });
 
     final fresh = await _Phone.create(root, 'nuevo');
     await fresh.repo.checkBackup(zip);
     await fresh.repo.restoreCheckedBackup();
-    expect(await fresh.db.db.getVersion(), 9);
-    expect(await fresh.dump(), {...before, 'bake_plan_items': isEmpty});
+    expect(await fresh.db.db.getVersion(), 10);
+    expect(await fresh.dump(), {
+      ..._withoutWorkTime(before),
+      'bake_plan_items': isEmpty,
+    });
     // Y ya se puede planear en ella.
     await fresh.db.db.insert('bake_plan_items', {
       'id': 'p',
@@ -418,9 +489,9 @@ void main() {
     final fresh = await _Phone.create(root, 'nuevo');
     await fresh.repo.checkBackup(zip);
     await fresh.repo.restoreCheckedBackup();
-    expect(await fresh.db.db.getVersion(), 9);
+    expect(await fresh.db.db.getVersion(), 10);
     expect(await fresh.dump(), {
-      ...before,
+      ..._withoutWorkTime(before),
       'orders': isEmpty,
       'order_lines': isEmpty,
       'bake_plan_items': isEmpty,
@@ -516,7 +587,7 @@ void main() {
         utf8.encode('esto no es sqlite'),
         <int>[],
         await sqliteBytes(version: 0),
-        await sqliteBytes(version: 9),
+        await sqliteBytes(version: 10),
       ]) {
         await expectRejected(
           await _writeZip(root, {
@@ -534,7 +605,7 @@ void main() {
 
     test('hecha con una versión más nueva de la app', () async {
       final db = await validDbBytes('Ajeno');
-      for (final manifest in [_manifest(schema: 10), _manifest(format: 2)]) {
+      for (final manifest in [_manifest(schema: 11), _manifest(format: 2)]) {
         await expectRejected(
           await _writeZip(root, {
             'manifest.json': _json(manifest),
@@ -548,7 +619,7 @@ void main() {
         await _writeZip(root, {
           'manifest.json': _json(_manifest()),
           'recetas.db': await sqliteBytes(
-            version: 10,
+            version: 11,
             statements: ['CREATE TABLE products (id TEXT)'],
           ),
         }),

@@ -18,5 +18,8 @@ abstract class SettingsRepository {
 
   Future<void> setHapticsEnabled(bool enabled);
 
+  /// 0 lo apaga.
+  Future<void> setHourlyValueCup(int cup);
+
   void dispose();
 }

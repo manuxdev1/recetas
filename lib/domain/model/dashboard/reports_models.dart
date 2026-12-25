@@ -1,3 +1,4 @@
+import 'package:recetas/domain/model/catalog/models.dart';
 import 'package:recetas/domain/model/dashboard/dashboard_snapshot.dart';
 
 /// Período seleccionable en Reportes (S12).
@@ -23,6 +24,29 @@ class ReportBreakdownRow {
   final bool isLossSummary;
 }
 
+/// Lo que va dejando cada hora de trabajo en las tandas hechas en el período.
+/// Cada tanda cuenta entera y una sola vez, con lo que lleva ganado hasta hoy:
+/// repartir sus horas entre las ventas de varios períodos las contaría dos veces.
+class WorkTimeSummary {
+  const WorkTimeSummary({
+    required this.batchesMade,
+    required this.batchesCounted,
+    required this.minutes,
+    required this.profitCup,
+  });
+
+  /// Tandas terminadas del período.
+  final int batchesMade;
+
+  /// Las que tienen tiempo, costo completo y alguna venta o pérdida.
+  final int batchesCounted;
+  final int minutes;
+  final int profitCup;
+
+  int? get perHourCup =>
+      WorkTimeMath.perHourCup(profitCup: profitCup, minutes: minutes);
+}
+
 /// Fotografía completa para S12 Reportes en el período elegido.
 class ReportsSnapshot {
   const ReportsSnapshot({
@@ -33,6 +57,7 @@ class ReportsSnapshot {
     required this.byProduct,
     required this.byBatch,
     required this.byPlace,
+    required this.workTime,
   });
 
   final ReportPeriod period;
@@ -42,4 +67,5 @@ class ReportsSnapshot {
   final List<ReportBreakdownRow> byProduct;
   final List<ReportBreakdownRow> byBatch;
   final List<ReportBreakdownRow> byPlace;
+  final WorkTimeSummary workTime;
 }

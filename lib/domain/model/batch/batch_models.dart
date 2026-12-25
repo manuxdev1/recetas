@@ -143,6 +143,7 @@ class Batch {
     this.homeLostUnits = 0,
     this.totalLostUnits = 0,
     this.revenueCup = 0,
+    this.workMinutes,
   });
 
   final String id;
@@ -178,6 +179,10 @@ class Batch {
   final int totalLostUnits;
   final int revenueCup;
 
+  /// Minutos que trabajó en esta tanda; se copian de la receta al empezarla y
+  /// ya no dependen de ella.
+  final int? workMinutes;
+
   int get goodUnits => qualityCheck?.goodUnits ?? expectedUnits;
 
   int get unitCostCup => BatchCostMath.unitCostCup(
@@ -199,6 +204,21 @@ class Batch {
     );
     return revenueCup - costSoldAndLost;
   }
+
+  /// Unidades buenas de las que todavía no se sabe qué dejarán.
+  int get unsoldUnits {
+    final left = goodUnits - soldUnits - totalLostUnits;
+    return left < 0 ? 0 : left;
+  }
+
+  /// Lo que deja cada hora hasta ahora; `null` sin tiempo o antes de la primera
+  /// venta o pérdida.
+  int? get realizedPerHourCup => soldUnits + totalLostUnits <= 0
+      ? null
+      : WorkTimeMath.perHourCup(
+          profitCup: realizedProfitCup,
+          minutes: workMinutes,
+        );
 
   bool get isPaused => status == BatchStatus.baking && stagePausedAt != null;
 

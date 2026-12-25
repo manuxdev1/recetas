@@ -92,6 +92,18 @@ class VersionDetailView extends StackedView<VersionDetailViewModel> {
                               children: [
                                 _CostTodayHeroCard(stats: stats),
                                 verticalSpaceM,
+                                if (viewModel.hourlyValueCup
+                                    case final value?) ...[
+                                  WorkTimeCard(
+                                    minutes: stats.summary.workMinutes,
+                                    perHourCup: stats.expectedPerHourCup,
+                                    hourlyValueCup: value,
+                                    note: _workTimeNote(context, stats),
+                                    onTap: () =>
+                                        _editWorkTime(context, viewModel),
+                                  ),
+                                  verticalSpaceM,
+                                ],
                                 if (stats.ingredients.isNotEmpty) ...[
                                   Builder(
                                     builder: (buttonContext) =>
@@ -180,6 +192,30 @@ class VersionDetailView extends StackedView<VersionDetailViewModel> {
         ),
       ),
     );
+  }
+
+  String _workTimeNote(BuildContext context, VersionFullStats stats) {
+    final l10n = context.l10n;
+    if (stats.summary.workMinutes == null) return l10n.workTimeAdd;
+    if (stats.expectedPerHourCup != null) return l10n.workTimeExpected;
+    if (stats.product.defaultPriceCup <= 0) return l10n.workTimeNoPrice;
+    final names = stats.uncostedNames;
+    return names.isEmpty
+        ? l10n.bakeAdviceUnknownCost
+        : l10n.workTimeNoCost(names.join(', '));
+  }
+
+  Future<void> _editWorkTime(
+    BuildContext context,
+    VersionDetailViewModel viewModel,
+  ) async {
+    final minutes = await showWorkMinutesSheet(
+      context,
+      minutes: viewModel.stats?.summary.workMinutes,
+      title: context.l10n.workTimeAskRecipe,
+    );
+    if (minutes == null || !context.mounted) return;
+    await warnIfFailed(context, viewModel.saveWorkMinutes(minutes));
   }
 
   Future<void> _shareRecipe(

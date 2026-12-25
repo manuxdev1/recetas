@@ -264,10 +264,14 @@ void viewLocator() {
       getIt<BatchRepository>(),
       getIt<CommerceRepository>(),
       getIt<CatalogRepository>(),
+      getIt<SettingsRepository>(),
     ),
   );
   getIt.registerFactory<PriceCalculatorViewModel>(
-    () => PriceCalculatorViewModel(getIt<CatalogRepository>()),
+    () => PriceCalculatorViewModel(
+      getIt<CatalogRepository>(),
+      getIt<SettingsRepository>(),
+    ),
   );
   getIt.registerFactory<ProductDetailViewModel>(
     () => ProductDetailViewModel(getIt<CatalogRepository>()),
@@ -277,13 +281,20 @@ void viewLocator() {
       getIt<CatalogRepository>(),
       getIt<RecipeShareRepository>(),
       getIt<BakePlanRepository>(),
+      getIt<SettingsRepository>(),
     ),
   );
   getIt.registerFactory<VersionEditorViewModel>(
-    () => VersionEditorViewModel(getIt<CatalogRepository>()),
+    () => VersionEditorViewModel(
+      getIt<CatalogRepository>(),
+      getIt<SettingsRepository>(),
+    ),
   );
   getIt.registerFactory<CompareVersionsViewModel>(
-    () => CompareVersionsViewModel(getIt<CatalogRepository>()),
+    () => CompareVersionsViewModel(
+      getIt<CatalogRepository>(),
+      getIt<SettingsRepository>(),
+    ),
   );
   getIt.registerFactory<ProductEditorViewModel>(
     () => ProductEditorViewModel(
@@ -342,6 +353,7 @@ void viewLocator() {
       getIt<BatchRepository>(),
       getIt<CommerceRepository>(),
       getIt<MediaRepository>(),
+      getIt<SettingsRepository>(),
     ),
   );
   getIt.registerFactory<BatchEventsViewModel>(

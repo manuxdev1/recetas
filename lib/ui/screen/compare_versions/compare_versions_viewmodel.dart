@@ -3,18 +3,20 @@ import 'dart:async';
 import 'package:recetas/app/app.router.dart';
 import 'package:recetas/domain/model/catalog/models.dart';
 import 'package:recetas/domain/repository/catalog/repositories.dart';
+import 'package:recetas/domain/repository/settings/repositories.dart';
 import 'package:recetas/ui/base/base.dart';
 import 'package:stacked/stacked.dart';
 
 /// ViewModel de S44 Comparar versiones lado a lado (2 a 3 versiones).
 class CompareVersionsViewModel extends BaseViewModel with NavigatorMixin {
-  CompareVersionsViewModel(this._catalogRepository) {
+  CompareVersionsViewModel(this._catalogRepository, this._settingsRepository) {
     _catalogSub = _catalogRepository.watchChanges.listen(
       (_) => unawaited(load()),
     );
   }
 
   final CatalogRepository _catalogRepository;
+  final SettingsRepository _settingsRepository;
   StreamSubscription<void>? _catalogSub;
 
   late String _productId;
@@ -33,6 +35,11 @@ class CompareVersionsViewModel extends BaseViewModel with NavigatorMixin {
 
   List<VersionFullStats> get selectedStats =>
       _allStats.where((s) => _pickedIds.contains(s.summary.id)).toList();
+
+  /// Solo si usa lo del tiempo y lo anotó en todas; si no, no hay qué comparar.
+  bool get showsWorkTime =>
+      _settingsRepository.current.hourlyValueCup != null &&
+      selectedStats.every((s) => s.summary.workMinutes != null);
 
   /// Índice dentro de [selectedStats] de la versión que más métricas gana.
   int get winnerIndex {

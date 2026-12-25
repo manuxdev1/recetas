@@ -64,6 +64,7 @@ class BatchDto {
     required this.homeLostUnits,
     required this.totalLostUnits,
     required this.revenueCup,
+    this.workMinutes,
   });
 
   final String id;
@@ -94,6 +95,7 @@ class BatchDto {
   final int homeLostUnits;
   final int totalLostUnits;
   final int revenueCup;
+  final int? workMinutes;
 
   Batch toDomain() {
     final status = switch (statusRaw) {
@@ -141,6 +143,7 @@ class BatchDto {
       homeLostUnits: homeLostUnits,
       totalLostUnits: totalLostUnits,
       revenueCup: revenueCup,
+      workMinutes: workMinutes,
     );
   }
 }

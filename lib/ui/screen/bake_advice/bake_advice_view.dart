@@ -87,7 +87,15 @@ class _AdviceBody extends StatelessWidget {
             _AdviceCard(item: item, viewModel: viewModel),
             verticalSpaceM,
           ],
-          if (advice.suggestions.isEmpty)
+          if (advice.suggestions.isEmpty && advice.plannedCount > 0)
+            AppEmptyState(
+              icon: Symbols.event_note_rounded,
+              title: l10n.bakeAdvicePlannedTitle,
+              description: l10n.bakePlanEntry(advice.plannedCount),
+              actionLabel: l10n.bakeAdviceOpenPlan,
+              onAction: viewModel.openPlan,
+            )
+          else if (advice.suggestions.isEmpty)
             AppEmptyState(
               icon: advice.gap == null
                   ? Symbols.check_circle_rounded

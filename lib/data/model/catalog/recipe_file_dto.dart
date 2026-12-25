@@ -16,6 +16,7 @@ class RecipeFileDto {
     required this.stages,
     this.preparationNotes,
     this.sourceUrl,
+    this.workMinutes,
   });
 
   /// Recorta lo que pase de los límites que después exige [fromJson].
@@ -43,6 +44,7 @@ class RecipeFileDto {
           version.summary.preparationNotes,
         ),
         sourceUrl: _link(version.summary.sourceUrl),
+        workMinutes: version.summary.workMinutes?.clamp(1, _maxMinutes),
       );
 
   /// Lanza [FormatException] o [TypeError] si no es una receta nuestra sana, y
@@ -79,6 +81,7 @@ class RecipeFileDto {
       ],
       preparationNotes: _notes(json['preparation']),
       sourceUrl: _link(json['sourceUrl']),
+      workMinutes: _int(json['workMinutes'], 1, _maxMinutes),
     );
   }
 
@@ -104,6 +107,10 @@ class RecipeFileDto {
   final List<RecipeStageDto> stages;
   final String? preparationNotes;
   final String? sourceUrl;
+
+  /// Lo que se trabaja en una tanda. Cuánto vale esa hora es cosa de cada quien
+  /// y no viaja.
+  final int? workMinutes;
 
   /// Nombre del archivo, p. ej. `receta-polvorones.zip`.
   String get fileName {
@@ -134,6 +141,7 @@ class RecipeFileDto {
     ],
     'preparation': ?preparationNotes,
     'sourceUrl': ?sourceUrl,
+    'workMinutes': ?workMinutes,
   };
 
   ImportedRecipe toDomain({String? photoPath}) => ImportedRecipe(
@@ -147,6 +155,7 @@ class RecipeFileDto {
     photoPath: photoPath,
     preparationNotes: preparationNotes,
     sourceUrl: sourceUrl,
+    workMinutes: workMinutes,
   );
 
   static RecipeStageDto _stageFromJson(int index, Map<String, Object?> json) =>

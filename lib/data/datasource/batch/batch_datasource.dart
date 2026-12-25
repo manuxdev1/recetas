@@ -44,6 +44,8 @@ abstract class BatchDt {
 
   Future<BatchDto?> upsertQualityCheck(QualityCheckDto dto);
 
+  Future<void> updateWorkMinutes(String batchId, int? minutes);
+
   Future<BatchDetailDto?> fetchBatchDetail(String batchId);
 
   Future<BatchDetailDto?> replaceBatchEvents({

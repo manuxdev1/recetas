@@ -1599,11 +1599,88 @@
     }
   },
   "bakeAdviceHoldHint": "Don't have them anymore? Record the sale, the place's count or the loss.",
+  "bakeAdvicePlannedTitle": "It is already in your plan",
+  "bakeAdviceOpenPlan": "Open baking plan",
   "bakeAdviceNothingTitle": "No need to bake today",
   "bakeAdviceNothingBody": "No orders left to cover and nothing worth making today.",
   "bakeAdviceGapTitle": "We can't advise you yet",
   "bakeAdviceGapRecipes": "Create a recipe and record what you sell. With that we can tell you what's worth making.",
   "bakeAdviceGapSales": "There are no sales in the last 2 weeks. Record what you sell at home and in your places.",
   "bakeAdviceGapDays": "There are sales from only one day. Record one more and we'll tell you when you'll run out.",
-  "bakeAdviceFootnote": "It's only advice, based on your orders and what you sold in the last 2 weeks."
+  "bakeAdviceFootnote": "It's only advice, based on your orders and what you sold in the last 2 weeks.",
+  "settingsHourTitle": "What your hour is worth",
+  "settingsHourOff": "Not in use. Set a value and we tell you what each hour of work earns you.",
+  "settingsHourOn": "{amount}. Only to compare: it does not change your profit.",
+  "@settingsHourOn": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "settingsHourAsk": "What is one hour of yours worth?",
+  "settingsHourKeypadHelper": "Only to compare: it does not change your profit. 0 turns it off.",
+  "workTimeTitle": "Your time",
+  "workTimeAdd": "Note how long you work on a batch and we tell you what each hour earns.",
+  "workTimeAddBatch": "Note how long you worked on this batch and we tell you what each hour earns.",
+  "workTimeAskRecipe": "How long do you work on a batch?",
+  "workTimeAskBatch": "How long did you work on this batch?",
+  "workTimeKeypadHelper": "{time} with your hands busy, not counting the oven.",
+  "@workTimeKeypadHelper": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "workTimeKeypadEmpty": "Minutes with your hands busy, not counting the oven. 0 leaves it blank.",
+  "workTimeEditorHint": "With your hands busy, not counting the oven. It is the same for half or double batches; if one day it differs, fix it in that batch.",
+  "workTimePerHour": "You earn {amount} an hour",
+  "@workTimePerHour": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "workTimeCovers": "Covers your hour ({value})",
+  "@workTimeCovers": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "workTimeShort": "You are {missing} an hour short of {value}",
+  "@workTimeShort": {
+    "placeholders": {
+      "missing": { "type": "String" },
+      "value": { "type": "String" }
+    }
+  },
+  "workTimeExpected": "If you sell the whole batch at today's price.",
+  "workTimeSoFar": "With what you sold so far: {units} still to sell.",
+  "@workTimeSoFar": {
+    "placeholders": {
+      "units": { "type": "int" }
+    }
+  },
+  "workTimeNoSales": "No sales from this batch yet.",
+  "workTimeNoPrice": "Set the selling price to know what each hour earns.",
+  "workTimeNoCost": "We can't tell what each hour earns: the price or measure of {names} is missing.",
+  "@workTimeNoCost": {
+    "placeholders": {
+      "names": { "type": "String" }
+    }
+  },
+  "workTimeReportTitle": "Per hour of work",
+  "workTimeReportNote": "{made, plural, =1{With what you earned so far from the only batch you made in these days.} other{With what you earned so far from {counted} of the {made} batches you made in these days.}} Only batches with your time noted and something sold count.",
+  "@workTimeReportNote": {
+    "placeholders": {
+      "counted": { "type": "int" },
+      "made": { "type": "int" }
+    }
+  },
+  "workTimeReportEmpty": "No batch from these days has your time noted, something sold and every price. Open it to see what is missing.",
+  "workTimeCompareRow": "Per hour",
+  "workTimeCompareHint": "of work",
+  "workTimeCalcNote": "That is {unit} more in each unit. To cover your hour too, sell it for at least {price}.",
+  "@workTimeCalcNote": {
+    "placeholders": {
+      "unit": { "type": "String" },
+      "price": { "type": "String" }
+    }
+  }
 }

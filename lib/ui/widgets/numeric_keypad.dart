@@ -376,102 +376,105 @@ class _KeypadSheetShell extends HookWidget {
         AppSpacing.l16,
         MediaQuery.paddingOf(context).bottom + AppSpacing.l16,
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: colors.secondaryContainer,
-                borderRadius: AppRadius.pillBorder,
+      // Con letra grande y un título largo no cabe en un teléfono bajo.
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: colors.secondaryContainer,
+                  borderRadius: AppRadius.pillBorder,
+                ),
               ),
             ),
-          ),
-          if (title != null) ...[
+            if (title != null) ...[
+              verticalSpaceM,
+              Text(title!, style: context.text.heading),
+            ],
             verticalSpaceM,
-            Text(title!, style: context.text.heading),
-          ],
-          verticalSpaceM,
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.l16,
-              vertical: AppSpacing.m12,
-            ),
-            decoration: BoxDecoration(
-              color: colors.surfaceContainerLow,
-              borderRadius: AppRadius.cardBorder,
-              border: Border.all(
-                color: colors.outline,
-                width: tokens.borderWidth,
+            Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.l16,
+                vertical: AppSpacing.m12,
               ),
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Flexible(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: replacesOnType
-                          ? colors.primary
-                          : colors.surfaceContainerLow,
-                      borderRadius: AppRadius.keyBorder,
-                    ),
-                    child: Text(
-                      displayValue,
-                      style: AppTextStyles.style(
-                        size: 36,
-                        weight: FontWeight.w800,
-                        height: 1.05,
-                        letterSpacing: -1.0,
+              decoration: BoxDecoration(
+                color: colors.surfaceContainerLow,
+                borderRadius: AppRadius.cardBorder,
+                border: Border.all(
+                  color: colors.outline,
+                  width: tokens.borderWidth,
+                ),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Flexible(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
                         color: replacesOnType
-                            ? colors.onPrimary
-                            : colors.onSurface,
-                        tabular: true,
+                            ? colors.primary
+                            : colors.surfaceContainerLow,
+                        borderRadius: AppRadius.keyBorder,
+                      ),
+                      child: Text(
+                        displayValue,
+                        style: AppTextStyles.style(
+                          size: 36,
+                          weight: FontWeight.w800,
+                          height: 1.05,
+                          letterSpacing: -1.0,
+                          color: replacesOnType
+                              ? colors.onPrimary
+                              : colors.onSurface,
+                          tabular: true,
+                        ),
                       ),
                     ),
                   ),
-                ),
-                horizontalSpace(2),
-                AnimatedOpacity(
-                  opacity: showCaret.value ? 1 : 0,
-                  duration: animations.caretFade,
-                  curve: animations.standardCurve,
-                  child: Container(
-                    width: 3,
-                    height: 32,
-                    decoration: BoxDecoration(
-                      color: colors.onSurface,
-                      borderRadius: AppRadius.pillBorder,
+                  horizontalSpace(2),
+                  AnimatedOpacity(
+                    opacity: showCaret.value ? 1 : 0,
+                    duration: animations.caretFade,
+                    curve: animations.standardCurve,
+                    child: Container(
+                      width: 3,
+                      height: 32,
+                      decoration: BoxDecoration(
+                        color: colors.onSurface,
+                        borderRadius: AppRadius.pillBorder,
+                      ),
                     ),
                   ),
-                ),
-                if (suffix != null) ...[
-                  horizontalSpaceS,
-                  Text(
-                    suffix!,
-                    style: context.text.button.copyWith(
-                      color: colors.onSurface,
+                  if (suffix != null) ...[
+                    horizontalSpaceS,
+                    Text(
+                      suffix!,
+                      style: context.text.button.copyWith(
+                        color: colors.onSurface,
+                      ),
                     ),
-                  ),
+                  ],
                 ],
-              ],
+              ),
             ),
-          ),
-          if (helperText != null) ...[
-            verticalSpace(6),
-            Text(helperText!, style: context.text.help),
+            if (helperText != null) ...[
+              verticalSpace(6),
+              Text(helperText!, style: context.text.help),
+            ],
+            verticalSpaceM,
+            NumericKeypad(
+              decimalSeparator: decimalSeparator,
+              onKeyPressed: onKeyPressed,
+              submitLabel: confirmLabel,
+              onSubmit: onSubmit,
+            ),
           ],
-          verticalSpaceM,
-          NumericKeypad(
-            decimalSeparator: decimalSeparator,
-            onKeyPressed: onKeyPressed,
-            submitLabel: confirmLabel,
-            onSubmit: onSubmit,
-          ),
-        ],
+        ),
       ),
     );
   }

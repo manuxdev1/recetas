@@ -172,6 +172,7 @@ class RecipeImportViewModel extends BaseViewModel with NavigatorMixin {
           stages: stages,
           preparationNotes: recipe.preparationNotes,
           sourceUrl: recipe.sourceUrl,
+          workMinutes: recipe.workMinutes,
         ),
       );
     } catch (_) {

@@ -9,6 +9,7 @@ class SettingsDto {
     this.defaultExtrasRaw,
     this.notificationPermRaw,
     this.hapticsEnabled,
+    this.hourlyValueCup,
   });
 
   factory SettingsDto.fromMap(Map<String, Object?> map) {
@@ -18,6 +19,7 @@ class SettingsDto {
       defaultExtrasRaw: map['defaultExtrasRaw'] as String?,
       notificationPermRaw: map['notificationPermRaw'] as String?,
       hapticsEnabled: map['hapticsEnabled'] as bool?,
+      hourlyValueCup: map['hourlyValueCup'] as int?,
     );
   }
 
@@ -28,6 +30,7 @@ class SettingsDto {
       defaultExtrasRaw: settings.defaultExtraIds.join(','),
       notificationPermRaw: settings.notificationPermission.name,
       hapticsEnabled: settings.hapticsEnabled,
+      hourlyValueCup: settings.hourlyValueCup,
     );
   }
 
@@ -36,6 +39,7 @@ class SettingsDto {
   final String? defaultExtrasRaw;
   final String? notificationPermRaw;
   final bool? hapticsEnabled;
+  final int? hourlyValueCup;
 
   Map<String, Object?> toMap() {
     return {
@@ -44,6 +48,7 @@ class SettingsDto {
       'defaultExtrasRaw': defaultExtrasRaw,
       'notificationPermRaw': notificationPermRaw,
       'hapticsEnabled': hapticsEnabled,
+      'hourlyValueCup': hourlyValueCup,
     };
   }
 
@@ -77,6 +82,7 @@ class SettingsDto {
       defaultExtraIds: extras,
       notificationPermission: perm,
       hapticsEnabled: hapticsEnabled ?? true,
+      hourlyValueCup: (hourlyValueCup ?? 0) > 0 ? hourlyValueCup : null,
     );
   }
 }

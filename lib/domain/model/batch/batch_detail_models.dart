@@ -97,6 +97,7 @@ class BatchDetail {
     required this.extraCosts,
     required this.events,
     required this.movements,
+    this.suggestedWorkMinutes,
   });
 
   final Batch batch;
@@ -108,6 +109,24 @@ class BatchDetail {
   final List<BatchExtraCost> extraCosts;
   final List<BatchEvent> events;
   final List<BatchMovement> movements;
+
+  /// Lo que dice hoy la receta: solo el punto de partida al anotar el tiempo de
+  /// una tanda que no lo tiene.
+  final int? suggestedWorkMinutes;
+
+  /// Insumos que se usaron sin precio y sin corregirlo después (S29): la
+  /// ganancia real es menor. Reportes usa la misma regla en SQL.
+  List<String> get uncostedNames => [
+    for (final line in ingredients)
+      if (line.frozenUnitPriceCup <= 0 &&
+          !events.any(
+            (e) =>
+                e.kind == BatchEventKind.priceOverride &&
+                e.supplyId == line.supplyId &&
+                e.costDeltaCup > 0,
+          ))
+        line.supplyName,
+  ];
 
   /// Costo por unidad según la receta base (sin percances ni cambios).
   int get baseUnitCostCup => baseExpectedUnits > 0

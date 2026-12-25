@@ -99,6 +99,7 @@ class RecipeVersionSummaryDto {
     this.lastMissedNote,
     this.preparationNotes,
     this.sourceUrl,
+    this.workMinutes,
   });
 
   final String id;
@@ -113,6 +114,7 @@ class RecipeVersionSummaryDto {
   final String? lastMissedNote;
   final String? preparationNotes;
   final String? sourceUrl;
+  final int? workMinutes;
 
   RecipeVersionSummary toDomain() {
     return RecipeVersionSummary(
@@ -128,6 +130,7 @@ class RecipeVersionSummaryDto {
       lastMissedNote: lastMissedNote,
       preparationNotes: preparationNotes,
       sourceUrl: sourceUrl,
+      workMinutes: workMinutes,
     );
   }
 }

@@ -125,9 +125,10 @@ class ReportsView extends StackedView<ReportsViewModel> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.stretch,
                                       children: [
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
+                                        Wrap(
+                                          alignment: WrapAlignment.spaceBetween,
+                                          crossAxisAlignment:
+                                              WrapCrossAlignment.center,
                                           children: [
                                             Text(
                                               l10n.moneyPocket,
@@ -184,6 +185,23 @@ class ReportsView extends StackedView<ReportsViewModel> {
                                 ],
                               ),
                             ),
+                            if (viewModel.hourlyValueCup case final value?) ...[
+                              verticalSpaceM,
+                              WorkTimeCard(
+                                title: l10n.workTimeReportTitle,
+                                minutes: snap.workTime.batchesCounted == 0
+                                    ? null
+                                    : snap.workTime.minutes,
+                                perHourCup: snap.workTime.perHourCup,
+                                hourlyValueCup: value,
+                                note: snap.workTime.batchesCounted == 0
+                                    ? l10n.workTimeReportEmpty
+                                    : l10n.workTimeReportNote(
+                                        snap.workTime.batchesCounted,
+                                        snap.workTime.batchesMade,
+                                      ),
+                              ),
+                            ],
                             verticalSpaceL,
                             AppSegmentedControl<ReportBreakdownBy>(
                               selected: viewModel.breakdownBy,

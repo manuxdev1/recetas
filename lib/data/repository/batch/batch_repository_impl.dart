@@ -140,6 +140,15 @@ class BatchRepositoryImpl implements BatchRepository {
   }
 
   @override
+  Future<void> updateBatchWorkMinutes({
+    required String batchId,
+    required int minutes,
+  }) async {
+    await _datasource.updateWorkMinutes(batchId, minutes > 0 ? minutes : null);
+    _notifyChanged();
+  }
+
+  @override
   Future<BatchDetail?> getBatchDetail(String batchId) async {
     final dto = await _datasource.fetchBatchDetail(batchId);
     return dto?.toDomain();

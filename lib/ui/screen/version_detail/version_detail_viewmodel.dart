@@ -5,6 +5,7 @@ import 'package:recetas/app/app.router.dart';
 import 'package:recetas/domain/model/catalog/models.dart';
 import 'package:recetas/domain/repository/batch/repositories.dart';
 import 'package:recetas/domain/repository/catalog/repositories.dart';
+import 'package:recetas/domain/repository/settings/repositories.dart';
 import 'package:recetas/ui/base/base.dart';
 import 'package:stacked/stacked.dart';
 
@@ -16,6 +17,7 @@ class VersionDetailViewModel extends BaseViewModel with NavigatorMixin {
     this._catalogRepository,
     this._shareRepository,
     this._planRepository,
+    this._settingsRepository,
   ) {
     _catalogSub = _catalogRepository.watchChanges.listen(
       (_) => unawaited(load()),
@@ -25,6 +27,7 @@ class VersionDetailViewModel extends BaseViewModel with NavigatorMixin {
   final CatalogRepository _catalogRepository;
   final RecipeShareRepository _shareRepository;
   final BakePlanRepository _planRepository;
+  final SettingsRepository _settingsRepository;
   StreamSubscription<void>? _catalogSub;
 
   late String _versionId;
@@ -38,6 +41,22 @@ class VersionDetailViewModel extends BaseViewModel with NavigatorMixin {
   bool get hasLoaded => _hasLoaded;
   @override
   bool get hasError => _hasError;
+
+  /// Lo que vale su hora; `null` si no usa lo del tiempo y no se muestra.
+  int? get hourlyValueCup => _settingsRepository.current.hourlyValueCup;
+
+  /// `false` si no se pudo guardar.
+  Future<bool> saveWorkMinutes(int minutes) async {
+    try {
+      await _catalogRepository.updateVersionWorkMinutes(
+        versionId: _versionId,
+        minutes: minutes,
+      );
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
 
   Future<void> init(String versionId) async {
     _versionId = versionId;

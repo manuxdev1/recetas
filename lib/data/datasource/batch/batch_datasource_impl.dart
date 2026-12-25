@@ -165,6 +165,7 @@ class BatchImplDt implements BatchDt {
       homeLostUnits: homeLost,
       totalLostUnits: allLost + settledLost,
       revenueCup: directRevenue + settledRevenue,
+      workMinutes: (row['work_minutes'] as num?)?.toInt(),
     );
   }
 
@@ -301,6 +302,16 @@ class BatchImplDt implements BatchDt {
     required int nowMs,
     required int defaultStageMinutes,
   }) async {
+    // La tanda se queda con el tiempo que dice hoy la receta.
+    await txn.rawUpdate(
+      '''
+      UPDATE batches
+      SET work_minutes = (SELECT work_minutes FROM recipe_versions WHERE id = ?)
+      WHERE id = ?
+      ''',
+      [draft.versionId, batchId],
+    );
+
     // En la misma transacción: si la tanda no se guarda, sigue en el plan.
     if (draft.planItemId case final planItemId?) {
       await txn.delete(
@@ -823,6 +834,16 @@ class BatchImplDt implements BatchDt {
   }
 
   @override
+  Future<void> updateWorkMinutes(String batchId, int? minutes) async {
+    await _database.db.update(
+      'batches',
+      {'work_minutes': minutes},
+      where: 'id = ?',
+      whereArgs: [batchId],
+    );
+  }
+
+  @override
   Future<BatchDetailDto?> fetchBatchDetail(String batchId) async {
     final batch = await fetchBatchById(batchId);
     if (batch == null) return null;
@@ -838,6 +859,13 @@ class BatchImplDt implements BatchDt {
     final defaultPriceCup = prodRows.isNotEmpty
         ? (prodRows.first['default_price_cup']! as num).toInt()
         : 0;
+
+    final versionRows = await db.query(
+      'recipe_versions',
+      columns: ['work_minutes'],
+      where: 'id = ?',
+      whereArgs: [batch.versionId],
+    );
 
     final ingRows = await db.rawQuery(
       '''
@@ -1161,6 +1189,8 @@ class BatchImplDt implements BatchDt {
       extraCosts: extraCosts,
       events: events,
       movements: movements,
+      suggestedWorkMinutes: (versionRows.firstOrNull?['work_minutes'] as num?)
+          ?.toInt(),
     );
   }
 

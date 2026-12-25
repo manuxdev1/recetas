@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:recetas/app/app.router.dart';
 import 'package:recetas/domain/model/catalog/models.dart';
 import 'package:recetas/domain/repository/catalog/repositories.dart';
+import 'package:recetas/domain/repository/settings/repositories.dart';
 import 'package:recetas/ui/base/base.dart';
 import 'package:recetas/ui/widgets/loading/loading.dart';
 import 'package:recetas/ui/widgets/new_supply_sheet.dart';
@@ -51,9 +52,10 @@ class EditableIngredientRow {
 
 /// ViewModel de S43 Editor de versión (ingredientes, rendimiento, etapas y clonado S26).
 class VersionEditorViewModel extends BaseViewModel with NavigatorMixin {
-  VersionEditorViewModel(this._catalogRepository);
+  VersionEditorViewModel(this._catalogRepository, this._settingsRepository);
 
   final CatalogRepository _catalogRepository;
+  final SettingsRepository _settingsRepository;
 
   late String _productId;
   String? _baseVersionId;
@@ -70,6 +72,9 @@ class VersionEditorViewModel extends BaseViewModel with NavigatorMixin {
   String _title = '';
   String _preparationNotes = '';
   int _expectedYield = 20;
+
+  /// Se conserva al guardar aunque no se muestre.
+  int? _workMinutes;
   List<EditableIngredientRow> _rows = const [];
   List<RecipeStage> _stages = const [];
   int _nextRowSeq = 0;
@@ -85,6 +90,11 @@ class VersionEditorViewModel extends BaseViewModel with NavigatorMixin {
   String get title => _title;
   String get preparationNotes => _preparationNotes;
   int get expectedYield => _expectedYield;
+  int? get workMinutes => _workMinutes;
+
+  /// Lo que vale su hora; `null` si no usa lo del tiempo y no se muestra.
+  int? get hourlyValueCup => _settingsRepository.current.hourlyValueCup;
+
   List<EditableIngredientRow> get rows => _rows;
   List<RecipeStage> get stages => _stages;
   bool get hasLoaded => _hasLoaded;
@@ -160,6 +170,7 @@ class VersionEditorViewModel extends BaseViewModel with NavigatorMixin {
       if (_baseDetail != null) {
         _title = willCreateNewVersion ? '' : _baseDetail!.summary.title;
         _expectedYield = _baseDetail!.summary.expectedYield;
+        _workMinutes = _baseDetail!.summary.workMinutes;
         _preparationNotes = _baseDetail!.summary.preparationNotes ?? '';
         _rows = [
           for (final ing in _baseDetail!.ingredients)
@@ -229,6 +240,12 @@ class VersionEditorViewModel extends BaseViewModel with NavigatorMixin {
 
   void setExpectedYield(int next) {
     _expectedYield = next.clamp(1, 9999);
+    _saveStatus = AppSaveStatus.idle;
+    notifyListeners();
+  }
+
+  void setWorkMinutes(int next) {
+    _workMinutes = next > 0 ? next : null;
     _saveStatus = AppSaveStatus.idle;
     notifyListeners();
   }
@@ -397,6 +414,7 @@ class VersionEditorViewModel extends BaseViewModel with NavigatorMixin {
           stages: _stages,
           preparationNotes: _preparationNotes,
           sourceUrl: _baseDetail?.summary.sourceUrl,
+          workMinutes: _workMinutes,
         ),
       );
       _saveStatus = AppSaveStatus.done;

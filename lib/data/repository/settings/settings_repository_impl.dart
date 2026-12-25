@@ -101,6 +101,17 @@ class SettingsRepositoryImpl implements SettingsRepository {
   }
 
   @override
+  Future<void> setHourlyValueCup(int cup) async {
+    final next = cup > 0 ? cup : null;
+    if (_current.hourlyValueCup == next) return;
+    _current = _current.copyWith(hourlyValueCup: () => next);
+    if (!_controller.isClosed) {
+      _controller.add(_current);
+    }
+    await _datasource.writeHourlyValue(next);
+  }
+
+  @override
   void dispose() {
     _controller.close();
   }

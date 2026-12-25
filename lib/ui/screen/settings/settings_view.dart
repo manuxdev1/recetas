@@ -33,6 +33,7 @@ class SettingsView extends StackedView<SettingsViewModel> {
     final locale = context.localeCode;
     final rate = viewModel.latestRate;
     final lastBackup = viewModel.lastBackupAt;
+    final hourlyValue = viewModel.hourlyValueCup;
 
     String formatDateLabel() {
       if (rate == null) return l10n.rateHistoryToday;
@@ -60,6 +61,18 @@ class SettingsView extends StackedView<SettingsViewModel> {
           ),
         );
       }
+    }
+
+    Future<void> editHourlyValue() async {
+      final value = await showNumericKeypadSheet(
+        context,
+        initialValue: hourlyValue ?? 0,
+        title: l10n.settingsHourAsk,
+        suffix: 'CUP',
+        confirmLabel: l10n.actionDone,
+        helperBuilder: (_) => l10n.settingsHourKeypadHelper,
+      );
+      if (value != null) await viewModel.setHourlyValueCup(value);
     }
 
     Future<void> runBackupFlow(BuildContext rowContext) async {
@@ -163,6 +176,25 @@ class SettingsView extends StackedView<SettingsViewModel> {
                               formatDateLabel(),
                             ),
                             onTap: openRateSheet,
+                            trailing: AppIcon(
+                              Symbols.chevron_right_rounded,
+                              size: 22,
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ),
+                          const AppDivider(),
+                          _SettingsRow(
+                            icon: Symbols.schedule_rounded,
+                            title: l10n.settingsHourTitle,
+                            subtitle: hourlyValue == null
+                                ? l10n.settingsHourOff
+                                : l10n.settingsHourOn(
+                                    MoneyFormat.cup(
+                                      hourlyValue,
+                                      locale: locale,
+                                    ),
+                                  ),
+                            onTap: editHourlyValue,
                             trailing: AppIcon(
                               Symbols.chevron_right_rounded,
                               size: 22,

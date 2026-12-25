@@ -231,6 +231,7 @@ class BakeAdvice {
     this.suggestions = const [],
     this.holds = const [],
     this.gap,
+    this.plannedCount = 0,
   });
 
   /// El orden es: encargos por fecha, lo que se acaba antes, lo que se puede
@@ -259,7 +260,8 @@ class BakeAdvice {
     ]..sort(_byImportance);
 
     final BakeAdviceGap? gap;
-    if (suggestions.isNotEmpty) {
+    // Con algo en el plan ya hay respuesta: hacer eso.
+    if (suggestions.isNotEmpty || planned.isNotEmpty) {
       gap = null;
     } else if (candidates.every((c) => c.version == null)) {
       gap = BakeAdviceGap.recipes;
@@ -276,6 +278,7 @@ class BakeAdvice {
       suggestions: suggestions.take(maxShown).toList(),
       holds: [for (final a in analyses) ?a.hold].take(maxShown).toList(),
       gap: gap,
+      plannedCount: planned.length,
     );
   }
 
@@ -290,8 +293,12 @@ class BakeAdvice {
   /// De lo que no conviene hacer más por ahora.
   final List<BakeHold> holds;
 
-  /// Solo si no hay nada que sugerir y es porque faltan datos.
+  /// Solo si no hay nada que sugerir ni en el plan, y es porque faltan datos.
   final BakeAdviceGap? gap;
+
+  /// Lo que ya está en «Voy a hornear»: no se vuelve a sugerir, pero falta
+  /// hacerlo.
+  final int plannedCount;
 
   static int _byImportance(BakeAdviceItem a, BakeAdviceItem b) {
     for (final order in [

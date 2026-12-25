@@ -7,6 +7,7 @@ abstract class SettingsDt {
   static const String defaultExtrasKey = 'settings_default_extras';
   static const String notificationPermKey = 'settings_notification_perm';
   static const String hapticsEnabledKey = 'settings_haptics_enabled';
+  static const String hourlyValueKey = 'settings_hourly_value_cup';
 
   SettingsDto readSettings();
 
@@ -19,4 +20,6 @@ abstract class SettingsDt {
   Future<void> writeNotificationPerm(String value);
 
   Future<void> writeHapticsEnabled(bool enabled);
+
+  Future<void> writeHourlyValue(int? cup);
 }

@@ -8342,6 +8342,18 @@ abstract class AppLocalizations {
   /// **'¿Ya no los tienes? Anota la venta, la cuenta del lugar o la pérdida.'**
   String get bakeAdviceHoldHint;
 
+  /// No description provided for @bakeAdvicePlannedTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya lo tienes en tu plan'**
+  String get bakeAdvicePlannedTitle;
+
+  /// No description provided for @bakeAdviceOpenPlan.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir «Voy a hornear»'**
+  String get bakeAdviceOpenPlan;
+
   /// No description provided for @bakeAdviceNothingTitle.
   ///
   /// In es, this message translates to:
@@ -8383,6 +8395,168 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Es solo un consejo, con tus encargos y lo que vendiste en las últimas 2 semanas.'**
   String get bakeAdviceFootnote;
+
+  /// No description provided for @settingsHourTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que vale tu hora'**
+  String get settingsHourTitle;
+
+  /// No description provided for @settingsHourOff.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin usar. Ponle un valor y te decimos a cuánto te sale cada hora de trabajo.'**
+  String get settingsHourOff;
+
+  /// No description provided for @settingsHourOn.
+  ///
+  /// In es, this message translates to:
+  /// **'{amount}. Solo para comparar: no cambia tu ganancia.'**
+  String settingsHourOn(String amount);
+
+  /// No description provided for @settingsHourAsk.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuánto vale una hora tuya?'**
+  String get settingsHourAsk;
+
+  /// No description provided for @settingsHourKeypadHelper.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo para comparar: no cambia tu ganancia. Con 0 no se usa.'**
+  String get settingsHourKeypadHelper;
+
+  /// No description provided for @workTimeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu tiempo'**
+  String get workTimeTitle;
+
+  /// No description provided for @workTimeAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Anota cuánto trabajas en una tanda y te decimos a cuánto te sale la hora.'**
+  String get workTimeAdd;
+
+  /// No description provided for @workTimeAddBatch.
+  ///
+  /// In es, this message translates to:
+  /// **'Anota cuánto trabajaste en esta tanda y te decimos a cuánto te sale la hora.'**
+  String get workTimeAddBatch;
+
+  /// No description provided for @workTimeAskRecipe.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuánto trabajas en una tanda?'**
+  String get workTimeAskRecipe;
+
+  /// No description provided for @workTimeAskBatch.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cuánto trabajaste en esta tanda?'**
+  String get workTimeAskBatch;
+
+  /// No description provided for @workTimeKeypadHelper.
+  ///
+  /// In es, this message translates to:
+  /// **'{time} con las manos ocupadas, sin contar el horno.'**
+  String workTimeKeypadHelper(String time);
+
+  /// No description provided for @workTimeKeypadEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Minutos con las manos ocupadas, sin contar el horno. Con 0 queda sin anotar.'**
+  String get workTimeKeypadEmpty;
+
+  /// No description provided for @workTimeEditorHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Con las manos ocupadas, sin contar el horno. Es igual si haces media tanda o el doble; si un día cambia, lo corriges en la tanda.'**
+  String get workTimeEditorHint;
+
+  /// No description provided for @workTimePerHour.
+  ///
+  /// In es, this message translates to:
+  /// **'Te sale a {amount} la hora'**
+  String workTimePerHour(String amount);
+
+  /// No description provided for @workTimeCovers.
+  ///
+  /// In es, this message translates to:
+  /// **'Cubre tu hora ({value})'**
+  String workTimeCovers(String value);
+
+  /// No description provided for @workTimeShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Te faltan {missing} por hora para llegar a {value}'**
+  String workTimeShort(String missing, String value);
+
+  /// No description provided for @workTimeExpected.
+  ///
+  /// In es, this message translates to:
+  /// **'Si vendes toda la tanda al precio de hoy.'**
+  String get workTimeExpected;
+
+  /// No description provided for @workTimeSoFar.
+  ///
+  /// In es, this message translates to:
+  /// **'Con lo vendido hasta ahora: todavía {units, plural, =1{queda 1} other{quedan {units}}} por vender.'**
+  String workTimeSoFar(int units);
+
+  /// No description provided for @workTimeNoSales.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no hay ventas de esta tanda.'**
+  String get workTimeNoSales;
+
+  /// No description provided for @workTimeNoPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Pon el precio de venta para saber a cuánto te sale la hora.'**
+  String get workTimeNoPrice;
+
+  /// No description provided for @workTimeNoCost.
+  ///
+  /// In es, this message translates to:
+  /// **'No sabemos a cuánto te sale la hora: falta el precio o la medida de {names}.'**
+  String workTimeNoCost(String names);
+
+  /// No description provided for @workTimeReportTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Por hora de trabajo'**
+  String get workTimeReportTitle;
+
+  /// No description provided for @workTimeReportNote.
+  ///
+  /// In es, this message translates to:
+  /// **'{made, plural, =1{Con lo ganado hasta hoy en la única tanda que hiciste en estos días.} other{Con lo ganado hasta hoy en {counted} de las {made} tandas que hiciste en estos días.}} Solo cuentan las que tienen tu tiempo anotado y ya vendiste algo.'**
+  String workTimeReportNote(int counted, int made);
+
+  /// No description provided for @workTimeReportEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna tanda de estos días tiene tu tiempo anotado, algo vendido y todos los precios. Ábrela para ver qué le falta.'**
+  String get workTimeReportEmpty;
+
+  /// No description provided for @workTimeCompareRow.
+  ///
+  /// In es, this message translates to:
+  /// **'Por hora'**
+  String get workTimeCompareRow;
+
+  /// No description provided for @workTimeCompareHint.
+  ///
+  /// In es, this message translates to:
+  /// **'de trabajo'**
+  String get workTimeCompareHint;
+
+  /// No description provided for @workTimeCalcNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Son {unit} más en cada unidad. Para cubrir también tu hora, véndela al menos a {price}.'**
+  String workTimeCalcNote(String unit, String price);
 }
 
 class _AppLocalizationsDelegate

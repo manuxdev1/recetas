@@ -67,6 +67,7 @@ class RecipeVersionSummary {
     this.lastMissedNote,
     this.preparationNotes,
     this.sourceUrl,
+    this.workMinutes,
   });
 
   final String id;
@@ -85,6 +86,10 @@ class RecipeVersionSummary {
 
   /// Página de donde salió.
   final String? sourceUrl;
+
+  /// Minutos con las manos ocupadas en una tanda, sin contar el horno. Valen
+  /// igual para cualquier tamaño: hacer el doble no lleva el doble de trabajo.
+  final int? workMinutes;
 }
 
 /// Detalle completo de una versión para iniciar el flujo de horneado (S22/S23).

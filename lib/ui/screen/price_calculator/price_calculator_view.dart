@@ -156,6 +156,23 @@ class PriceCalculatorView extends StackedView<PriceCalculatorViewModel> {
                                     ],
                                   ),
                                 ),
+                                if (viewModel.workTimePrice
+                                    case final time?) ...[
+                                  verticalSpaceS,
+                                  WorkTimeCard(
+                                    minutes: opt.workMinutes,
+                                    note: l10n.workTimeCalcNote(
+                                      MoneyFormat.cup(
+                                        time.unitCup,
+                                        locale: locale,
+                                      ),
+                                      MoneyFormat.cup(
+                                        time.minPriceCup,
+                                        locale: locale,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                                 verticalSpaceL,
                                 AppSegmentedControl<PriceCalcMode>(
                                   selected: viewModel.mode,
@@ -257,10 +274,11 @@ class PriceCalculatorView extends StackedView<PriceCalculatorViewModel> {
                                           crossAxisAlignment:
                                               CrossAxisAlignment.stretch,
                                           children: [
-                                            Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
+                                            Wrap(
+                                              alignment:
+                                                  WrapAlignment.spaceBetween,
+                                              crossAxisAlignment:
+                                                  WrapCrossAlignment.center,
                                               children: [
                                                 Text(
                                                   '${l10n.calcYouEarnLabel} (${viewModel.marginPct}%)',

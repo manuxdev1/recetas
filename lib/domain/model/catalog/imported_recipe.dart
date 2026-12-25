@@ -17,6 +17,7 @@ class ImportedRecipe {
     this.photoPath,
     this.preparationNotes,
     this.sourceUrl,
+    this.workMinutes,
     this.unsureYieldText,
   });
 
@@ -42,6 +43,9 @@ class ImportedRecipe {
 
   /// Página de donde salió.
   final String? sourceUrl;
+
+  /// Minutos de trabajo de una tanda, sin contar el horno.
+  final int? workMinutes;
 }
 
 /// Ingrediente tal como vino. [unit] solo puede ser una de

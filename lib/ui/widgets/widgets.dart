@@ -42,3 +42,4 @@ export 'package:recetas/ui/widgets/signed_money.dart';
 export 'package:recetas/ui/widgets/sticky_bottom_bar.dart';
 export 'package:recetas/ui/widgets/timer_card.dart';
 export 'package:recetas/ui/widgets/voice_note_recorder_widget.dart';
+export 'package:recetas/ui/widgets/work_time_card.dart';

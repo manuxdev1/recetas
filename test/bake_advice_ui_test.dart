@@ -179,6 +179,58 @@ void main() {
     expect(find.text('Te falta 1 cosa'), findsOneWidget);
   });
 
+  Future<void> dropBreadSales(WidgetTester tester) => tester.runAsync(
+    () => getIt<LocalDatabaseDt>().db.delete(
+      'sales',
+      where: 'product_id = ?',
+      whereArgs: ['prod_pan'],
+    ),
+  );
+
+  testWidgets('si ya está en el plan lo dice y lleva a él', (tester) async {
+    await tester.runAsync(
+      () => getIt<OrderRepository>().saveOrder(
+        CustomerOrderDraft(
+          customerName: 'María',
+          dueDay: day(1),
+          lines: const [
+            OrderLine(productId: 'prod_pan', units: 30, unitPriceCup: 60),
+          ],
+        ),
+      ),
+    );
+    await show(tester, const BakeAdviceView());
+    await tap(tester, 'Agregar al plan');
+    expect(find.byType(BakePlanView), findsOneWidget);
+    expect(await planned(tester), hasLength(1));
+
+    for (final (dark, scale) in [(false, 1.0), (true, 2.0)]) {
+      await show(tester, const BakeAdviceView(), dark: dark, textScale: scale);
+      expect(find.text('Hoy no te hace falta hornear'), findsNothing);
+      expect(find.text('Ya lo tienes en tu plan'), findsOneWidget);
+      expect(find.text('1 cosa por hornear'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    }
+    await tap(tester, 'Abrir «Voy a hornear»');
+    expect(find.byType(BakePlanView), findsOneWidget);
+
+    await show(tester, const Scaffold(body: BatchesView()));
+    expect(find.text('Ya lo tienes en tu plan'), findsOneWidget);
+    expect(find.text('Hoy no te hace falta hornear'), findsNothing);
+  });
+
+  testWidgets('con el plan vacío y nada que hacer, no hace falta hornear', (
+    tester,
+  ) async {
+    await dropBreadSales(tester);
+    await show(tester, const BakeAdviceView());
+    expect(find.text('Hoy no te hace falta hornear'), findsOneWidget);
+    expect(find.text('Abrir «Voy a hornear»'), findsNothing);
+    await show(tester, const Scaffold(body: BatchesView()));
+    expect(find.text('Hoy no te hace falta hornear'), findsOneWidget);
+    expect(find.text('Ya lo tienes en tu plan'), findsNothing);
+  });
+
   testWidgets('sin precio, perdiendo y sin datos lo dice', (tester) async {
     final db = getIt<LocalDatabaseDt>();
     Future<void> price(int cup) => tester.runAsync(
@@ -227,13 +279,7 @@ void main() {
     await show(tester, const Scaffold(body: BatchesView()));
     expect(find.text('Pan · 1 tanda'), findsOneWidget);
     // Sin pasar por el repositorio, para que solo lo note al volver.
-    await tester.runAsync(
-      () => getIt<LocalDatabaseDt>().db.delete(
-        'sales',
-        where: 'product_id = ?',
-        whereArgs: ['prod_pan'],
-      ),
-    );
+    await dropBreadSales(tester);
     for (final state in [
       AppLifecycleState.inactive,
       AppLifecycleState.resumed,

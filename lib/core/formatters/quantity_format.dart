@@ -44,6 +44,12 @@ abstract final class QuantityFormat {
   static String clock(int minutes) =>
       '${minutes ~/ 60}:${(minutes % 60).toString().padLeft(2, '0')}';
 
+  /// Formatea minutos de trabajo, p. ej. `45 min`, `3 h` o `2 h 30 min`.
+  static String workTime(int minutes) => [
+    if (minutes >= 60) '${minutes ~/ 60} h',
+    if (minutes % 60 > 0 || minutes < 60) '${minutes % 60} min',
+  ].join(' ');
+
   /// Formatea mm:ss para temporizadores de horno, p. ej. `12:40`.
   static String mmss(Duration duration) {
     final totalSeconds = duration.isNegative ? 0 : duration.inSeconds;

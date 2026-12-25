@@ -1,5 +1,6 @@
 import 'package:recetas/domain/model/catalog/models.dart';
 import 'package:recetas/domain/repository/catalog/repositories.dart';
+import 'package:recetas/domain/repository/settings/repositories.dart';
 import 'package:recetas/ui/base/base.dart';
 import 'package:recetas/ui/widgets/loading/loading.dart';
 import 'package:stacked/stacked.dart';
@@ -9,9 +10,10 @@ enum PriceCalcMode { byMarginPct, byFinalPrice }
 
 /// ViewModel de S13 Calculadora de precio por margen o por precio final.
 class PriceCalculatorViewModel extends BaseViewModel with NavigatorMixin {
-  PriceCalculatorViewModel(this._catalogRepository);
+  PriceCalculatorViewModel(this._catalogRepository, this._settingsRepository);
 
   final CatalogRepository _catalogRepository;
+  final SettingsRepository _settingsRepository;
 
   List<VersionPricingOption> _options = const [];
   VersionPricingOption? _selected;
@@ -47,6 +49,30 @@ class PriceCalculatorViewModel extends BaseViewModel with NavigatorMixin {
         ? opt.todayBatchCostCup
         : opt.todayUnitCostCup * opt.expectedYield;
     return (sellingPriceCup * opt.expectedYield) - batchCost;
+  }
+
+  /// Lo que pone su tiempo en cada unidad y el menor precio que lo paga. Es
+  /// aparte: ni el costo ni el precio que se guarda lo suman solos.
+  ({int unitCup, int minPriceCup})? get workTimePrice {
+    final opt = _selected;
+    final value = _settingsRepository.current.hourlyValueCup;
+    final minutes = opt?.workMinutes;
+    if (opt == null ||
+        value == null ||
+        minutes == null ||
+        !opt.isCostKnown ||
+        opt.expectedYield <= 0) {
+      return null;
+    }
+    return (
+      unitCup: (value * minutes / 60 / opt.expectedYield).round(),
+      minPriceCup: WorkTimeMath.minUnitPriceCup(
+        batchCostCup: opt.todayBatchCostCup,
+        minutes: minutes,
+        hourlyValueCup: value,
+        units: opt.expectedYield,
+      ),
+    );
   }
 
   bool get isLoss => unitProfitCup < 0;
@@ -167,6 +193,8 @@ class PriceCalculatorViewModel extends BaseViewModel with NavigatorMixin {
         currentPriceCup: sellingPriceCup,
         todayUnitCostCup: opt.todayUnitCostCup,
         todayBatchCostCup: opt.todayBatchCostCup,
+        isCostKnown: opt.isCostKnown,
+        workMinutes: opt.workMinutes,
       );
       _saveStatus = AppSaveStatus.done;
       notifyListeners();

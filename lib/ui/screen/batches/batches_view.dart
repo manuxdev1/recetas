@@ -378,6 +378,7 @@ class _AdviceCard extends HookWidget {
           '${item.productName} · '
               '${item.version == null ? l10n.bakePlanNoRecipe : batchesLabel(context, item.totalMultiplier)}',
         null when advice == null => l10n.bakeAdviceEntry,
+        null when advice!.plannedCount > 0 => l10n.bakeAdvicePlannedTitle,
         null when advice!.gap == null => l10n.bakeAdviceNothingTitle,
         null => l10n.bakeAdviceGapTitle,
       },

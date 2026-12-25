@@ -81,6 +81,8 @@ class BakeAdviceViewModel extends BaseViewModel with NavigatorMixin {
     );
   });
 
+  void openPlan() => navigationService.navigateToBakePlanView();
+
   void openProduct(String productId) =>
       navigationService.navigateToProductDetailView(productId: productId);
 

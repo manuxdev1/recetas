@@ -5186,6 +5186,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Don\'t have them anymore? Record the sale, the place\'s count or the loss.';
 
   @override
+  String get bakeAdvicePlannedTitle => 'It is already in your plan';
+
+  @override
+  String get bakeAdviceOpenPlan => 'Open baking plan';
+
+  @override
   String get bakeAdviceNothingTitle => 'No need to bake today';
 
   @override
@@ -5210,4 +5216,120 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bakeAdviceFootnote =>
       'It\'s only advice, based on your orders and what you sold in the last 2 weeks.';
+
+  @override
+  String get settingsHourTitle => 'What your hour is worth';
+
+  @override
+  String get settingsHourOff =>
+      'Not in use. Set a value and we tell you what each hour of work earns you.';
+
+  @override
+  String settingsHourOn(String amount) {
+    return '$amount. Only to compare: it does not change your profit.';
+  }
+
+  @override
+  String get settingsHourAsk => 'What is one hour of yours worth?';
+
+  @override
+  String get settingsHourKeypadHelper =>
+      'Only to compare: it does not change your profit. 0 turns it off.';
+
+  @override
+  String get workTimeTitle => 'Your time';
+
+  @override
+  String get workTimeAdd =>
+      'Note how long you work on a batch and we tell you what each hour earns.';
+
+  @override
+  String get workTimeAddBatch =>
+      'Note how long you worked on this batch and we tell you what each hour earns.';
+
+  @override
+  String get workTimeAskRecipe => 'How long do you work on a batch?';
+
+  @override
+  String get workTimeAskBatch => 'How long did you work on this batch?';
+
+  @override
+  String workTimeKeypadHelper(String time) {
+    return '$time with your hands busy, not counting the oven.';
+  }
+
+  @override
+  String get workTimeKeypadEmpty =>
+      'Minutes with your hands busy, not counting the oven. 0 leaves it blank.';
+
+  @override
+  String get workTimeEditorHint =>
+      'With your hands busy, not counting the oven. It is the same for half or double batches; if one day it differs, fix it in that batch.';
+
+  @override
+  String workTimePerHour(String amount) {
+    return 'You earn $amount an hour';
+  }
+
+  @override
+  String workTimeCovers(String value) {
+    return 'Covers your hour ($value)';
+  }
+
+  @override
+  String workTimeShort(String missing, String value) {
+    return 'You are $missing an hour short of $value';
+  }
+
+  @override
+  String get workTimeExpected =>
+      'If you sell the whole batch at today\'s price.';
+
+  @override
+  String workTimeSoFar(int units) {
+    return 'With what you sold so far: $units still to sell.';
+  }
+
+  @override
+  String get workTimeNoSales => 'No sales from this batch yet.';
+
+  @override
+  String get workTimeNoPrice =>
+      'Set the selling price to know what each hour earns.';
+
+  @override
+  String workTimeNoCost(String names) {
+    return 'We can\'t tell what each hour earns: the price or measure of $names is missing.';
+  }
+
+  @override
+  String get workTimeReportTitle => 'Per hour of work';
+
+  @override
+  String workTimeReportNote(int counted, int made) {
+    String _temp0 = intl.Intl.pluralLogic(
+      made,
+      locale: localeName,
+      other:
+          'With what you earned so far from $counted of the $made batches you made in these days.',
+      one:
+          'With what you earned so far from the only batch you made in these days.',
+    );
+    return '$_temp0 Only batches with your time noted and something sold count.';
+  }
+
+  @override
+  String get workTimeReportEmpty =>
+      'No batch from these days has your time noted, something sold and every price. Open it to see what is missing.';
+
+  @override
+  String get workTimeCompareRow => 'Per hour';
+
+  @override
+  String get workTimeCompareHint => 'of work';
+
+  @override
+  String workTimeCalcNote(String unit, String price) {
+    return 'That is $unit more in each unit. To cover your hour too, sell it for at least $price.';
+  }
 }

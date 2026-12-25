@@ -131,6 +131,8 @@ class VersionPricingOption {
     required this.currentPriceCup,
     required this.todayUnitCostCup,
     this.todayBatchCostCup = 0,
+    this.isCostKnown = true,
+    this.workMinutes,
   });
 
   final String versionId;
@@ -142,6 +144,12 @@ class VersionPricingOption {
   final int currentPriceCup;
   final int todayUnitCostCup;
   final int todayBatchCostCup;
+
+  /// Todos sus ingredientes tienen precio y una medida que se sabe pasar.
+  final bool isCostKnown;
+
+  /// Minutos de trabajo de una tanda, sin contar el horno.
+  final int? workMinutes;
 
   String get chipLabel => '$productName $versionCode';
 }

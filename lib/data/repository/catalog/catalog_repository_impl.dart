@@ -151,6 +151,18 @@ class CatalogRepositoryImpl implements CatalogRepository {
   }
 
   @override
+  Future<void> updateVersionWorkMinutes({
+    required String versionId,
+    required int minutes,
+  }) async {
+    await _datasource.updateVersionWorkMinutes(
+      versionId: versionId,
+      minutes: minutes > 0 ? minutes : null,
+    );
+    _notifyChanged();
+  }
+
+  @override
   Future<List<RecipeBookItem>> getRecipeBook() async {
     final dtos = await _datasource.fetchRecipeBook();
     return dtos.map((e) => e.toDomain()).toList();

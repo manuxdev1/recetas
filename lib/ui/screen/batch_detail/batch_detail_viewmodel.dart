@@ -5,6 +5,7 @@ import 'package:recetas/domain/model/batch/models.dart';
 import 'package:recetas/domain/repository/batch/repositories.dart';
 import 'package:recetas/domain/repository/commerce/repositories.dart';
 import 'package:recetas/domain/repository/device/repositories.dart';
+import 'package:recetas/domain/repository/settings/repositories.dart';
 import 'package:recetas/ui/base/base.dart';
 import 'package:stacked/stacked.dart';
 
@@ -15,6 +16,7 @@ class BatchDetailViewModel extends BaseViewModel with NavigatorMixin {
     this._batchRepository,
     this._commerceRepository,
     this._mediaRepository,
+    this._settingsRepository,
   ) {
     _batchSub = _batchRepository.watchChanges.listen((_) => unawaited(load()));
     _commerceSub = _commerceRepository.watchChanges.listen(
@@ -27,6 +29,7 @@ class BatchDetailViewModel extends BaseViewModel with NavigatorMixin {
   final BatchRepository _batchRepository;
   final CommerceRepository _commerceRepository;
   final MediaRepository _mediaRepository;
+  final SettingsRepository _settingsRepository;
 
   StreamSubscription<void>? _batchSub;
   StreamSubscription<void>? _commerceSub;
@@ -47,6 +50,22 @@ class BatchDetailViewModel extends BaseViewModel with NavigatorMixin {
   bool get hasError => _hasError;
   bool get isPlayingVoice => _isPlayingVoice;
   double get voiceProgress => _voiceProgress;
+
+  /// Lo que vale su hora; `null` si no usa lo del tiempo y no se muestra.
+  int? get hourlyValueCup => _settingsRepository.current.hourlyValueCup;
+
+  /// `false` si no se pudo guardar.
+  Future<bool> saveWorkMinutes(int minutes) async {
+    try {
+      await _batchRepository.updateBatchWorkMinutes(
+        batchId: _batchId,
+        minutes: minutes,
+      );
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
 
   Future<void> init(String batchId) async {
     _batchId = batchId;

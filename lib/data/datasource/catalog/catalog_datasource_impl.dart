@@ -157,6 +157,7 @@ class CatalogImplDt implements CatalogDt {
       lastMissedNote: lastMissed,
       preparationNotes: row['preparation_notes'] as String?,
       sourceUrl: row['source_url'] as String?,
+      workMinutes: (row['work_minutes'] as num?)?.toInt(),
     );
   }
 
@@ -349,6 +350,7 @@ class CatalogImplDt implements CatalogDt {
         'created_at': nowMs,
         'preparation_notes': base['preparation_notes'],
         'source_url': base['source_url'],
+        'work_minutes': base['work_minutes'],
       });
 
       for (var i = 0; i < baseIngs.length; i++) {
@@ -706,6 +708,7 @@ class CatalogImplDt implements CatalogDt {
         rv.code AS version_code,
         rv.title AS version_title,
         rv.expected_yield,
+        rv.work_minutes,
         p.name AS product_name,
         p.default_price_cup
       FROM recipe_versions rv
@@ -718,7 +721,8 @@ class CatalogImplDt implements CatalogDt {
       final versionId = row['version_id']! as String;
       final expectedYield = (row['expected_yield']! as num).toInt();
 
-      final ingCost = await _computeVersionIngredientsCost(db, versionId);
+      final ingredients = await _fetchRawIngredientsForVersion(versionId);
+      final ingCost = ingredients.fold(0, (s, i) => s + i.convertedLineCostCup);
       final extras = await _fetchEstimatedExtrasCost(versionId, db: db);
       final todayBatchCost = ingCost + extras;
       final unitCost = BatchCostMath.unitCostCup(
@@ -737,6 +741,9 @@ class CatalogImplDt implements CatalogDt {
           currentPriceCup: (row['default_price_cup']! as num).toInt(),
           todayUnitCostCup: unitCost,
           todayBatchCostCup: todayBatchCost,
+          isCostKnown:
+              ingredients.isNotEmpty && ingredients.every((i) => i.isCostKnown),
+          workMinutes: (row['work_minutes'] as num?)?.toInt(),
         ),
       );
     }
@@ -753,6 +760,19 @@ class CatalogImplDt implements CatalogDt {
       {'default_price_cup': priceCup},
       where: 'id = ?',
       whereArgs: [productId],
+    );
+  }
+
+  @override
+  Future<void> updateVersionWorkMinutes({
+    required String versionId,
+    required int? minutes,
+  }) async {
+    await _database.db.update(
+      'recipe_versions',
+      {'work_minutes': minutes},
+      where: 'id = ?',
+      whereArgs: [versionId],
     );
   }
 
@@ -1178,6 +1198,7 @@ class CatalogImplDt implements CatalogDt {
             'expected_yield': draft.expectedYield,
             'preparation_notes': draft.preparationNotes,
             'source_url': draft.sourceUrl,
+            'work_minutes': draft.workMinutes,
           },
           where: 'id = ?',
           whereArgs: [targetVersionId],
@@ -1267,6 +1288,7 @@ class CatalogImplDt implements CatalogDt {
       'created_at': nowMs,
       'preparation_notes': draft.preparationNotes,
       'source_url': draft.sourceUrl,
+      'work_minutes': draft.workMinutes,
     });
     for (var i = 0; i < draft.ingredients.length; i++) {
       final ing = draft.ingredients[i];

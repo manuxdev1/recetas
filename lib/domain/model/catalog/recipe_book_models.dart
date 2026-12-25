@@ -1,3 +1,4 @@
+import 'package:recetas/domain/model/catalog/cost_calculator.dart';
 import 'package:recetas/domain/model/catalog/product.dart';
 import 'package:recetas/domain/model/catalog/recipe_version.dart';
 
@@ -41,6 +42,7 @@ class IngredientCostLine {
     required this.unit,
     required this.supplyUnitPriceCup,
     required this.lineCostCup,
+    this.isCostKnown = true,
   });
 
   final String id;
@@ -51,6 +53,9 @@ class IngredientCostLine {
   final String unit;
   final int supplyUnitPriceCup;
   final int lineCostCup;
+
+  /// Tiene precio y su medida se sabe pasar a la de compra.
+  final bool isCostKnown;
 }
 
 /// Entrada histórica de control de calidad mostrada dentro de S42.
@@ -124,6 +129,26 @@ class VersionFullStats {
     for (final line in ingredients)
       if (line.supplyUnitPriceCup <= 0) line.supplyName,
   ];
+
+  /// Ingredientes con los que el costo no es de fiar.
+  List<String> get uncostedNames => [
+    for (final line in ingredients)
+      if (!line.isCostKnown) line.supplyName,
+  ];
+
+  /// Lo que deja una tanda si se vende completa al precio y al costo de hoy;
+  /// `null` si falta un dato y la cuenta saldría mal.
+  int? get expectedBatchProfitCup =>
+      product.defaultPriceCup <= 0 ||
+          ingredients.isEmpty ||
+          uncostedNames.isNotEmpty
+      ? null
+      : product.defaultPriceCup * summary.expectedYield - todayBatchCostCup;
+
+  int? get expectedPerHourCup => WorkTimeMath.perHourCup(
+    profitCup: expectedBatchProfitCup,
+    minutes: summary.workMinutes,
+  );
 }
 
 /// Borrador de producto nuevo o editado para S45.
@@ -169,6 +194,7 @@ class RecipeVersionDraft {
     required this.stages,
     this.preparationNotes,
     this.sourceUrl,
+    this.workMinutes,
   });
 
   final String? baseVersionId;
@@ -183,4 +209,7 @@ class RecipeVersionDraft {
 
   /// Página de donde salió.
   final String? sourceUrl;
+
+  /// Minutos de trabajo de una tanda, sin contar el horno.
+  final int? workMinutes;
 }

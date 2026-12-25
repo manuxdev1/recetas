@@ -203,6 +203,8 @@ class VersionPricingOptionDto {
     required this.currentPriceCup,
     required this.todayUnitCostCup,
     required this.todayBatchCostCup,
+    required this.isCostKnown,
+    this.workMinutes,
   });
 
   final String versionId;
@@ -214,6 +216,8 @@ class VersionPricingOptionDto {
   final int currentPriceCup;
   final int todayUnitCostCup;
   final int todayBatchCostCup;
+  final bool isCostKnown;
+  final int? workMinutes;
 
   VersionPricingOption toDomain() {
     return VersionPricingOption(
@@ -226,6 +230,8 @@ class VersionPricingOptionDto {
       currentPriceCup: currentPriceCup,
       todayUnitCostCup: todayUnitCostCup,
       todayBatchCostCup: todayBatchCostCup,
+      isCostKnown: isCostKnown,
+      workMinutes: workMinutes,
     );
   }
 }

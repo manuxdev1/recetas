@@ -7,6 +7,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:recetas/core/core.dart';
 import 'package:recetas/di/di.dart';
 import 'package:recetas/domain/model/batch/models.dart';
+import 'package:recetas/ui/base/base.dart';
 import 'package:recetas/ui/screen/batch_detail/batch_detail_viewmodel.dart';
 import 'package:recetas/ui/theme/theme.dart';
 import 'package:recetas/ui/widgets/widgets.dart';
@@ -100,6 +101,20 @@ class BatchDetailView extends StackedView<BatchDetailViewModel> {
                                   verticalSpaceM,
                                   _ProfitHeroCard(batch: batch, locale: locale),
                                   verticalSpaceM,
+                                  if (viewModel.hourlyValueCup
+                                      case final value?) ...[
+                                    WorkTimeCard(
+                                      minutes: batch.workMinutes,
+                                      perHourCup: detail.uncostedNames.isEmpty
+                                          ? batch.realizedPerHourCup
+                                          : null,
+                                      hourlyValueCup: value,
+                                      note: _workTimeNote(context, detail),
+                                      onTap: () =>
+                                          _editWorkTime(context, viewModel),
+                                    ),
+                                    verticalSpaceM,
+                                  ],
                                   _CostChangesSummaryRow(
                                     detail: detail,
                                     locale: locale,
@@ -208,6 +223,31 @@ class BatchDetailView extends StackedView<BatchDetailViewModel> {
         ),
       ),
     );
+  }
+
+  String? _workTimeNote(BuildContext context, BatchDetail detail) {
+    final l10n = context.l10n;
+    final batch = detail.batch;
+    if (batch.workMinutes == null) return l10n.workTimeAddBatch;
+    if (detail.uncostedNames.isNotEmpty) {
+      return l10n.workTimeNoCost(detail.uncostedNames.join(', '));
+    }
+    if (batch.realizedPerHourCup == null) return l10n.workTimeNoSales;
+    return batch.unsoldUnits > 0 ? l10n.workTimeSoFar(batch.unsoldUnits) : null;
+  }
+
+  Future<void> _editWorkTime(
+    BuildContext context,
+    BatchDetailViewModel viewModel,
+  ) async {
+    final detail = viewModel.detail;
+    final minutes = await showWorkMinutesSheet(
+      context,
+      minutes: detail?.batch.workMinutes ?? detail?.suggestedWorkMinutes,
+      title: context.l10n.workTimeAskBatch,
+    );
+    if (minutes == null || !context.mounted) return;
+    await warnIfFailed(context, viewModel.saveWorkMinutes(minutes));
   }
 
   Future<void> _confirmRecalcCost(

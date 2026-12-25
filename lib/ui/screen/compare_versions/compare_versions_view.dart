@@ -164,6 +164,30 @@ class CompareVersionsView extends StackedView<CompareVersionsViewModel> {
                                           lowerIsBetter: true,
                                         ),
                                 ),
+                                if (viewModel.showsWorkTime) ...[
+                                  verticalSpaceS,
+                                  _CompareMetricRow(
+                                    label: l10n.workTimeCompareRow,
+                                    hint: l10n.workTimeCompareHint,
+                                    keepOnOneLine: true,
+                                    cells: [
+                                      for (final s in selected)
+                                        switch (s.expectedPerHourCup) {
+                                          null => '—',
+                                          final cup => MoneyFormat.signedNumber(
+                                            cup,
+                                            locale: locale,
+                                          ),
+                                        },
+                                    ],
+                                    // No cuenta para el veredicto, que es
+                                    // sobre las cuatro filas de arriba.
+                                    winnerFlags: List.filled(
+                                      selected.length,
+                                      false,
+                                    ),
+                                  ),
+                                ],
                                 verticalSpaceS,
                                 _CompareMetricRow(
                                   label: l10n.verCompareRowNotes,
@@ -341,6 +365,7 @@ class _CompareMetricRow extends StatelessWidget {
     required this.cells,
     required this.winnerFlags,
     this.smallText = false,
+    this.keepOnOneLine = false,
   });
 
   final String label;
@@ -349,10 +374,24 @@ class _CompareMetricRow extends StatelessWidget {
   final List<bool> winnerFlags;
   final bool smallText;
 
+  /// Achica la cifra en vez de partirla en dos renglones.
+  final bool keepOnOneLine;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final tokens = context.tokens;
+
+    Widget text(int i) => Text(
+      cells[i],
+      textAlign: TextAlign.center,
+      style: AppTextStyles.style(
+        size: smallText ? 12 : 15,
+        weight: FontWeight.w800,
+        color: winnerFlags[i] ? colors.onPrimary : colors.onSurface,
+        tabular: true,
+      ),
+    );
 
     return IntrinsicHeight(
       child: Row(
@@ -406,18 +445,9 @@ class _CompareMetricRow extends StatelessWidget {
                       ),
                     ),
                     alignment: Alignment.center,
-                    child: Text(
-                      cells[i],
-                      textAlign: TextAlign.center,
-                      style: AppTextStyles.style(
-                        size: smallText ? 12 : 15,
-                        weight: FontWeight.w800,
-                        color: winnerFlags[i]
-                            ? colors.onPrimary
-                            : colors.onSurface,
-                        tabular: true,
-                      ),
-                    ),
+                    child: keepOnOneLine
+                        ? FittedBox(fit: BoxFit.scaleDown, child: text(i))
+                        : text(i),
                   ),
                   if (winnerFlags[i])
                     Positioned(

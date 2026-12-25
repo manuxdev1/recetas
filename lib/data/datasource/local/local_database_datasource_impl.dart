@@ -12,7 +12,7 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
       _customPath = databasePath;
 
   static const String _dbName = 'recetas.db';
-  static const int _dbVersion = 9;
+  static const int _dbVersion = 10;
   static const String _backupSuffix = '.pre_sample';
 
   /// Archivos que acompañan a la base y se mueven con ella al reemplazarla.
@@ -96,6 +96,9 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
     }
     if (oldVersion < 9) {
       await _createV9Changes(database);
+    }
+    if (oldVersion < 10) {
+      await _createV10Changes(database);
     }
   }
 
@@ -327,6 +330,20 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
     await _createV7Changes(database);
     await _createV8Changes(database);
     await _createV9Changes(database);
+    await _createV10Changes(database);
+  }
+
+  /// Incorpora los minutos de trabajo de cada receta y de cada tanda. `NULL` es
+  /// «sin anotar»; no participan en ningún costo.
+  Future<void> _createV10Changes(Database database) async {
+    for (final table in ['recipe_versions', 'batches']) {
+      final cols = await database.rawQuery('PRAGMA table_info($table)');
+      if (!cols.any((c) => c['name'] == 'work_minutes')) {
+        await database.execute(
+          'ALTER TABLE $table ADD COLUMN work_minutes INTEGER',
+        );
+      }
+    }
   }
 
   /// Incorpora «Voy a hornear». Cada fila es una horneada; borrar la versión de

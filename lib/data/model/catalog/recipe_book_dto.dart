@@ -42,6 +42,14 @@ class RawRecipeIngredientRowDto {
     customConversions: customConversions,
   );
 
+  bool get isCostKnown =>
+      lastPriceCup > 0 &&
+      SupplyCostMath.isConvertible(
+        recipeUnit: unit,
+        buyUnit: supplyBuyUnit,
+        customConversions: customConversions,
+      );
+
   IngredientCostLine toDomain() => IngredientCostLine(
     id: id,
     supplyId: supplyId,
@@ -51,6 +59,7 @@ class RawRecipeIngredientRowDto {
     unit: unit,
     supplyUnitPriceCup: lastPriceCup,
     lineCostCup: convertedLineCostCup,
+    isCostKnown: isCostKnown,
   );
 }
 
@@ -274,6 +283,7 @@ class RecipeVersionDraftDto {
     required this.stages,
     this.preparationNotes,
     this.sourceUrl,
+    this.workMinutes,
   });
 
   factory RecipeVersionDraftDto.fromDomain(RecipeVersionDraft draft) =>
@@ -297,6 +307,7 @@ class RecipeVersionDraftDto {
             .toList(),
         preparationNotes: PreparationNotes.clean(draft.preparationNotes),
         sourceUrl: draft.sourceUrl,
+        workMinutes: draft.workMinutes,
       );
 
   final String? baseVersionId;
@@ -307,4 +318,5 @@ class RecipeVersionDraftDto {
   final List<RecipeStageDto> stages;
   final String? preparationNotes;
   final String? sourceUrl;
+  final int? workMinutes;
 }

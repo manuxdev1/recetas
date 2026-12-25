@@ -13,6 +13,7 @@ class AppSettings {
     this.defaultExtraIds = const ['gas', 'bags'],
     this.notificationPermission = AppNotificationPermissionState.unasked,
     this.hapticsEnabled = true,
+    this.hourlyValueCup,
   });
 
   final AppThemePreference themePreference;
@@ -29,12 +30,17 @@ class AppSettings {
   /// Activa una leve vibración física al presionar controles y tarjetas.
   final bool hapticsEnabled;
 
+  /// Lo que él cree que vale una hora de su trabajo, en CUP. `null` apaga todo
+  /// lo del tiempo; solo sirve para comparar, nunca cambia las cuentas.
+  final int? hourlyValueCup;
+
   AppSettings copyWith({
     AppThemePreference? themePreference,
     String? Function()? languageCode,
     List<String>? defaultExtraIds,
     AppNotificationPermissionState? notificationPermission,
     bool? hapticsEnabled,
+    int? Function()? hourlyValueCup,
   }) {
     return AppSettings(
       themePreference: themePreference ?? this.themePreference,
@@ -43,6 +49,9 @@ class AppSettings {
       notificationPermission:
           notificationPermission ?? this.notificationPermission,
       hapticsEnabled: hapticsEnabled ?? this.hapticsEnabled,
+      hourlyValueCup: hourlyValueCup != null
+          ? hourlyValueCup()
+          : this.hourlyValueCup,
     );
   }
 
@@ -54,6 +63,7 @@ class AppSettings {
         other.languageCode != languageCode ||
         other.notificationPermission != notificationPermission ||
         other.hapticsEnabled != hapticsEnabled ||
+        other.hourlyValueCup != hourlyValueCup ||
         other.defaultExtraIds.length != defaultExtraIds.length) {
       return false;
     }
@@ -70,5 +80,6 @@ class AppSettings {
     Object.hashAll(defaultExtraIds),
     notificationPermission,
     hapticsEnabled,
+    hourlyValueCup,
   );
 }

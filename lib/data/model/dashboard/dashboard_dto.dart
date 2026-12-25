@@ -132,6 +132,27 @@ class ReportBreakdownRowDto {
   }
 }
 
+class WorkTimeSummaryDto {
+  const WorkTimeSummaryDto({
+    required this.batchesMade,
+    required this.batchesCounted,
+    required this.minutes,
+    required this.profitCup,
+  });
+
+  final int batchesMade;
+  final int batchesCounted;
+  final int minutes;
+  final int profitCup;
+
+  WorkTimeSummary toDomain() => WorkTimeSummary(
+    batchesMade: batchesMade,
+    batchesCounted: batchesCounted,
+    minutes: minutes,
+    profitCup: profitCup,
+  );
+}
+
 /// DTO consolidado de métricas y desgloses para S12 Reportes.
 class ReportsSnapshotDto {
   const ReportsSnapshotDto({
@@ -142,6 +163,7 @@ class ReportsSnapshotDto {
     required this.byProduct,
     required this.byBatch,
     required this.byPlace,
+    required this.workTime,
   });
 
   final ReportPeriod period;
@@ -151,6 +173,7 @@ class ReportsSnapshotDto {
   final List<ReportBreakdownRowDto> byProduct;
   final List<ReportBreakdownRowDto> byBatch;
   final List<ReportBreakdownRowDto> byPlace;
+  final WorkTimeSummaryDto workTime;
 
   ReportsSnapshot toDomain() {
     return ReportsSnapshot(
@@ -161,6 +184,7 @@ class ReportsSnapshotDto {
       byProduct: byProduct.map((e) => e.toDomain()).toList(),
       byBatch: byBatch.map((e) => e.toDomain()).toList(),
       byPlace: byPlace.map((e) => e.toDomain()).toList(),
+      workTime: workTime.toDomain(),
     );
   }
 }

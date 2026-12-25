@@ -51,6 +51,11 @@ abstract class CatalogDt {
     required int priceCup,
   });
 
+  Future<void> updateVersionWorkMinutes({
+    required String versionId,
+    required int? minutes,
+  });
+
   Future<List<RecipeBookItemDto>> fetchRecipeBook();
 
   Future<RecipeBookItemDto?> fetchRecipeBookItem(String productId);

@@ -5,6 +5,7 @@ import 'package:recetas/domain/repository/batch/repositories.dart';
 import 'package:recetas/domain/repository/catalog/repositories.dart';
 import 'package:recetas/domain/repository/commerce/repositories.dart';
 import 'package:recetas/domain/repository/dashboard/repositories.dart';
+import 'package:recetas/domain/repository/settings/repositories.dart';
 import 'package:recetas/ui/base/base.dart';
 import 'package:stacked/stacked.dart';
 
@@ -15,6 +16,7 @@ class ReportsViewModel extends BaseViewModel with NavigatorMixin {
     this._batchRepository,
     this._commerceRepository,
     this._catalogRepository,
+    this._settingsRepository,
   ) {
     _subs.add(_batchRepository.watchChanges.listen((_) => unawaited(load())));
     _subs.add(
@@ -27,6 +29,7 @@ class ReportsViewModel extends BaseViewModel with NavigatorMixin {
   final BatchRepository _batchRepository;
   final CommerceRepository _commerceRepository;
   final CatalogRepository _catalogRepository;
+  final SettingsRepository _settingsRepository;
 
   final List<StreamSubscription<void>> _subs = [];
 
@@ -41,6 +44,9 @@ class ReportsViewModel extends BaseViewModel with NavigatorMixin {
   bool get hasLoaded => _snapshot != null;
   @override
   bool get hasError => _hasError;
+
+  /// Lo que vale su hora; `null` si no usa lo del tiempo y no se muestra.
+  int? get hourlyValueCup => _settingsRepository.current.hourlyValueCup;
 
   List<ReportBreakdownRow> get activeRows {
     final snap = _snapshot;

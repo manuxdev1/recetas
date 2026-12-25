@@ -50,6 +50,13 @@ abstract class CatalogRepository {
     required int priceCup,
   });
 
+  /// Anota cuánto se trabaja en una tanda; 0 lo borra. No crea otra versión: no
+  /// cambia la receta, y cada tanda guarda su propio tiempo.
+  Future<void> updateVersionWorkMinutes({
+    required String versionId,
+    required int minutes,
+  });
+
   Future<List<RecipeBookItem>> getRecipeBook();
 
   Future<RecipeBookItem?> getRecipeBookItem(String productId);

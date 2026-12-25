@@ -20,6 +20,7 @@ class SettingsImplDt implements SettingsDt {
         SettingsDt.notificationPermKey,
       ),
       hapticsEnabled: _localPreferences.getBool(SettingsDt.hapticsEnabledKey),
+      hourlyValueCup: _localPreferences.getInt(SettingsDt.hourlyValueKey),
     );
   }
 
@@ -50,4 +51,9 @@ class SettingsImplDt implements SettingsDt {
   Future<void> writeHapticsEnabled(bool enabled) {
     return _localPreferences.setBool(SettingsDt.hapticsEnabledKey, enabled);
   }
+
+  @override
+  Future<void> writeHourlyValue(int? cup) => cup == null
+      ? _localPreferences.remove(SettingsDt.hourlyValueKey)
+      : _localPreferences.setInt(SettingsDt.hourlyValueKey, cup);
 }

@@ -5231,6 +5231,12 @@ class AppLocalizationsEs extends AppLocalizations {
       '¿Ya no los tienes? Anota la venta, la cuenta del lugar o la pérdida.';
 
   @override
+  String get bakeAdvicePlannedTitle => 'Ya lo tienes en tu plan';
+
+  @override
+  String get bakeAdviceOpenPlan => 'Abrir «Voy a hornear»';
+
+  @override
   String get bakeAdviceNothingTitle => 'Hoy no te hace falta hornear';
 
   @override
@@ -5255,4 +5261,125 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get bakeAdviceFootnote =>
       'Es solo un consejo, con tus encargos y lo que vendiste en las últimas 2 semanas.';
+
+  @override
+  String get settingsHourTitle => 'Lo que vale tu hora';
+
+  @override
+  String get settingsHourOff =>
+      'Sin usar. Ponle un valor y te decimos a cuánto te sale cada hora de trabajo.';
+
+  @override
+  String settingsHourOn(String amount) {
+    return '$amount. Solo para comparar: no cambia tu ganancia.';
+  }
+
+  @override
+  String get settingsHourAsk => '¿Cuánto vale una hora tuya?';
+
+  @override
+  String get settingsHourKeypadHelper =>
+      'Solo para comparar: no cambia tu ganancia. Con 0 no se usa.';
+
+  @override
+  String get workTimeTitle => 'Tu tiempo';
+
+  @override
+  String get workTimeAdd =>
+      'Anota cuánto trabajas en una tanda y te decimos a cuánto te sale la hora.';
+
+  @override
+  String get workTimeAddBatch =>
+      'Anota cuánto trabajaste en esta tanda y te decimos a cuánto te sale la hora.';
+
+  @override
+  String get workTimeAskRecipe => '¿Cuánto trabajas en una tanda?';
+
+  @override
+  String get workTimeAskBatch => '¿Cuánto trabajaste en esta tanda?';
+
+  @override
+  String workTimeKeypadHelper(String time) {
+    return '$time con las manos ocupadas, sin contar el horno.';
+  }
+
+  @override
+  String get workTimeKeypadEmpty =>
+      'Minutos con las manos ocupadas, sin contar el horno. Con 0 queda sin anotar.';
+
+  @override
+  String get workTimeEditorHint =>
+      'Con las manos ocupadas, sin contar el horno. Es igual si haces media tanda o el doble; si un día cambia, lo corriges en la tanda.';
+
+  @override
+  String workTimePerHour(String amount) {
+    return 'Te sale a $amount la hora';
+  }
+
+  @override
+  String workTimeCovers(String value) {
+    return 'Cubre tu hora ($value)';
+  }
+
+  @override
+  String workTimeShort(String missing, String value) {
+    return 'Te faltan $missing por hora para llegar a $value';
+  }
+
+  @override
+  String get workTimeExpected => 'Si vendes toda la tanda al precio de hoy.';
+
+  @override
+  String workTimeSoFar(int units) {
+    String _temp0 = intl.Intl.pluralLogic(
+      units,
+      locale: localeName,
+      other: 'quedan $units',
+      one: 'queda 1',
+    );
+    return 'Con lo vendido hasta ahora: todavía $_temp0 por vender.';
+  }
+
+  @override
+  String get workTimeNoSales => 'Todavía no hay ventas de esta tanda.';
+
+  @override
+  String get workTimeNoPrice =>
+      'Pon el precio de venta para saber a cuánto te sale la hora.';
+
+  @override
+  String workTimeNoCost(String names) {
+    return 'No sabemos a cuánto te sale la hora: falta el precio o la medida de $names.';
+  }
+
+  @override
+  String get workTimeReportTitle => 'Por hora de trabajo';
+
+  @override
+  String workTimeReportNote(int counted, int made) {
+    String _temp0 = intl.Intl.pluralLogic(
+      made,
+      locale: localeName,
+      other:
+          'Con lo ganado hasta hoy en $counted de las $made tandas que hiciste en estos días.',
+      one:
+          'Con lo ganado hasta hoy en la única tanda que hiciste en estos días.',
+    );
+    return '$_temp0 Solo cuentan las que tienen tu tiempo anotado y ya vendiste algo.';
+  }
+
+  @override
+  String get workTimeReportEmpty =>
+      'Ninguna tanda de estos días tiene tu tiempo anotado, algo vendido y todos los precios. Ábrela para ver qué le falta.';
+
+  @override
+  String get workTimeCompareRow => 'Por hora';
+
+  @override
+  String get workTimeCompareHint => 'de trabajo';
+
+  @override
+  String workTimeCalcNote(String unit, String price) {
+    return 'Son $unit más en cada unidad. Para cubrir también tu hora, véndela al menos a $price.';
+  }
 }
