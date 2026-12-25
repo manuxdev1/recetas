@@ -4604,6 +4604,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderCovered => 'Listo';
 
   @override
+  String orderInProgress(int count) {
+    return 'En el horno o por revisar: $count';
+  }
+
+  @override
   String get orderEditTitle => 'Cambiar encargo';
 
   @override
@@ -4795,6 +4800,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get orderShortBody =>
       'Hornea lo que falta, o anota la tanda si ya la hiciste.';
+
+  @override
+  String get orderShortInProgress =>
+      'Ya están en una tanda. Cuando salgan, revisa la tanda para poder entregarlos.';
 
   @override
   String get orderCancelTitle => '¿Cancelar este encargo?';
@@ -5035,4 +5044,215 @@ class AppLocalizationsEs extends AppLocalizations {
   String shoppingListReviewBody(String amounts, String unit) {
     return 'La receta pide $amounts y lo compras por $unit. Toca para decir a cuánto equivale.';
   }
+
+  @override
+  String get bakeAdviceTitle => '¿Qué horneo hoy?';
+
+  @override
+  String get bakeAdviceEntry => 'Mira qué te conviene hacer';
+
+  @override
+  String get bakeAdviceAdd => 'Agregar al plan';
+
+  @override
+  String bakeAdviceBake(String batches) {
+    return 'Hornear $batches';
+  }
+
+  @override
+  String bakeAdviceOrders(int units, String day) {
+    String _temp0 = intl.Intl.pluralLogic(
+      units,
+      locale: localeName,
+      other: 'Te faltan $units para tus encargos',
+      one: 'Te falta 1 para tus encargos',
+    );
+    return '$_temp0 · $day';
+  }
+
+  @override
+  String bakeAdviceSoldOut(int sold, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'los $days días',
+      one: 'el día',
+    );
+    return 'Vendiste $sold en $_temp0 que tuviste y ya no queda para vender.';
+  }
+
+  @override
+  String bakeAdviceSoldOutOld(int sold, int days, int old, int shelf) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'los $days días',
+      one: 'el día',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      old,
+      locale: localeName,
+      other: 'quedan $old, que ya pasaron',
+      one: 'queda 1, que ya pasó',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      shelf,
+      locale: localeName,
+      other: 'los $shelf días que dura',
+      one: 'el día que dura',
+    );
+    return 'Vendiste $sold en $_temp0 que tuviste. Para vender solo te $_temp1 $_temp2.';
+  }
+
+  @override
+  String get bakeAdviceEndsToday => 'Se te acaba hoy.';
+
+  @override
+  String get bakeAdviceEndsTomorrow => 'Se te acaba mañana.';
+
+  @override
+  String bakeAdviceLeft(int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'Te quedan $left.',
+      one: 'Te queda 1.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bakeAdviceLeftComing(int left, int coming) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'Te quedan $left',
+      one: 'Te queda 1',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      coming,
+      locale: localeName,
+      other: 'vienen $coming',
+      one: 'viene 1',
+    );
+    return '$_temp0 y $_temp1.';
+  }
+
+  @override
+  String bakeAdviceSold(int sold, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'los $days días',
+      one: 'el día',
+    );
+    return 'Vendiste $sold en $_temp0 que tuviste.';
+  }
+
+  @override
+  String get bakeAdviceReady => 'Tienes todo para hacerlo.';
+
+  @override
+  String get bakeAdviceReadyPlanShort =>
+      'Tienes todo, pero después no te alcanza para «Voy a hornear».';
+
+  @override
+  String bakeAdviceMissing(String names) {
+    return 'No te alcanza: $names.';
+  }
+
+  @override
+  String bakeAdviceReview(String names) {
+    return 'Revisa la medida para saber si te alcanza: $names.';
+  }
+
+  @override
+  String get bakeAdviceNoIngredients =>
+      'La receta no tiene ingredientes: no sabemos si te alcanza.';
+
+  @override
+  String get bakeAdvicePerBatch => 'Una tanda te deja';
+
+  @override
+  String get bakeAdviceLoses => 'Ojo: con los precios de hoy pierdes dinero.';
+
+  @override
+  String get bakeAdviceNoPrice => 'Sin precio: no sabemos cuánto te deja.';
+
+  @override
+  String bakeAdviceUnpriced(String names) {
+    return 'No sabemos cuánto te deja: falta el precio de $names.';
+  }
+
+  @override
+  String get bakeAdviceUnknownCost =>
+      'No sabemos cuánto te deja: falta revisar la receta.';
+
+  @override
+  String get bakeAdviceHoldTitle => 'De esto no hagas más por ahora';
+
+  @override
+  String bakeAdviceOldStock(int units, int age, int shelf) {
+    String _temp0 = intl.Intl.pluralLogic(
+      units,
+      locale: localeName,
+      other: 'quedan $units',
+      one: 'queda 1',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      age,
+      locale: localeName,
+      other: '$age días o más',
+      one: '1 día o más',
+      zero: 'menos de un día',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      shelf,
+      locale: localeName,
+      other: '$shelf días',
+      one: '1 día',
+    );
+    return 'Todavía te $_temp0 de hace $_temp1, y dura $_temp2.';
+  }
+
+  @override
+  String bakeAdviceSlow(int sold, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'los $days días',
+      one: 'el día',
+    );
+    return 'Vendiste $sold en $_temp0 que tuviste: ni media tanda se vendería a tiempo.';
+  }
+
+  @override
+  String get bakeAdviceHoldHint =>
+      '¿Ya no los tienes? Anota la venta, la cuenta del lugar o la pérdida.';
+
+  @override
+  String get bakeAdviceNothingTitle => 'Hoy no te hace falta hornear';
+
+  @override
+  String get bakeAdviceNothingBody =>
+      'No tienes encargos sin cubrir ni nada que convenga hacer hoy.';
+
+  @override
+  String get bakeAdviceGapTitle => 'Todavía no te podemos aconsejar';
+
+  @override
+  String get bakeAdviceGapRecipes =>
+      'Crea una receta y anota lo que vendes. Con eso te decimos qué te conviene hacer.';
+
+  @override
+  String get bakeAdviceGapSales =>
+      'No hay ventas en las últimas 2 semanas. Anota lo que vendes en casa y en los lugares.';
+
+  @override
+  String get bakeAdviceGapDays =>
+      'Solo hay ventas de un día. Anota otro día más y te decimos cuándo se te acaba.';
+
+  @override
+  String get bakeAdviceFootnote =>
+      'Es solo un consejo, con tus encargos y lo que vendiste en las últimas 2 semanas.';
 }

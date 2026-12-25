@@ -32,13 +32,14 @@ class OrderRepositoryImpl implements OrderRepository {
 
   @override
   Future<OrderNeeds> getNeeds({Map<String, int> alsoCovered = const {}}) async {
-    final stock = await _datasource.fetchHomeStock();
+    final inProgress = await _datasource.fetchUnitsInProgress();
     return OrderNeeds.calculate(
       orders: await getPendingOrders(),
-      stockAtHome: {
-        ...stock,
+      stockAtHome: await _datasource.fetchHomeStock(),
+      inProgress: {
+        ...inProgress,
         for (final MapEntry(:key, :value) in alsoCovered.entries)
-          key: (stock[key] ?? 0) + value,
+          key: (inProgress[key] ?? 0) + value,
       },
     );
   }

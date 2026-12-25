@@ -550,6 +550,7 @@ class DashboardImplDt implements DashboardDt {
     final needs = OrderNeeds.calculate(
       orders: orders,
       stockAtHome: await _orderDatasource.fetchHomeStock(),
+      inProgress: await _orderDatasource.fetchUnitsInProgress(),
     );
     return [
       for (final order in orders)
@@ -580,6 +581,7 @@ class DashboardImplDt implements DashboardDt {
       for (final line in coverage)
         if (line.toBake > 0) '${line.toBake} ${line.productName.toLowerCase()}',
     ];
+    final inProgress = coverage.any((l) => l.inProgress > 0);
     return DashboardAlertDto(
       // Con la fecha y el grupo: descartar «mañana» no esconde «hoy».
       key:
@@ -588,9 +590,14 @@ class DashboardImplDt implements DashboardDt {
       actionKind: DashboardAlertAction.openOrder,
       lead: 'Encargo de ${order.customerName}',
       body: ': $when',
-      why: missing.isEmpty
-          ? 'Ya tienes todo en casa para entregarlo.'
-          : 'Te falta hornear ${missing.join(', ')}.',
+      why: switch ((missing.isEmpty, inProgress)) {
+        (true, false) => 'Ya tienes todo en casa para entregarlo.',
+        (true, true) => 'Lo que falta está en el horno o por revisar.',
+        (false, false) => 'Te falta hornear ${missing.join(', ')}.',
+        (false, true) =>
+          'Te falta hornear ${missing.join(', ')}, sin contar lo que está en '
+              'el horno o por revisar.',
+      },
       targetOrderId: order.id,
     );
   }

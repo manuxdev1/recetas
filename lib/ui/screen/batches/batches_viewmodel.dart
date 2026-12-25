@@ -35,10 +35,15 @@ class BatchesViewModel extends BaseViewModel with NavigatorMixin {
 
   List<Batch> _allBatches = const [];
   int _plannedCount = 0;
+  BakeAdvice? _advice;
+  int _adviceLoads = 0;
   String? _selectedProductId;
 
   String? get selectedProductId => _selectedProductId;
   int get plannedCount => _plannedCount;
+
+  /// `null` mientras no se sabe; la lista de tandas no depende de esto.
+  BakeAdvice? get advice => _advice;
   bool get hasAnyBatches => _allBatches.isNotEmpty;
 
   /// Pares únicos `(productId, productName)` presentes para los chips de filtro.
@@ -77,6 +82,20 @@ class BatchesViewModel extends BaseViewModel with NavigatorMixin {
     }
     notifyListeners();
     notifyGuideSegmentReady('bake_tab');
+    unawaited(loadAdvice());
+  }
+
+  Future<void> loadAdvice() async {
+    final current = ++_adviceLoads;
+    BakeAdvice? advice;
+    try {
+      advice = await _planRepository.getAdvice();
+    } catch (_) {
+      // Sin consejo la tarjeta sigue abriendo la pantalla, que sí dice el error.
+    }
+    if (disposed || current != _adviceLoads) return;
+    _advice = advice;
+    notifyListeners();
   }
 
   void selectProductFilter(String? productId) {
@@ -87,6 +106,8 @@ class BatchesViewModel extends BaseViewModel with NavigatorMixin {
   void openBakeFlow() {
     navigationService.navigateToBakeSelectView();
   }
+
+  void openBakeAdvice() => navigationService.navigateToBakeAdviceView();
 
   void openBakePlan() => navigationService.navigateToBakePlanView();
 

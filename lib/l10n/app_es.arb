@@ -2755,6 +2755,12 @@
     }
   },
   "orderCovered": "Listo",
+  "orderInProgress": "En el horno o por revisar: {count}",
+  "@orderInProgress": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
   "orderEditTitle": "Cambiar encargo",
   "orderWhatLabel": "¿Qué te pidió?",
   "orderNoProductsTitle": "Primero crea una receta",
@@ -2851,6 +2857,7 @@
     }
   },
   "orderShortBody": "Hornea lo que falta, o anota la tanda si ya la hiciste.",
+  "orderShortInProgress": "Ya están en una tanda. Cuando salgan, revisa la tanda para poder entregarlos.",
   "orderCancelTitle": "¿Cancelar este encargo?",
   "orderCancelBody": "Deja de estar por entregar y no te avisamos más.",
   "orderCancelAdvanceTitle": "¿Le devolviste los {amount} CUP del adelanto?",
@@ -3000,5 +3007,108 @@
       "amounts": { "type": "String" },
       "unit": { "type": "String" }
     }
-  }
+  },
+  "bakeAdviceTitle": "¿Qué horneo hoy?",
+  "bakeAdviceEntry": "Mira qué te conviene hacer",
+  "bakeAdviceAdd": "Agregar al plan",
+  "bakeAdviceBake": "Hornear {batches}",
+  "@bakeAdviceBake": {
+    "placeholders": {
+      "batches": { "type": "String" }
+    }
+  },
+  "bakeAdviceOrders": "{units, plural, =1{Te falta 1 para tus encargos} other{Te faltan {units} para tus encargos}} · {day}",
+  "@bakeAdviceOrders": {
+    "placeholders": {
+      "units": { "type": "int" },
+      "day": { "type": "String" }
+    }
+  },
+  "bakeAdviceSoldOut": "Vendiste {sold} en {days, plural, =1{el día} other{los {days} días}} que tuviste y ya no queda para vender.",
+  "@bakeAdviceSoldOut": {
+    "placeholders": {
+      "sold": { "type": "int" },
+      "days": { "type": "int" }
+    }
+  },
+  "bakeAdviceSoldOutOld": "Vendiste {sold} en {days, plural, =1{el día} other{los {days} días}} que tuviste. Para vender solo te {old, plural, =1{queda 1, que ya pasó} other{quedan {old}, que ya pasaron}} {shelf, plural, =1{el día que dura} other{los {shelf} días que dura}}.",
+  "@bakeAdviceSoldOutOld": {
+    "placeholders": {
+      "sold": { "type": "int" },
+      "days": { "type": "int" },
+      "old": { "type": "int" },
+      "shelf": { "type": "int" }
+    }
+  },
+  "bakeAdviceEndsToday": "Se te acaba hoy.",
+  "bakeAdviceEndsTomorrow": "Se te acaba mañana.",
+  "bakeAdviceLeft": "{left, plural, =1{Te queda 1.} other{Te quedan {left}.}}",
+  "@bakeAdviceLeft": {
+    "placeholders": {
+      "left": { "type": "int" }
+    }
+  },
+  "bakeAdviceLeftComing": "{left, plural, =1{Te queda 1} other{Te quedan {left}}} y {coming, plural, =1{viene 1} other{vienen {coming}}}.",
+  "@bakeAdviceLeftComing": {
+    "placeholders": {
+      "left": { "type": "int" },
+      "coming": { "type": "int" }
+    }
+  },
+  "bakeAdviceSold": "Vendiste {sold} en {days, plural, =1{el día} other{los {days} días}} que tuviste.",
+  "@bakeAdviceSold": {
+    "placeholders": {
+      "sold": { "type": "int" },
+      "days": { "type": "int" }
+    }
+  },
+  "bakeAdviceReady": "Tienes todo para hacerlo.",
+  "bakeAdviceReadyPlanShort": "Tienes todo, pero después no te alcanza para «Voy a hornear».",
+  "bakeAdviceMissing": "No te alcanza: {names}.",
+  "@bakeAdviceMissing": {
+    "placeholders": {
+      "names": { "type": "String" }
+    }
+  },
+  "bakeAdviceReview": "Revisa la medida para saber si te alcanza: {names}.",
+  "@bakeAdviceReview": {
+    "placeholders": {
+      "names": { "type": "String" }
+    }
+  },
+  "bakeAdviceNoIngredients": "La receta no tiene ingredientes: no sabemos si te alcanza.",
+  "bakeAdvicePerBatch": "Una tanda te deja",
+  "bakeAdviceLoses": "Ojo: con los precios de hoy pierdes dinero.",
+  "bakeAdviceNoPrice": "Sin precio: no sabemos cuánto te deja.",
+  "bakeAdviceUnpriced": "No sabemos cuánto te deja: falta el precio de {names}.",
+  "@bakeAdviceUnpriced": {
+    "placeholders": {
+      "names": { "type": "String" }
+    }
+  },
+  "bakeAdviceUnknownCost": "No sabemos cuánto te deja: falta revisar la receta.",
+  "bakeAdviceHoldTitle": "De esto no hagas más por ahora",
+  "bakeAdviceOldStock": "Todavía te {units, plural, =1{queda 1} other{quedan {units}}} de hace {age, plural, =0{menos de un día} =1{1 día o más} other{{age} días o más}}, y dura {shelf, plural, =1{1 día} other{{shelf} días}}.",
+  "@bakeAdviceOldStock": {
+    "placeholders": {
+      "units": { "type": "int" },
+      "age": { "type": "int" },
+      "shelf": { "type": "int" }
+    }
+  },
+  "bakeAdviceSlow": "Vendiste {sold} en {days, plural, =1{el día} other{los {days} días}} que tuviste: ni media tanda se vendería a tiempo.",
+  "@bakeAdviceSlow": {
+    "placeholders": {
+      "sold": { "type": "int" },
+      "days": { "type": "int" }
+    }
+  },
+  "bakeAdviceHoldHint": "¿Ya no los tienes? Anota la venta, la cuenta del lugar o la pérdida.",
+  "bakeAdviceNothingTitle": "Hoy no te hace falta hornear",
+  "bakeAdviceNothingBody": "No tienes encargos sin cubrir ni nada que convenga hacer hoy.",
+  "bakeAdviceGapTitle": "Todavía no te podemos aconsejar",
+  "bakeAdviceGapRecipes": "Crea una receta y anota lo que vendes. Con eso te decimos qué te conviene hacer.",
+  "bakeAdviceGapSales": "No hay ventas en las últimas 2 semanas. Anota lo que vendes en casa y en los lugares.",
+  "bakeAdviceGapDays": "Solo hay ventas de un día. Anota otro día más y te decimos cuándo se te acaba.",
+  "bakeAdviceFootnote": "Es solo un consejo, con tus encargos y lo que vendiste en las últimas 2 semanas."
 }

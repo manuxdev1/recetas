@@ -14,6 +14,10 @@ abstract class BakePlanRepository {
   /// calculado con lo que hay en casa ahora.
   Future<BakePlan> getPlan();
 
+  /// Qué conviene hornear hoy según los encargos, lo que se vende y lo que hay,
+  /// sin repetir lo que ya está en el plan. No guarda ni cambia nada.
+  Future<BakeAdvice> getAdvice();
+
   /// Los agrega todos o ninguno.
   Future<void> addItems(List<BakePlanItemDraft> drafts);
 

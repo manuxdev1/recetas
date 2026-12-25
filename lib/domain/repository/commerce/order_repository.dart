@@ -14,8 +14,9 @@ abstract class OrderRepository {
 
   Future<CustomerOrder?> getOrder(String orderId);
 
-  /// Qué falta hornear para los encargos por entregar. [alsoCovered] son
-  /// unidades por producto que todavía no están en casa, pero estarán.
+  /// Qué falta hornear para los encargos por entregar, contando las tandas en el
+  /// horno o sin revisar. [alsoCovered] son otras unidades por producto que
+  /// todavía no están en casa, pero estarán.
   Future<OrderNeeds> getNeeds({Map<String, int> alsoCovered = const {}});
 
   Future<List<OrderCustomer>> getCustomers();

@@ -93,6 +93,28 @@ void main() {
       // Lo prometido nunca supera lo que hay.
       expect(needs.lines.last.promisedBefore, 7);
     });
+
+    test('lo que está en el horno cubre, pero no cuenta como en casa', () {
+      final needs = OrderNeeds.calculate(
+        orders: [
+          _order('a', monday, {'pan': 10}),
+          _order('b', tuesday, {'pan': 20}),
+          _order('c', DateTime.utc(2027), {'pan': 20}),
+        ],
+        stockAtHome: {'pan': 12},
+        inProgress: {'pan': 25, 'otro': 9},
+      );
+      expect(
+        [
+          for (final l in needs.lines)
+            (l.orderId, l.missingAtHome, l.inProgress, l.toBake),
+        ],
+        [('a', 0, 0, 0), ('b', 18, 18, 0), ('c', 20, 7, 13)],
+      );
+      expect(needs.toBake.single.units, 13);
+      expect(needs.toBake.single.earliestDueAt.year, 2027);
+      expect(needs.promisedAtHome('pan'), 12, reason: 'solo lo que ya salió');
+    });
   });
 
   group('para cuándo', () {

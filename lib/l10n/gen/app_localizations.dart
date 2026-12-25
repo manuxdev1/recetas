@@ -7502,6 +7502,12 @@ abstract class AppLocalizations {
   /// **'Listo'**
   String get orderCovered;
 
+  /// No description provided for @orderInProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'En el horno o por revisar: {count}'**
+  String orderInProgress(int count);
+
   /// No description provided for @orderEditTitle.
   ///
   /// In es, this message translates to:
@@ -7831,6 +7837,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Hornea lo que falta, o anota la tanda si ya la hiciste.'**
   String get orderShortBody;
+
+  /// No description provided for @orderShortInProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya están en una tanda. Cuando salgan, revisa la tanda para poder entregarlos.'**
+  String get orderShortInProgress;
 
   /// No description provided for @orderCancelTitle.
   ///
@@ -8173,6 +8185,204 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'La receta pide {amounts} y lo compras por {unit}. Toca para decir a cuánto equivale.'**
   String shoppingListReviewBody(String amounts, String unit);
+
+  /// No description provided for @bakeAdviceTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué horneo hoy?'**
+  String get bakeAdviceTitle;
+
+  /// No description provided for @bakeAdviceEntry.
+  ///
+  /// In es, this message translates to:
+  /// **'Mira qué te conviene hacer'**
+  String get bakeAdviceEntry;
+
+  /// No description provided for @bakeAdviceAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar al plan'**
+  String get bakeAdviceAdd;
+
+  /// No description provided for @bakeAdviceBake.
+  ///
+  /// In es, this message translates to:
+  /// **'Hornear {batches}'**
+  String bakeAdviceBake(String batches);
+
+  /// No description provided for @bakeAdviceOrders.
+  ///
+  /// In es, this message translates to:
+  /// **'{units, plural, =1{Te falta 1 para tus encargos} other{Te faltan {units} para tus encargos}} · {day}'**
+  String bakeAdviceOrders(int units, String day);
+
+  /// No description provided for @bakeAdviceSoldOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Vendiste {sold} en {days, plural, =1{el día} other{los {days} días}} que tuviste y ya no queda para vender.'**
+  String bakeAdviceSoldOut(int sold, int days);
+
+  /// No description provided for @bakeAdviceSoldOutOld.
+  ///
+  /// In es, this message translates to:
+  /// **'Vendiste {sold} en {days, plural, =1{el día} other{los {days} días}} que tuviste. Para vender solo te {old, plural, =1{queda 1, que ya pasó} other{quedan {old}, que ya pasaron}} {shelf, plural, =1{el día que dura} other{los {shelf} días que dura}}.'**
+  String bakeAdviceSoldOutOld(int sold, int days, int old, int shelf);
+
+  /// No description provided for @bakeAdviceEndsToday.
+  ///
+  /// In es, this message translates to:
+  /// **'Se te acaba hoy.'**
+  String get bakeAdviceEndsToday;
+
+  /// No description provided for @bakeAdviceEndsTomorrow.
+  ///
+  /// In es, this message translates to:
+  /// **'Se te acaba mañana.'**
+  String get bakeAdviceEndsTomorrow;
+
+  /// No description provided for @bakeAdviceLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'{left, plural, =1{Te queda 1.} other{Te quedan {left}.}}'**
+  String bakeAdviceLeft(int left);
+
+  /// No description provided for @bakeAdviceLeftComing.
+  ///
+  /// In es, this message translates to:
+  /// **'{left, plural, =1{Te queda 1} other{Te quedan {left}}} y {coming, plural, =1{viene 1} other{vienen {coming}}}.'**
+  String bakeAdviceLeftComing(int left, int coming);
+
+  /// No description provided for @bakeAdviceSold.
+  ///
+  /// In es, this message translates to:
+  /// **'Vendiste {sold} en {days, plural, =1{el día} other{los {days} días}} que tuviste.'**
+  String bakeAdviceSold(int sold, int days);
+
+  /// No description provided for @bakeAdviceReady.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienes todo para hacerlo.'**
+  String get bakeAdviceReady;
+
+  /// No description provided for @bakeAdviceReadyPlanShort.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienes todo, pero después no te alcanza para «Voy a hornear».'**
+  String get bakeAdviceReadyPlanShort;
+
+  /// No description provided for @bakeAdviceMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'No te alcanza: {names}.'**
+  String bakeAdviceMissing(String names);
+
+  /// No description provided for @bakeAdviceReview.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisa la medida para saber si te alcanza: {names}.'**
+  String bakeAdviceReview(String names);
+
+  /// No description provided for @bakeAdviceNoIngredients.
+  ///
+  /// In es, this message translates to:
+  /// **'La receta no tiene ingredientes: no sabemos si te alcanza.'**
+  String get bakeAdviceNoIngredients;
+
+  /// No description provided for @bakeAdvicePerBatch.
+  ///
+  /// In es, this message translates to:
+  /// **'Una tanda te deja'**
+  String get bakeAdvicePerBatch;
+
+  /// No description provided for @bakeAdviceLoses.
+  ///
+  /// In es, this message translates to:
+  /// **'Ojo: con los precios de hoy pierdes dinero.'**
+  String get bakeAdviceLoses;
+
+  /// No description provided for @bakeAdviceNoPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin precio: no sabemos cuánto te deja.'**
+  String get bakeAdviceNoPrice;
+
+  /// No description provided for @bakeAdviceUnpriced.
+  ///
+  /// In es, this message translates to:
+  /// **'No sabemos cuánto te deja: falta el precio de {names}.'**
+  String bakeAdviceUnpriced(String names);
+
+  /// No description provided for @bakeAdviceUnknownCost.
+  ///
+  /// In es, this message translates to:
+  /// **'No sabemos cuánto te deja: falta revisar la receta.'**
+  String get bakeAdviceUnknownCost;
+
+  /// No description provided for @bakeAdviceHoldTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'De esto no hagas más por ahora'**
+  String get bakeAdviceHoldTitle;
+
+  /// No description provided for @bakeAdviceOldStock.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía te {units, plural, =1{queda 1} other{quedan {units}}} de hace {age, plural, =0{menos de un día} =1{1 día o más} other{{age} días o más}}, y dura {shelf, plural, =1{1 día} other{{shelf} días}}.'**
+  String bakeAdviceOldStock(int units, int age, int shelf);
+
+  /// No description provided for @bakeAdviceSlow.
+  ///
+  /// In es, this message translates to:
+  /// **'Vendiste {sold} en {days, plural, =1{el día} other{los {days} días}} que tuviste: ni media tanda se vendería a tiempo.'**
+  String bakeAdviceSlow(int sold, int days);
+
+  /// No description provided for @bakeAdviceHoldHint.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Ya no los tienes? Anota la venta, la cuenta del lugar o la pérdida.'**
+  String get bakeAdviceHoldHint;
+
+  /// No description provided for @bakeAdviceNothingTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy no te hace falta hornear'**
+  String get bakeAdviceNothingTitle;
+
+  /// No description provided for @bakeAdviceNothingBody.
+  ///
+  /// In es, this message translates to:
+  /// **'No tienes encargos sin cubrir ni nada que convenga hacer hoy.'**
+  String get bakeAdviceNothingBody;
+
+  /// No description provided for @bakeAdviceGapTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no te podemos aconsejar'**
+  String get bakeAdviceGapTitle;
+
+  /// No description provided for @bakeAdviceGapRecipes.
+  ///
+  /// In es, this message translates to:
+  /// **'Crea una receta y anota lo que vendes. Con eso te decimos qué te conviene hacer.'**
+  String get bakeAdviceGapRecipes;
+
+  /// No description provided for @bakeAdviceGapSales.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay ventas en las últimas 2 semanas. Anota lo que vendes en casa y en los lugares.'**
+  String get bakeAdviceGapSales;
+
+  /// No description provided for @bakeAdviceGapDays.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo hay ventas de un día. Anota otro día más y te decimos cuándo se te acaba.'**
+  String get bakeAdviceGapDays;
+
+  /// No description provided for @bakeAdviceFootnote.
+  ///
+  /// In es, this message translates to:
+  /// **'Es solo un consejo, con tus encargos y lo que vendiste en las últimas 2 semanas.'**
+  String get bakeAdviceFootnote;
 }
 
 class _AppLocalizationsDelegate

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:recetas/core/core.dart';
 import 'package:recetas/di/di.dart';
 import 'package:recetas/domain/model/batch/models.dart';
+import 'package:recetas/ui/base/base.dart';
 import 'package:recetas/ui/guide/guide.dart';
 import 'package:recetas/ui/screen/batches/batches_viewmodel.dart';
 import 'package:recetas/ui/theme/theme.dart';
@@ -101,7 +103,20 @@ class BatchesView extends StackedView<BatchesViewModel> {
                               ),
                               Padding(
                                 padding: const EdgeInsets.all(AppSpacing.l16),
-                                child: _planCard(context, viewModel),
+                                child: Column(
+                                  children: [
+                                    // Sin tandas solo sirve si ya tiene encargos.
+                                    if (viewModel
+                                            .advice
+                                            ?.suggestions
+                                            .isNotEmpty ??
+                                        false) ...[
+                                      _AdviceCard(viewModel: viewModel),
+                                      verticalSpaceS,
+                                    ],
+                                    _planCard(context, viewModel),
+                                  ],
+                                ),
                               ),
                             ],
                           ),
@@ -114,6 +129,8 @@ class BatchesView extends StackedView<BatchesViewModel> {
                             navClearance,
                           ),
                           children: [
+                            _AdviceCard(viewModel: viewModel),
+                            verticalSpaceS,
                             _planCard(context, viewModel),
                             verticalSpaceL,
                             if (viewModel.bakingBatches.isNotEmpty) ...[
@@ -334,6 +351,39 @@ class BatchesView extends StackedView<BatchesViewModel> {
   @override
   BatchesViewModel viewModelBuilder(BuildContext context) =>
       getIt<BatchesViewModel>();
+}
+
+/// «¿Qué horneo hoy?» con el primer consejo.
+class _AdviceCard extends HookWidget {
+  const _AdviceCard({required this.viewModel});
+
+  final BatchesViewModel viewModel;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    // La pestaña sigue viva de un día para otro: al volver por la mañana, el
+    // consejo de ayer ya no vale.
+    useOnAppLifecycleStateChange((_, state) {
+      if (state == AppLifecycleState.resumed) viewModel.loadAdvice();
+    });
+    final advice = viewModel.advice;
+    final first = advice?.suggestions.firstOrNull;
+
+    return AppNavCard(
+      icon: Symbols.lightbulb_rounded,
+      title: l10n.bakeAdviceTitle,
+      help: switch (first) {
+        final item? =>
+          '${item.productName} · '
+              '${item.version == null ? l10n.bakePlanNoRecipe : batchesLabel(context, item.totalMultiplier)}',
+        null when advice == null => l10n.bakeAdviceEntry,
+        null when advice!.gap == null => l10n.bakeAdviceNothingTitle,
+        null => l10n.bakeAdviceGapTitle,
+      },
+      onTap: viewModel.openBakeAdvice,
+    );
+  }
 }
 
 class _CountBadge extends StatelessWidget {

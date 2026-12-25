@@ -11,6 +11,7 @@ import 'package:recetas/domain/repository/settings/repositories.dart';
 import 'package:recetas/ui/component/components.dart';
 import 'package:recetas/ui/guide/guide.dart';
 import 'package:recetas/ui/screen/alerts_advice/screens.dart';
+import 'package:recetas/ui/screen/bake_advice/screens.dart';
 import 'package:recetas/ui/screen/bake_ingredients/screens.dart';
 import 'package:recetas/ui/screen/bake_oven/screens.dart';
 import 'package:recetas/ui/screen/bake_plan/screens.dart';
@@ -120,6 +121,12 @@ void viewLocator() {
       getIt<CommerceRepository>(),
       getIt<OnboardingRepository>(),
       getIt<BakePlanRepository>(),
+    ),
+  );
+  getIt.registerFactory<BakeAdviceViewModel>(
+    () => BakeAdviceViewModel(
+      getIt<BakePlanRepository>(),
+      getIt<CatalogRepository>(),
     ),
   );
   getIt.registerFactory<BakePlanViewModel>(

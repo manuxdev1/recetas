@@ -4593,6 +4593,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderCovered => 'Ready';
 
   @override
+  String orderInProgress(int count) {
+    return 'In the oven or to be checked: $count';
+  }
+
+  @override
   String get orderEditTitle => 'Edit order';
 
   @override
@@ -4784,6 +4789,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get orderShortBody =>
       'Bake what\'s missing, or save the batch if you already made it.';
+
+  @override
+  String get orderShortInProgress =>
+      'They\'re already in a batch. When it\'s out, check the batch so you can deliver them.';
 
   @override
   String get orderCancelTitle => 'Cancel this order?';
@@ -5025,4 +5034,180 @@ class AppLocalizationsEn extends AppLocalizations {
   String shoppingListReviewBody(String amounts, String unit) {
     return 'The recipe asks for $amounts and you buy it by $unit. Tap to set how they convert.';
   }
+
+  @override
+  String get bakeAdviceTitle => 'What should I bake today?';
+
+  @override
+  String get bakeAdviceEntry => 'See what\'s worth making';
+
+  @override
+  String get bakeAdviceAdd => 'Add to the plan';
+
+  @override
+  String bakeAdviceBake(String batches) {
+    return 'Bake $batches';
+  }
+
+  @override
+  String bakeAdviceOrders(int units, String day) {
+    return 'You\'re $units short for your orders · $day';
+  }
+
+  @override
+  String bakeAdviceSoldOut(int sold, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'You sold $sold on the $_temp0 you had some and there\'s none left to sell.';
+  }
+
+  @override
+  String bakeAdviceSoldOutOld(int sold, int days, int old, int shelf) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      shelf,
+      locale: localeName,
+      other: '$shelf days',
+      one: '1 day',
+    );
+    return 'You sold $sold on the $_temp0 you had some. All you have left to sell is $old, past the $_temp1 it lasts.';
+  }
+
+  @override
+  String get bakeAdviceEndsToday => 'You\'ll run out today.';
+
+  @override
+  String get bakeAdviceEndsTomorrow => 'You\'ll run out tomorrow.';
+
+  @override
+  String bakeAdviceLeft(int left) {
+    return 'You have $left left.';
+  }
+
+  @override
+  String bakeAdviceLeftComing(int left, int coming) {
+    return 'You have $left left and $coming on the way.';
+  }
+
+  @override
+  String bakeAdviceSold(int sold, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'You sold $sold on the $_temp0 you had some.';
+  }
+
+  @override
+  String get bakeAdviceReady => 'You have everything you need.';
+
+  @override
+  String get bakeAdviceReadyPlanShort =>
+      'You have everything, but then you\'ll be short for your bake plan.';
+
+  @override
+  String bakeAdviceMissing(String names) {
+    return 'Not enough: $names.';
+  }
+
+  @override
+  String bakeAdviceReview(String names) {
+    return 'Check the unit to know if you have enough: $names.';
+  }
+
+  @override
+  String get bakeAdviceNoIngredients =>
+      'The recipe has no ingredients, so we can\'t tell if you have enough.';
+
+  @override
+  String get bakeAdvicePerBatch => 'One batch leaves you';
+
+  @override
+  String get bakeAdviceLoses => 'Careful: at today\'s prices you lose money.';
+
+  @override
+  String get bakeAdviceNoPrice =>
+      'No price: we can\'t tell what it leaves you.';
+
+  @override
+  String bakeAdviceUnpriced(String names) {
+    return 'We can\'t tell what it leaves you: missing the price of $names.';
+  }
+
+  @override
+  String get bakeAdviceUnknownCost =>
+      'We can\'t tell what it leaves you: the recipe needs a check.';
+
+  @override
+  String get bakeAdviceHoldTitle => 'Don\'t make more of these for now';
+
+  @override
+  String bakeAdviceOldStock(int units, int age, int shelf) {
+    String _temp0 = intl.Intl.pluralLogic(
+      age,
+      locale: localeName,
+      other: '$age days or more',
+      one: '1 day or more',
+      zero: 'less than a day',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      shelf,
+      locale: localeName,
+      other: '$shelf days',
+      one: '1 day',
+    );
+    return 'You still have $units from $_temp0 ago, and it lasts $_temp1.';
+  }
+
+  @override
+  String bakeAdviceSlow(int sold, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: 'day',
+    );
+    return 'You sold $sold on the $_temp0 you had some: not even half a batch would sell in time.';
+  }
+
+  @override
+  String get bakeAdviceHoldHint =>
+      'Don\'t have them anymore? Record the sale, the place\'s count or the loss.';
+
+  @override
+  String get bakeAdviceNothingTitle => 'No need to bake today';
+
+  @override
+  String get bakeAdviceNothingBody =>
+      'No orders left to cover and nothing worth making today.';
+
+  @override
+  String get bakeAdviceGapTitle => 'We can\'t advise you yet';
+
+  @override
+  String get bakeAdviceGapRecipes =>
+      'Create a recipe and record what you sell. With that we can tell you what\'s worth making.';
+
+  @override
+  String get bakeAdviceGapSales =>
+      'There are no sales in the last 2 weeks. Record what you sell at home and in your places.';
+
+  @override
+  String get bakeAdviceGapDays =>
+      'There are sales from only one day. Record one more and we\'ll tell you when you\'ll run out.';
+
+  @override
+  String get bakeAdviceFootnote =>
+      'It\'s only advice, based on your orders and what you sold in the last 2 weeks.';
 }

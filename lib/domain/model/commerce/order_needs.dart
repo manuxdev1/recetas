@@ -2,7 +2,8 @@ import 'dart:math';
 
 import 'package:recetas/domain/model/commerce/order_models.dart';
 
-/// Cómo queda cubierto un producto de un encargo con lo que hay en casa.
+/// Cómo queda cubierto un producto de un encargo con lo que hay en casa y con las
+/// tandas en curso.
 class OrderLineCoverage {
   const OrderLineCoverage({
     required this.orderId,
@@ -11,7 +12,8 @@ class OrderLineCoverage {
     required this.needed,
     required this.atHome,
     required this.promisedBefore,
-    required this.toBake,
+    required this.missingAtHome,
+    this.inProgress = 0,
   });
 
   final String orderId;
@@ -24,7 +26,17 @@ class OrderLineCoverage {
 
   /// Lo que hay en casa pero ya es de encargos que se entregan antes.
   final int promisedBefore;
-  final int toBake;
+
+  /// Lo que falta en casa sin tocar lo de otros encargos: ya se está haciendo o
+  /// hay que hornearlo.
+  final int missingAtHome;
+
+  /// Parte de [missingAtHome] que saldrá de tandas en curso. Todavía no se puede
+  /// entregar.
+  final int inProgress;
+
+  /// Lo que no cubre nada y hay que hornear.
+  int get toBake => missingAtHome - inProgress;
 }
 
 /// Unidades por hornear de un producto y para cuándo hacen falta las primeras.
@@ -42,14 +54,15 @@ class BakeNeed {
   final DateTime earliestDueAt;
 }
 
-/// Reparte lo que hay en casa entre los encargos por entregar, del más próximo
-/// al más lejano, y dice cuánto falta hornear.
+/// Reparte lo que hay en casa, y después lo que está en curso, entre los encargos
+/// por entregar, del más próximo al más lejano, y dice cuánto falta hornear.
 class OrderNeeds {
   const OrderNeeds._(this.lines, this.toBake);
 
   factory OrderNeeds.calculate({
     required List<CustomerOrder> orders,
     required Map<String, int> stockAtHome,
+    Map<String, int> inProgress = const {},
   }) {
     final pending = orders.where((o) => o.isPending).toList()
       ..sort((a, b) {
@@ -63,6 +76,7 @@ class OrderNeeds {
       });
 
     final promised = <String, int>{};
+    final pool = {...inProgress};
     final lines = <OrderLineCoverage>[];
     final needs = <String, BakeNeed>{};
     for (final order in pending) {
@@ -71,6 +85,9 @@ class OrderNeeds {
         final before = min(atHome, promised[line.productId] ?? 0);
         final missing = max(0, line.units - (atHome - before));
         promised[line.productId] = (promised[line.productId] ?? 0) + line.units;
+        final coming = min(missing, pool[line.productId] ?? 0);
+        if (coming > 0) pool[line.productId] = pool[line.productId]! - coming;
+        final toBake = missing - coming;
         lines.add(
           OrderLineCoverage(
             orderId: order.id,
@@ -79,15 +96,16 @@ class OrderNeeds {
             needed: line.units,
             atHome: atHome,
             promisedBefore: before,
-            toBake: missing,
+            missingAtHome: missing,
+            inProgress: coming,
           ),
         );
-        if (missing > 0) {
+        if (toBake > 0) {
           final previous = needs[line.productId];
           needs[line.productId] = BakeNeed(
             productId: line.productId,
             productName: line.productName,
-            units: (previous?.units ?? 0) + missing,
+            units: (previous?.units ?? 0) + toBake,
             earliestDueAt: previous?.earliestDueAt ?? order.dueAt,
           );
         }
@@ -108,5 +126,5 @@ class OrderNeeds {
   /// Unidades de [productId] que están en casa y ya son de algún encargo.
   int promisedAtHome(String productId) => lines
       .where((l) => l.productId == productId)
-      .fold(0, (sum, l) => sum + l.needed - l.toBake);
+      .fold(0, (sum, l) => sum + l.needed - l.missingAtHome);
 }

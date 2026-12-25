@@ -456,8 +456,10 @@ class _ShortageSheet extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(l10n.orderShortTitle, style: context.text.title),
-        verticalSpaceS,
-        Text(l10n.orderShortBody, style: context.text.body),
+        if (viewModel.needsBaking) ...[
+          verticalSpaceS,
+          Text(l10n.orderShortBody, style: context.text.body),
+        ],
         for (final shortage in viewModel.shortages) ...[
           verticalSpaceL,
           Text(
@@ -468,20 +470,23 @@ class _ShortageSheet extends StatelessWidget {
             style: context.text.heading,
           ),
           verticalSpaceS,
-          AppButton.primary(
-            label: l10n.actionBake,
-            icon: Symbols.local_fire_department_rounded,
-            expanded: true,
-            onPressed: () => go(() => viewModel.bake(shortage.productId)),
-          ),
-          verticalSpaceS,
-          AppButton.secondary(
-            label: l10n.recordBatchCta,
-            icon: Symbols.check_rounded,
-            expanded: true,
-            onPressed: () =>
-                go(() => viewModel.recordBatch(shortage.productId)),
-          ),
+          if (viewModel.needsBakingOf(shortage.productId)) ...[
+            AppButton.primary(
+              label: l10n.actionBake,
+              icon: Symbols.local_fire_department_rounded,
+              expanded: true,
+              onPressed: () => go(() => viewModel.bake(shortage.productId)),
+            ),
+            verticalSpaceS,
+            AppButton.secondary(
+              label: l10n.recordBatchCta,
+              icon: Symbols.check_rounded,
+              expanded: true,
+              onPressed: () =>
+                  go(() => viewModel.recordBatch(shortage.productId)),
+            ),
+          ] else
+            Text(l10n.orderShortInProgress, style: context.text.body),
         ],
       ],
     );

@@ -1321,6 +1321,7 @@
   "orderPromisedBefore": "{count} already belong to earlier orders",
   "orderToBake": "{count} still to bake",
   "orderCovered": "Ready",
+  "orderInProgress": "In the oven or to be checked: {count}",
   "orderEditTitle": "Edit order",
   "orderWhatLabel": "What did they order?",
   "orderNoProductsTitle": "Create a recipe first",
@@ -1376,6 +1377,7 @@
   "orderShortTitle": "Not enough yet",
   "orderShortLine": "{count, plural, =1{1 {product} missing} other{{count} {product} missing}}",
   "orderShortBody": "Bake what's missing, or save the batch if you already made it.",
+  "orderShortInProgress": "They're already in a batch. When it's out, check the batch so you can deliver them.",
   "orderCancelTitle": "Cancel this order?",
   "orderCancelBody": "It stops being pending and we won't remind you.",
   "orderCancelAdvanceTitle": "Did you give back the {amount} CUP advance?",
@@ -1500,5 +1502,108 @@
       "amounts": { "type": "String" },
       "unit": { "type": "String" }
     }
-  }
+  },
+  "bakeAdviceTitle": "What should I bake today?",
+  "bakeAdviceEntry": "See what's worth making",
+  "bakeAdviceAdd": "Add to the plan",
+  "bakeAdviceBake": "Bake {batches}",
+  "@bakeAdviceBake": {
+    "placeholders": {
+      "batches": { "type": "String" }
+    }
+  },
+  "bakeAdviceOrders": "You're {units} short for your orders · {day}",
+  "@bakeAdviceOrders": {
+    "placeholders": {
+      "units": { "type": "int" },
+      "day": { "type": "String" }
+    }
+  },
+  "bakeAdviceSoldOut": "You sold {sold} on the {days, plural, =1{day} other{{days} days}} you had some and there's none left to sell.",
+  "@bakeAdviceSoldOut": {
+    "placeholders": {
+      "sold": { "type": "int" },
+      "days": { "type": "int" }
+    }
+  },
+  "bakeAdviceSoldOutOld": "You sold {sold} on the {days, plural, =1{day} other{{days} days}} you had some. All you have left to sell is {old}, past the {shelf, plural, =1{1 day} other{{shelf} days}} it lasts.",
+  "@bakeAdviceSoldOutOld": {
+    "placeholders": {
+      "sold": { "type": "int" },
+      "days": { "type": "int" },
+      "old": { "type": "int" },
+      "shelf": { "type": "int" }
+    }
+  },
+  "bakeAdviceEndsToday": "You'll run out today.",
+  "bakeAdviceEndsTomorrow": "You'll run out tomorrow.",
+  "bakeAdviceLeft": "You have {left} left.",
+  "@bakeAdviceLeft": {
+    "placeholders": {
+      "left": { "type": "int" }
+    }
+  },
+  "bakeAdviceLeftComing": "You have {left} left and {coming} on the way.",
+  "@bakeAdviceLeftComing": {
+    "placeholders": {
+      "left": { "type": "int" },
+      "coming": { "type": "int" }
+    }
+  },
+  "bakeAdviceSold": "You sold {sold} on the {days, plural, =1{day} other{{days} days}} you had some.",
+  "@bakeAdviceSold": {
+    "placeholders": {
+      "sold": { "type": "int" },
+      "days": { "type": "int" }
+    }
+  },
+  "bakeAdviceReady": "You have everything you need.",
+  "bakeAdviceReadyPlanShort": "You have everything, but then you'll be short for your bake plan.",
+  "bakeAdviceMissing": "Not enough: {names}.",
+  "@bakeAdviceMissing": {
+    "placeholders": {
+      "names": { "type": "String" }
+    }
+  },
+  "bakeAdviceReview": "Check the unit to know if you have enough: {names}.",
+  "@bakeAdviceReview": {
+    "placeholders": {
+      "names": { "type": "String" }
+    }
+  },
+  "bakeAdviceNoIngredients": "The recipe has no ingredients, so we can't tell if you have enough.",
+  "bakeAdvicePerBatch": "One batch leaves you",
+  "bakeAdviceLoses": "Careful: at today's prices you lose money.",
+  "bakeAdviceNoPrice": "No price: we can't tell what it leaves you.",
+  "bakeAdviceUnpriced": "We can't tell what it leaves you: missing the price of {names}.",
+  "@bakeAdviceUnpriced": {
+    "placeholders": {
+      "names": { "type": "String" }
+    }
+  },
+  "bakeAdviceUnknownCost": "We can't tell what it leaves you: the recipe needs a check.",
+  "bakeAdviceHoldTitle": "Don't make more of these for now",
+  "bakeAdviceOldStock": "You still have {units} from {age, plural, =0{less than a day} =1{1 day or more} other{{age} days or more}} ago, and it lasts {shelf, plural, =1{1 day} other{{shelf} days}}.",
+  "@bakeAdviceOldStock": {
+    "placeholders": {
+      "units": { "type": "int" },
+      "age": { "type": "int" },
+      "shelf": { "type": "int" }
+    }
+  },
+  "bakeAdviceSlow": "You sold {sold} on the {days, plural, =1{day} other{{days} days}} you had some: not even half a batch would sell in time.",
+  "@bakeAdviceSlow": {
+    "placeholders": {
+      "sold": { "type": "int" },
+      "days": { "type": "int" }
+    }
+  },
+  "bakeAdviceHoldHint": "Don't have them anymore? Record the sale, the place's count or the loss.",
+  "bakeAdviceNothingTitle": "No need to bake today",
+  "bakeAdviceNothingBody": "No orders left to cover and nothing worth making today.",
+  "bakeAdviceGapTitle": "We can't advise you yet",
+  "bakeAdviceGapRecipes": "Create a recipe and record what you sell. With that we can tell you what's worth making.",
+  "bakeAdviceGapSales": "There are no sales in the last 2 weeks. Record what you sell at home and in your places.",
+  "bakeAdviceGapDays": "There are sales from only one day. Record one more and we'll tell you when you'll run out.",
+  "bakeAdviceFootnote": "It's only advice, based on your orders and what you sold in the last 2 weeks."
 }

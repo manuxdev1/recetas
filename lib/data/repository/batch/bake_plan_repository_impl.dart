@@ -56,39 +56,85 @@ class BakePlanRepositoryImpl implements BakePlanRepository {
 
   Future<BakePlanShopping> _shoppingFor(List<BakePlanItem> items) async {
     if (items.isEmpty) return const BakePlanShopping([]);
-    final ingredients = <String, List<RecipeIngredient>>{};
-    for (final versionId in {for (final item in items) item.versionId}) {
-      final detail = await _catalog.getVersionDetail(versionId);
-      ingredients[versionId] = detail?.ingredients ?? const [];
-    }
     final supplies = await _catalog.getAllSupplies();
     return BakePlanShopping.calculate(
-      recipes: [
-        for (final item in items)
-          (
-            multiplier: item.multiplier,
-            ingredients: ingredients[item.versionId]!,
-          ),
-      ],
+      recipes: await _recipesOf(items),
       supplies: supplies,
-      conversions: await _catalog.getConversionsBySupplyIds([
-        for (final supply in supplies) supply.id,
-      ]),
+      conversions: await _conversionsOf(supplies),
     );
   }
 
-  Future<List<BakeSuggestion>> _suggestionsFor(List<BakePlanItem> items) async {
-    // También lo que está en el horno: si no, al empezar una tanda del plan
-    // volvería a pedir que la hornee.
-    final covered = {...await _datasource.fetchUnitsInProgress()};
-    for (final item in items) {
-      covered.update(
-        item.productId,
-        (units) => units + item.units,
-        ifAbsent: () => item.units,
+  Future<List<PlannedRecipe>> _recipesOf(List<BakePlanItem> items) async {
+    final ingredients = {
+      for (final versionId in {for (final item in items) item.versionId})
+        versionId: await _ingredientsOf(versionId),
+    };
+    return [
+      for (final item in items)
+        (
+          multiplier: item.multiplier,
+          ingredients: ingredients[item.versionId]!,
+        ),
+    ];
+  }
+
+  Future<List<RecipeIngredient>> _ingredientsOf(String versionId) async =>
+      (await _catalog.getVersionDetail(versionId))?.ingredients ?? const [];
+
+  Future<Map<String, Map<String, double>>> _conversionsOf(
+    List<Supply> supplies,
+  ) => _catalog.getConversionsBySupplyIds([for (final s in supplies) s.id]);
+
+  @override
+  Future<BakeAdvice> getAdvice() async {
+    final now = DateTime.now();
+    final items = await getItems();
+    final planned = _plannedUnits(items);
+    final movements = await _datasource.fetchMovements(
+      sinceMs: now.subtract(BakeAdvice.salesWindow).millisecondsSinceEpoch,
+    );
+    // La primera de cada producto es la mejor o, si no hay, la más reciente.
+    final versions = <String, VersionPricingOption>{};
+    for (final option in await _catalog.getAllVersionPricingOptions()) {
+      versions.putIfAbsent(option.productId, () => option);
+    }
+    final candidates = <BakeCandidate>[];
+    for (final stock in await _catalog.getProductsWithHomeStock()) {
+      final id = stock.product.id;
+      final version = versions[id];
+      candidates.add(
+        BakeCandidate(
+          stock: stock,
+          movement: movements[id]?.toDomain() ?? const ProductMovement(),
+          version: version,
+          ingredients: version == null
+              ? const []
+              : await _ingredientsOf(version.versionId),
+          plannedUnits: planned[id] ?? 0,
+        ),
       );
     }
-    final needs = await _orders.getNeeds(alsoCovered: covered);
+    final supplies = await _catalog.getAllSupplies();
+    return BakeAdvice.calculate(
+      now: now,
+      candidates: candidates,
+      orders: await _orders.getPendingOrders(),
+      planned: await _recipesOf(items),
+      supplies: supplies,
+      conversions: await _conversionsOf(supplies),
+    );
+  }
+
+  Map<String, int> _plannedUnits(List<BakePlanItem> items) {
+    final units = <String, int>{};
+    for (final item in items) {
+      units[item.productId] = (units[item.productId] ?? 0) + item.units;
+    }
+    return units;
+  }
+
+  Future<List<BakeSuggestion>> _suggestionsFor(List<BakePlanItem> items) async {
+    final needs = await _orders.getNeeds(alsoCovered: _plannedUnits(items));
     final suggestions = <BakeSuggestion>[];
     for (final need in needs.toBake) {
       // La primera es la mejor o, si no hay, la más reciente.

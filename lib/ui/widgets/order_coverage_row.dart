@@ -4,7 +4,8 @@ import 'package:recetas/domain/model/commerce/models.dart';
 import 'package:recetas/ui/theme/theme.dart';
 
 /// Producto de un encargo por entregar: cuánto pide, cuánto hay en casa, cuánto
-/// de eso ya es de encargos anteriores y cuánto falta hornear.
+/// de eso ya es de encargos anteriores, cuánto se está haciendo y cuánto falta
+/// hornear.
 class OrderCoverageRow extends StatelessWidget {
   const OrderCoverageRow({super.key, required this.line});
 
@@ -15,7 +16,19 @@ class OrderCoverageRow extends StatelessWidget {
     final l10n = context.l10n;
     final colors = context.colors;
     final tokens = context.tokens;
-    final ready = line.toBake == 0;
+    final (label, background, foreground) = switch (line) {
+      OrderLineCoverage(missingAtHome: 0) => (
+        l10n.orderCovered,
+        tokens.successContainer,
+        tokens.onSuccessContainer,
+      ),
+      OrderLineCoverage(toBake: 0) => (
+        l10n.orderInProgress(line.inProgress),
+        colors.secondaryContainer,
+        colors.onSecondaryContainer,
+      ),
+      _ => (l10n.orderToBake(line.toBake), colors.tertiary, colors.onTertiary),
+    };
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
@@ -37,16 +50,12 @@ class OrderCoverageRow extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: ready ? tokens.successContainer : colors.tertiary,
+                  color: background,
                   borderRadius: AppRadius.pillBorder,
                 ),
                 child: Text(
-                  ready ? l10n.orderCovered : l10n.orderToBake(line.toBake),
-                  style: context.text.chipSmall.copyWith(
-                    color: ready
-                        ? tokens.onSuccessContainer
-                        : colors.onTertiary,
-                  ),
+                  label,
+                  style: context.text.chipSmall.copyWith(color: foreground),
                 ),
               ),
             ],
@@ -56,6 +65,9 @@ class OrderCoverageRow extends StatelessWidget {
               l10n.orderAtHome(line.atHome),
               if (line.promisedBefore > 0)
                 l10n.orderPromisedBefore(line.promisedBefore),
+              // Si cubre todo, ya lo dice la etiqueta.
+              if (line.inProgress > 0 && line.toBake > 0)
+                l10n.orderInProgress(line.inProgress),
             ].join(' · '),
             style: context.text.help,
           ),

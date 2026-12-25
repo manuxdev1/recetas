@@ -55,11 +55,16 @@ class OrderDetailViewModel extends BaseViewModel with NavigatorMixin {
         ),
   ];
 
-  /// Algo no está ni en casa libre de otros encargos.
+  /// Hay algo que no cubre ni lo de casa ni las tandas en curso.
   bool get needsBaking => _coverage.any((l) => l.toBake > 0);
 
+  /// Lo mismo de un solo producto. Si es falso y falta, está en una tanda en
+  /// curso y hornear más sería hacerlo dos veces.
+  bool needsBakingOf(String productId) =>
+      _coverage.any((l) => l.productId == productId && l.toBake > 0);
+
   /// Entregarlo ahora deja corto a un encargo anterior.
-  bool get usesPromisedUnits => needsBaking;
+  bool get usesPromisedUnits => _coverage.any((l) => l.missingAtHome > 0);
 
   Future<void> init(String orderId) {
     _orderId = orderId;

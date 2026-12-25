@@ -1,4 +1,6 @@
+export 'package:recetas/ui/base/action_feedback.dart';
 export 'package:recetas/ui/base/batch_draft_mapper.dart';
+export 'package:recetas/ui/base/batches_label.dart';
 export 'package:recetas/ui/base/mixins/bottom_sheet_mixin.dart';
 export 'package:recetas/ui/base/mixins/navigator_mixin.dart';
 export 'package:recetas/ui/base/order_due_label.dart';

@@ -13,6 +13,9 @@ abstract class OrderDt {
   /// Unidades en casa por producto.
   Future<Map<String, int>> fetchHomeStock();
 
+  /// Unidades por producto de las tandas en el horno o sin revisar.
+  Future<Map<String, int>> fetchUnitsInProgress();
+
   Future<List<OrderCustomerDto>> fetchCustomers();
 
   /// Guarda un encargo nuevo o cambia uno por entregar. Devuelve su id.

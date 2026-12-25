@@ -12,7 +12,9 @@ abstract class BakePlanDt {
 
   Future<void> deleteItem(String itemId);
 
-  /// Unidades por producto de las tandas en el horno o sin revisar, que todavía
-  /// no cuentan como unidades en casa.
-  Future<Map<String, int>> fetchUnitsInProgress();
+  /// Por producto: lo que queda de cada tanda terminada, lo vendido desde
+  /// [sinceMs] sin contar los encargos, y lo que está en el horno o sin revisar.
+  Future<Map<String, ProductMovementDto>> fetchMovements({
+    required int sinceMs,
+  });
 }

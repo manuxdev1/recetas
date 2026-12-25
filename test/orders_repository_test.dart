@@ -520,6 +520,47 @@ void main() {
       expect((await alerts()).length, 2);
     });
 
+    test(
+      'una tanda sin revisar cubre el encargo, pero no se entrega',
+      () async {
+        // En casa hay 4 panqués y otros 12 esperan la revisión.
+        Future<String> panque(int units, {String? id}) => orders.saveOrder(
+          draft(
+            id: id,
+            lines: [
+              OrderLine(
+                productId: 'prod_panque',
+                units: units,
+                unitPriceCup: 180,
+              ),
+            ],
+          ),
+        );
+        Future<String> why() async => (await dashboard.loadSnapshot(
+          DashboardPeriod.week,
+        )).alerts.firstWhere((a) => a.kind == DashboardAlertKind.order).why;
+
+        final id = await panque(10);
+        final line = (await orders.getNeeds()).forOrder(id).single;
+        expect(
+          (line.atHome, line.missingAtHome, line.inProgress, line.toBake),
+          (4, 6, 6, 0),
+        );
+        expect(await why(), 'Lo que falta está en el horno o por revisar.');
+        await expectLater(
+          orders.deliverOrder(id),
+          throwsA(isA<OrderStockException>()),
+        );
+
+        await panque(20, id: id);
+        expect(
+          await why(),
+          'Te falta hornear 4 panqué, sin contar lo que está en el horno o por '
+          'revisar.',
+        );
+      },
+    );
+
     test('sin tandas todavía, el adelanto y el aviso ya se ven', () async {
       await getIt<LocalDatabaseDt>().clearAllData();
       await db.insert('products', {

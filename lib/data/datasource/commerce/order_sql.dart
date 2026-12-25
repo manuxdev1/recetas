@@ -39,6 +39,21 @@ Future<Map<String, int>> queryHomeStock(DatabaseExecutor db) async {
   };
 }
 
+/// Unidades por producto de las tandas en el horno o sin revisar, que todavía no
+/// cuentan como unidades en casa.
+Future<Map<String, int>> queryUnitsInProgress(DatabaseExecutor db) async {
+  final rows = await db.rawQuery('''
+    SELECT product_id, SUM(expected_units) AS units
+    FROM batches
+    WHERE status IN ('baking', 'pending_qc')
+    GROUP BY product_id
+  ''');
+  return {
+    for (final row in rows)
+      row['product_id']! as String: (row['units']! as num).toInt(),
+  };
+}
+
 /// Movimientos de los adelantos de encargos en `[fromMs, toMs)`.
 ///
 /// Es lo único que hay que sumar a las ventas para que el bolsillo y la ganancia

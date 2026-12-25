@@ -333,6 +333,42 @@ void main() {
     expect(await homeStock(tester), stock);
   });
 
+  testWidgets('si una tanda en curso lo cubre, lo dice y no pide hornear', (
+    tester,
+  ) async {
+    // 4 panqués en casa y 12 sin revisar.
+    final id = (await tester.runAsync(
+      () => orders.saveOrder(
+        CustomerOrderDraft(
+          customerName: 'Ana',
+          dueDay: day(1),
+          lines: const [
+            OrderLine(productId: 'prod_panque', units: 10, unitPriceCup: 180),
+          ],
+        ),
+      ),
+    ))!;
+    for (final home in <Widget>[
+      const OrdersView(),
+      OrderDetailView(orderId: id),
+    ]) {
+      await show(tester, home, size: const Size(320, 1200));
+      expect(find.text('En el horno o por revisar: 6'), findsOneWidget);
+      expect(find.text('En casa: 4'), findsOneWidget);
+      expect(find.textContaining('Falta hornear'), findsNothing);
+      expect(find.text('Listo'), findsNothing);
+      expect(find.text('Planear lo que falta hornear'), findsNothing);
+    }
+
+    // Sigue sin poder entregarlo, y no le propone hacer otra tanda.
+    await tap(tester, 'Entregar');
+    expect(find.text('Todavía no te alcanza'), findsOneWidget);
+    expect(find.text('Faltan 6 de panqué'), findsOneWidget);
+    expect(find.textContaining('Cuando salgan, revisa'), findsOneWidget);
+    expect(find.text('Hornear'), findsNothing);
+    expect((await read(tester, id)).isPending, isTrue);
+  });
+
   testWidgets('cancelar pregunta por el adelanto solo si lo hay', (
     tester,
   ) async {

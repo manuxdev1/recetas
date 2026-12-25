@@ -92,6 +92,10 @@ class OrderImplDt implements OrderDt {
   Future<Map<String, int>> fetchHomeStock() => queryHomeStock(_database.db);
 
   @override
+  Future<Map<String, int>> fetchUnitsInProgress() =>
+      queryUnitsInProgress(_database.db);
+
+  @override
   Future<List<OrderCustomerDto>> fetchCustomers() async {
     // Con MAX, SQLite toma el contacto de la misma fila: el más reciente.
     final rows = await _database.db.rawQuery('''

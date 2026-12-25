@@ -69,32 +69,13 @@ class BakePlanView extends StackedView<BakePlanViewModel> {
   }
 }
 
-/// «½ tanda», «1 tanda», «2½ tandas».
-String _batchesLabel(BuildContext context, double multiplier) {
-  final whole = multiplier.floor();
-  final half = multiplier > whole ? '½' : '';
-  return context.l10n.bakePlanBatches(
-    multiplier <= 1 ? 1 : 2,
-    '${whole == 0 ? '' : whole}$half',
-  );
-}
-
 class _PlanBody extends StatelessWidget {
   const _PlanBody({required this.viewModel});
 
   final BakePlanViewModel viewModel;
 
-  Future<void> _try(BuildContext context, Future<bool> action) async {
-    final message = context.l10n.orderActionError;
-    final messenger = ScaffoldMessenger.of(context);
-    if (await action) return;
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
-  }
-
   Future<void> _openItem(BuildContext context, {BakePlanItem? item}) async {
-    await _try(context, viewModel.loadOptions());
+    await warnIfFailed(context, viewModel.loadOptions());
     final options = viewModel.options;
     if (options == null || !context.mounted) return;
     final result = await showAppSheet<_ItemResult>(
@@ -104,13 +85,13 @@ class _PlanBody extends StatelessWidget {
     if (result == null || !context.mounted) return;
     switch (result) {
       case (:final draft?) when item == null:
-        await _try(context, viewModel.add([draft]));
+        await warnIfFailed(context, viewModel.add([draft]));
       case (:final draft?):
-        await _try(context, viewModel.update(item!, draft));
+        await warnIfFailed(context, viewModel.update(item!, draft));
       case _:
         final removed = await viewModel.remove(item!);
         if (!context.mounted) return;
-        if (!removed) return _try(context, Future.value(false));
+        if (!removed) return warnIfFailed(context, Future.value(false));
         showUndoSnack(
           context,
           message: context.l10n.bakePlanRemoved(item.productName),
@@ -139,7 +120,10 @@ class _PlanBody extends StatelessWidget {
               suggestion: suggestion,
               onAdd: working
                   ? null
-                  : () => _try(context, viewModel.add(suggestion.toDrafts())),
+                  : () => warnIfFailed(
+                      context,
+                      viewModel.add(suggestion.toDrafts()),
+                    ),
               onOpenProduct: () => viewModel.openProduct(suggestion.productId),
             ),
             verticalSpaceM,
@@ -150,10 +134,10 @@ class _PlanBody extends StatelessWidget {
               onEdit: () => _openItem(context, item: item),
               onBake: working
                   ? null
-                  : () => _try(context, viewModel.bake(item)),
+                  : () => warnIfFailed(context, viewModel.bake(item)),
               onRecord: working
                   ? null
-                  : () => _try(context, viewModel.recordBatch(item)),
+                  : () => warnIfFailed(context, viewModel.recordBatch(item)),
             ),
             verticalSpaceM,
           ],
@@ -194,7 +178,7 @@ class _SuggestionCard extends StatelessWidget {
     final l10n = context.l10n;
     final colors = context.colors;
     final hasRecipe = suggestion.versionId != null;
-    final batches = _batchesLabel(context, suggestion.totalMultiplier);
+    final batches = batchesLabel(context, suggestion.totalMultiplier);
     final fg = colors.onSecondaryContainer;
 
     return AppCard(
@@ -264,7 +248,7 @@ class _ItemCard extends StatelessWidget {
                     ),
                     Text(
                       l10n.bakePlanItemAmount(
-                        _batchesLabel(context, item.multiplier),
+                        batchesLabel(context, item.multiplier),
                         item.units,
                         item.productName.toLowerCase(),
                       ),
