@@ -909,6 +909,7 @@
       "pct": { "type": "int" }
     }
   },
+  "offerCompareStamp": "Te conviene",
   "offerCompareTie": "Las dos salen casi igual",
   "offerCompareEmpty": "Llena las dos ofertas y te digo cuál conviene.",
   "offerCompareIncompatible": "Estas ofertas no se miden igual. Usa ml o L en las dos, o g, kg, lb u oz en las dos.",

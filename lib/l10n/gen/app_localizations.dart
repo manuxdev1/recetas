@@ -2845,6 +2845,12 @@ abstract class AppLocalizations {
   /// **'Cada {unit} te sale {pct}% más barato'**
   String offerCompareCheaper(String unit, int pct);
 
+  /// No description provided for @offerCompareStamp.
+  ///
+  /// In es, this message translates to:
+  /// **'Te conviene'**
+  String get offerCompareStamp;
+
   /// No description provided for @offerCompareTie.
   ///
   /// In es, this message translates to:

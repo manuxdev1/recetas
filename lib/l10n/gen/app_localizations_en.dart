@@ -1633,6 +1633,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get offerCompareStamp => 'Best deal';
+
+  @override
   String get offerCompareTie => 'Both cost about the same';
 
   @override

@@ -1637,6 +1637,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get offerCompareStamp => 'Te conviene';
+
+  @override
   String get offerCompareTie => 'Las dos salen casi igual';
 
   @override

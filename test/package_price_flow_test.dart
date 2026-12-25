@@ -15,9 +15,9 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 const _oil = PackageOffer(content: 800, unit: 'ml', totalCup: 900);
 
-Widget _app(Widget home) => MaterialApp(
+Widget _app(Widget home, {bool dark = false}) => MaterialApp(
   locale: const Locale('es'),
-  theme: AppTheme.light(),
+  theme: dark ? AppTheme.dark() : AppTheme.light(),
   localizationsDelegates: AppLocalizations.localizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
   home: home,
@@ -265,6 +265,14 @@ void main() {
 
     expect(find.text('Te conviene la oferta A'), findsOneWidget);
     expect(find.text('Cada L te sale 9% más barato'), findsOneWidget);
+    // El cara a cara fijo muestra los dos precios aunque las tarjetas no entren.
+    final duel = find.byType(StickyBottomBar);
+    for (final price in ['1.000', '1.100']) {
+      expect(
+        find.descendant(of: duel, matching: find.text(price)),
+        findsOneWidget,
+      );
+    }
 
     final kg = find.descendant(
       of: find.ancestor(
@@ -278,8 +286,79 @@ void main() {
     await tester.tap(kg);
     await tester.pumpAndSettle();
     expect(find.textContaining('no se miden igual'), findsOneWidget);
+    expect(find.text('Te conviene'), findsNothing);
     expect(tester.takeException(), isNull);
   });
+
+  for (final dark in [false, true]) {
+    testWidgets('el sello marca solo a la ganadora (oscuro: $dark)', (
+      tester,
+    ) async {
+      // Alto de sobra para tener las dos tarjetas construidas a la vez.
+      await tester.binding.setSurfaceSize(const Size(320, 2000));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(_app(const OfferCompareView(), dark: dark));
+      await tester.pumpAndSettle();
+      expect(find.text('Te conviene'), findsNothing);
+
+      final cards = find.byType(PackageOfferFields);
+      void set(int index, PackageOffer offer) =>
+          tester.widget<PackageOfferFields>(cards.at(index)).onChanged(offer);
+      Finder stampIn(String name) => find.descendant(
+        of: find.ancestor(of: find.text(name), matching: find.byType(AppCard)),
+        matching: find.text('Te conviene'),
+      );
+
+      set(
+        0,
+        const PackageOffer(
+          count: 20,
+          content: 800,
+          unit: 'ml',
+          totalCup: 18000,
+        ),
+      );
+      set(
+        1,
+        const PackageOffer(
+          count: 15,
+          content: 900,
+          unit: 'ml',
+          totalCup: 15000,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(stampIn('Oferta B'), findsOneWidget);
+      expect(stampIn('Oferta A'), findsNothing);
+
+      set(
+        0,
+        const PackageOffer(
+          count: 20,
+          content: 800,
+          unit: 'ml',
+          totalCup: 12000,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(stampIn('Oferta A'), findsOneWidget);
+      expect(stampIn('Oferta B'), findsNothing);
+
+      // Empate: ninguna se destaca.
+      set(
+        1,
+        const PackageOffer(
+          count: 20,
+          content: 800,
+          unit: 'ml',
+          totalCup: 12000,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Te conviene'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('Insumos vacío ofrece comparar ofertas', (tester) async {
     await tester.pumpWidget(_app(const Scaffold(body: SuppliesView())));
