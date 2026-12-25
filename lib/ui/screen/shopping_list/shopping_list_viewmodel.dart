@@ -35,13 +35,16 @@ class ShoppingListViewModel extends BaseViewModel with NavigatorMixin {
   bool get hasError => _hasError;
   int get selectedCount => _selectedIds.length;
 
-  int get selectedEstimatedCostCup {
-    if (_items.isEmpty) return 0;
-    final target = _selectedIds.isEmpty
-        ? _items
-        : _items.where((i) => _selectedIds.contains(i.supplyId));
-    return target.fold<int>(0, (sum, item) => sum + item.estimatedCostCup);
-  }
+  /// Lo marcado, o todo si no marcó nada: es lo que suma el total.
+  Iterable<ShoppingListItem> get _counted => _selectedIds.isEmpty
+      ? _items
+      : _items.where((i) => _selectedIds.contains(i.supplyId));
+
+  int get selectedEstimatedCostCup =>
+      _counted.fold<int>(0, (sum, item) => sum + item.estimatedCostCup);
+
+  /// Los que no tienen precio y por eso no entran en el total.
+  int get unpricedCount => _counted.where((i) => i.unitPriceCup <= 0).length;
 
   Future<void> init() => load();
 

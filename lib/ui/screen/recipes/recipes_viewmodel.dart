@@ -85,6 +85,10 @@ class RecipesViewModel extends BaseViewModel with NavigatorMixin {
     }
   }
 
+  void openRecipePaste() {
+    navigationService.navigateToRecipePasteView();
+  }
+
   void openNewProduct() {
     navigationService.navigateToProductEditorView();
   }

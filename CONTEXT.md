@@ -15,7 +15,7 @@ Aplicación móvil Android e iOS (Flutter) para un panadero artesanal que vende 
 - **Arquitectura:** Clean Architecture + MVVM modularizada por capas (`domain`, `data`, `di`, `ui`).
 - **State management:** Stacked (`BaseViewModel`, `IndexTrackingViewModel`, `StackedView`, `StackedRouter`).
 - **DI:** GetIt (`lib/di/`, instancia global `getIt`) con registros separados por capa (`appLocator`, `dataLocator`, `domainLocator`, `viewLocator`).
-- **Persistencia local:** `sqflite` (`LocalDatabaseDt` / `LocalDatabaseImplDt`, base `recetas.db` versión 5 con 22 tablas) + `shared_preferences` (`LocalPreferencesDt`).
+- **Persistencia local:** `sqflite` (`LocalDatabaseDt` / `LocalDatabaseImplDt`, base `recetas.db` versión 7 con 22 tablas) + `shared_preferences` (`LocalPreferencesDt`).
 - **UI reactiva local:** `flutter_hooks` (`HookWidget`) para widgets puramente visuales.
 - **Localización:** `flutter_localizations` + `gen-l10n` (`es` plantilla + `en`).
 - **Dirección visual:** `1b Papel de panadería` + barra inferior `2c Etiqueta colgante` (`handoff/CLAUDE.md`).
@@ -27,9 +27,9 @@ View → ViewModel → Repository → DataSource → (LocalDatabaseDt | LocalPre
 
 ---
 
-## Esquema SQLite (`recetas.db`, versión 5)
+## Esquema SQLite (`recetas.db`, versión 7)
 Tablas creadas en `LocalDatabaseImplDt._onCreate` / `_onUpgrade`:
-- **Configuración de catálogo, insumos y almacén:** `exchange_rates`, `supplies` (con `stock_quantity` y `min_stock`), `supply_purchases`, `supply_conversions`, `supply_movements`, `products`, `recipe_versions`, `recipe_ingredients`, `recipe_stages`.
+- **Configuración de catálogo, insumos y almacén:** `exchange_rates`, `supplies` (con `stock_quantity` y `min_stock`), `supply_purchases`, `supply_conversions`, `supply_movements`, `products`, `recipe_versions` (con `preparation_notes` y `source_url`), `recipe_ingredients`, `recipe_stages`.
 - **Producción y calidad:** `batches`, `batch_ingredients`, `batch_extra_costs`, `batch_stages`, `batch_events`, `quality_checks` (con `photo_path` y `voice_note_path`).
 - **Ventas, lugares y avisos:** `selling_points`, `selling_point_prices`, `deliveries`, `settlements`, `sales` (con `sale_group_id`), `losses`, `dismissed_alerts`.
 
@@ -82,6 +82,8 @@ Tablas creadas en `LocalDatabaseImplDt._onCreate` / `_onUpgrade`:
     MaterialRoute(page: CompareVersionsView),
     MaterialRoute(page: ProductEditorView),
     MaterialRoute(page: RecipeReadyView),
+    MaterialRoute(page: RecipeImportView),
+    MaterialRoute(page: RecipePasteView),
     MaterialRoute(page: SupplyDetailView),
     MaterialRoute(page: SupplyEditorView),
     MaterialRoute(page: ShoppingListView),
@@ -125,7 +127,8 @@ Las 5 pestañas (`HomeView`, `BatchesView`, `SalesView`, `RecipesView`, `Supplie
 - [x] **Fase 4 (Almacén `S50–S55`, `S22`, `N4` + precisión contable + arranque L1 nativo):** motor unificado `SupplyCostMath`/`BatchCostMath`/`PriceMath`, SQLite v5 (`supplies.stock_quantity`, `supplies.min_stock`, `supply_movements`), descuento automático en `buy_unit` al hornear y ajuste en `S29`, **S50 Insumos** con switch `Almacén`/`Precios`, **S51 Detalle** con frasco animado, mínimo y capacidad en tandas, **S53 Compré** decimal y modo en serie, **S54 Para comprar** con lista copiable, **S55 Contar lo que hay** (con merma `count_loss` reflejada en `Ganancia real`), **S22** `"Sale del almacén"` y faltantes, notificación agrupada **N4**, íconos y splash **L1** nativos Android/iOS y captura segura de cámara/audio.
 - [x] **Vibración al tocar (`AppHaptics`):** feedback háptico leve en controles táctiles (`Pressable`, botones, chips, teclado, nav) con preferencia global en **S02 Ajustes** (`hapticsEnabled`, persistida en `LocalPreferencesDt`, activa por defecto).
 - [x] **Precio por envase y comparador de ofertas:** `PackageOffer` / `OfferComparison` (dominio puro) y hoja compartida `showPackagePriceSheet` en **S52**, **S53** y el alta rápida: con cuántos envases son, cuánto trae cada uno y el total, saca el precio por unidad. Los insumos nuevos se guardan por `L`, `kg`, `lb` o `u` (nunca `ml`, `g` ni `oz`, porque el precio es un entero en CUP); los existentes conservan su unidad y se avisa si el redondeo supera 1 %. `OfferCompareView` (desde **S50**) compara dos ofertas por la misma unidad, sin guardar nada.
-- [x] **Compartir y abrir recetas (sin backend):** **S42** «Compartir receta» crea un `.zip` (`receta.json` + `foto.png`, sin precios, costos, ventas ni ids) y abre la hoja del sistema; **S40** «Abrir receta» lo valida y abre `RecipeImportView`, que compara cada ingrediente con los insumos guardados (`SupplyMatcher`, `RecipeImportReview`) y deja cambiarlo, agregarlo, anotarlo para comprar o quitarlo. Todo se guarda en una sola transacción. Cualquier otra fuente (texto, enlace, buscador) solo tiene que armar un `ImportedRecipe` y abrir esa pantalla. `UnitConverter.toBuyUnitFactor` devuelve 1.0 si no conoce el par de unidades: antes de confiar en él, usar `SupplyCostMath.isConvertible`.
+- [x] **Compartir y abrir recetas (sin backend):** **S42** «Compartir receta» crea un `.zip` (`receta.json` + `foto.png`, sin precios, costos, ventas ni ids) y abre la hoja del sistema; **S40** «Traer receta» → «De un archivo» lo valida y abre `RecipeImportView`, que compara cada ingrediente con los insumos guardados (`SupplyMatcher`, `RecipeImportReview`) y deja cambiarlo, agregarlo, anotarlo para comprar o quitarlo. Todo se guarda en una sola transacción. Cualquier otra fuente (como un buscador) solo tiene que armar un `ImportedRecipe` y abrir esa pantalla. `UnitConverter.toBuyUnitFactor` devuelve 1.0 si no conoce el par de unidades: antes de confiar en él, usar `SupplyCostMath.isConvertible`.
+- [x] **Traer una receta de un enlace o de un texto (único uso de internet):** **S40** «Traer receta» → «De una página o un texto» abre `RecipePasteView`: un solo campo y `RecipeSourceRepository.read` decide si es enlace (`WebLink`) o texto (`RecipeTextParser`). `RecipeWebDt` baja la página (solo https, 15 s, 5 MB, 5 redirecciones) y `RecipePageDto` busca la receta en JSON-LD, microdatos y por último en lo que se ve; `IngredientLineParser` lee cada renglón y deja en `null` lo que no está claro. La foto de la página no se baja. «Cómo se hace» y el enlace se guardan en la versión (S42, S43) y viajan al clonarla y en el archivo compartido.
 
 ### Sonido iOS — causa raíz (2026-12-10)
 

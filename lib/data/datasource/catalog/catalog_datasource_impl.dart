@@ -155,6 +155,8 @@ class CatalogImplDt implements CatalogDt {
       lastUnitCostCup: lastUnitCost,
       batchCount: batchCount,
       lastMissedNote: lastMissed,
+      preparationNotes: row['preparation_notes'] as String?,
+      sourceUrl: row['source_url'] as String?,
     );
   }
 
@@ -345,6 +347,8 @@ class CatalogImplDt implements CatalogDt {
         'expected_yield': expectedYield,
         'is_best': 0,
         'created_at': nowMs,
+        'preparation_notes': base['preparation_notes'],
+        'source_url': base['source_url'],
       });
 
       for (var i = 0; i < baseIngs.length; i++) {
@@ -1169,7 +1173,12 @@ class CatalogImplDt implements CatalogDt {
       await _database.transaction((txn) async {
         await txn.update(
           'recipe_versions',
-          {'title': draft.title.trim(), 'expected_yield': draft.expectedYield},
+          {
+            'title': draft.title.trim(),
+            'expected_yield': draft.expectedYield,
+            'preparation_notes': draft.preparationNotes,
+            'source_url': draft.sourceUrl,
+          },
           where: 'id = ?',
           whereArgs: [targetVersionId],
         );
@@ -1256,6 +1265,8 @@ class CatalogImplDt implements CatalogDt {
       'expected_yield': draft.expectedYield,
       'is_best': hasBest ? 0 : 1,
       'created_at': nowMs,
+      'preparation_notes': draft.preparationNotes,
+      'source_url': draft.sourceUrl,
     });
     for (var i = 0; i < draft.ingredients.length; i++) {
       final ing = draft.ingredients[i];

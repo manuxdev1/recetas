@@ -15,6 +15,9 @@ class ImportedRecipe {
     required this.ingredients,
     this.stages = const [],
     this.photoPath,
+    this.preparationNotes,
+    this.sourceUrl,
+    this.unsureYieldText,
   });
 
   final String name;
@@ -24,11 +27,21 @@ class ImportedRecipe {
   final String? unitName;
   final int? shelfLifeDays;
   final int? expectedYield;
+
+  /// Lo que decía la fuente si [expectedYield] no son unidades seguras (p. ej.
+  /// «4 porciones»): hay que confirmarlo, porque de ahí sale el costo de cada una.
+  final String? unsureYieldText;
   final List<ImportedIngredient> ingredients;
   final List<RecipeStage> stages;
 
   /// Foto en un archivo temporal; se copia a las propias solo al guardar.
   final String? photoPath;
+
+  /// Cómo se hace, en texto libre.
+  final String? preparationNotes;
+
+  /// Página de donde salió.
+  final String? sourceUrl;
 }
 
 /// Ingrediente tal como vino. [unit] solo puede ser una de
@@ -42,6 +55,7 @@ class ImportedIngredient {
     required this.originalText,
     this.buyUnit,
     this.unitsPerBuyUnit,
+    this.isInterpreted = false,
   });
 
   final String name;
@@ -54,6 +68,10 @@ class ImportedIngredient {
 
   /// Medida propia de quien la mandó: 1 [buyUnit] = N [unit].
   final double? unitsPerBuyUnit;
+
+  /// La cantidad se convirtió, se sumó o se eligió entre varias: la revisión
+  /// enseña también [originalText].
+  final bool isInterpreted;
 }
 
 /// Todo lo que hay que guardar, de una sola vez, al aceptar una receta.

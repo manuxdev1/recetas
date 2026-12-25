@@ -3568,7 +3568,7 @@ abstract class AppLocalizations {
   /// No description provided for @restoreErrorRecipe.
   ///
   /// In es, this message translates to:
-  /// **'Este archivo es una receta, no una copia de seguridad. Ábrela desde la pestaña Recetas, en «Abrir receta».'**
+  /// **'Este archivo es una receta, no una copia de seguridad. Ábrela desde la pestaña Recetas, en «Traer receta».'**
   String get restoreErrorRecipe;
 
   /// No description provided for @restoreErrorNewer.
@@ -6863,7 +6863,7 @@ abstract class AppLocalizations {
   /// No description provided for @recipesOpenCta.
   ///
   /// In es, this message translates to:
-  /// **'Abrir receta'**
+  /// **'Traer receta'**
   String get recipesOpenCta;
 
   /// No description provided for @openRecipeErrorInvalid.
@@ -7201,6 +7201,204 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Todavía no tiene precio de venta.'**
   String get verDetailNoSalePriceNote;
+
+  /// No description provided for @recipeSourceTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿De dónde viene la receta?'**
+  String get recipeSourceTitle;
+
+  /// No description provided for @recipeSourceWeb.
+  ///
+  /// In es, this message translates to:
+  /// **'De una página o un texto'**
+  String get recipeSourceWeb;
+
+  /// No description provided for @recipeSourceWebHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Pega el enlace, o la receta que te mandaron escrita.'**
+  String get recipeSourceWebHint;
+
+  /// No description provided for @recipeSourceFile.
+  ///
+  /// In es, this message translates to:
+  /// **'De un archivo'**
+  String get recipeSourceFile;
+
+  /// No description provided for @recipeSourceFileHint.
+  ///
+  /// In es, this message translates to:
+  /// **'El que te mandaron con «Compartir receta».'**
+  String get recipeSourceFileHint;
+
+  /// No description provided for @recipePasteTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Pegar receta'**
+  String get recipePasteTitle;
+
+  /// No description provided for @recipePasteLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Enlace o texto de la receta'**
+  String get recipePasteLabel;
+
+  /// No description provided for @recipePasteHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Pega aquí el enlace de la página, o la receta completa con sus ingredientes.'**
+  String get recipePasteHint;
+
+  /// No description provided for @recipePasteButton.
+  ///
+  /// In es, this message translates to:
+  /// **'Pegar lo copiado'**
+  String get recipePasteButton;
+
+  /// No description provided for @recipePasteEmptyClipboard.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay ningún texto copiado.'**
+  String get recipePasteEmptyClipboard;
+
+  /// No description provided for @recipePasteNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Para leer un enlace hace falta internet. Después revisas todo antes de guardar.'**
+  String get recipePasteNote;
+
+  /// No description provided for @recipePasteCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Leer receta'**
+  String get recipePasteCta;
+
+  /// No description provided for @recipePasteReading.
+  ///
+  /// In es, this message translates to:
+  /// **'Leyendo…'**
+  String get recipePasteReading;
+
+  /// No description provided for @recipePasteDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Lista'**
+  String get recipePasteDone;
+
+  /// No description provided for @recipePasteErrorLead.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo leer. '**
+  String get recipePasteErrorLead;
+
+  /// No description provided for @recipePasteErrorOffline.
+  ///
+  /// In es, this message translates to:
+  /// **'No se llegó a la página. Revisa que tengas internet y que el enlace esté completo.'**
+  String get recipePasteErrorOffline;
+
+  /// No description provided for @recipePasteErrorTimeout.
+  ///
+  /// In es, this message translates to:
+  /// **'La página tardó demasiado. Prueba otra vez, o copia el texto de la receta y pégalo aquí.'**
+  String get recipePasteErrorTimeout;
+
+  /// No description provided for @recipePasteErrorNotFound.
+  ///
+  /// In es, this message translates to:
+  /// **'Esa página ya no existe. Revisa el enlace.'**
+  String get recipePasteErrorNotFound;
+
+  /// No description provided for @recipePasteErrorSite.
+  ///
+  /// In es, this message translates to:
+  /// **'Esa página no deja leer la receta. Ábrela, copia el texto y pégalo aquí.'**
+  String get recipePasteErrorSite;
+
+  /// No description provided for @recipePasteErrorNotAPage.
+  ///
+  /// In es, this message translates to:
+  /// **'Ese enlace no lleva a una página, sino a una foto, un video o un documento.'**
+  String get recipePasteErrorNotAPage;
+
+  /// No description provided for @recipePasteErrorNoRecipe.
+  ///
+  /// In es, this message translates to:
+  /// **'No encontré una receta en esa página. Ábrela, copia los ingredientes y la preparación, y pégalos aquí.'**
+  String get recipePasteErrorNoRecipe;
+
+  /// No description provided for @recipePasteErrorNoText.
+  ///
+  /// In es, this message translates to:
+  /// **'No encontré los ingredientes. Pon cada uno en un renglón, por ejemplo «250 g de harina».'**
+  String get recipePasteErrorNoText;
+
+  /// No description provided for @recipePasteErrorFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'Algo salió mal. Prueba otra vez.'**
+  String get recipePasteErrorFailed;
+
+  /// No description provided for @importYieldUnsure.
+  ///
+  /// In es, this message translates to:
+  /// **'La receta dice «{text}». Pon cuántas unidades salen de verdad: con eso se calcula el costo de cada una.'**
+  String importYieldUnsure(String text);
+
+  /// No description provided for @recipeNotesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo se hace'**
+  String get recipeNotesTitle;
+
+  /// No description provided for @recipeNotesHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe los pasos, uno en cada renglón.'**
+  String get recipeNotesHint;
+
+  /// No description provided for @recipeNotesShow.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver cómo se hace'**
+  String get recipeNotesShow;
+
+  /// No description provided for @recipeNotesHide.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocultar cómo se hace'**
+  String get recipeNotesHide;
+
+  /// No description provided for @recipeSourceLink.
+  ///
+  /// In es, this message translates to:
+  /// **'Sacada de {url}'**
+  String recipeSourceLink(String url);
+
+  /// No description provided for @recipeSourceLinkHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca para copiar el enlace'**
+  String get recipeSourceLinkHint;
+
+  /// No description provided for @recipeSourceLinkCopied.
+  ///
+  /// In es, this message translates to:
+  /// **'Enlace copiado'**
+  String get recipeSourceLinkCopied;
+
+  /// No description provided for @shoppingListUnpricedNote.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Falta el precio de 1: vas a gastar más.} other{Falta el precio de {count}: vas a gastar más.}}'**
+  String shoppingListUnpricedNote(int count);
+
+  /// No description provided for @purchaseEnterPaidCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Pon cuánto pagaste'**
+  String get purchaseEnterPaidCta;
 }
 
 class _AppLocalizationsDelegate

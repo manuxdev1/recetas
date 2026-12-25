@@ -68,6 +68,7 @@ class VersionEditorViewModel extends BaseViewModel with NavigatorMixin {
   Map<String, Map<String, double>> _conversionsBySupply = const {};
 
   String _title = '';
+  String _preparationNotes = '';
   int _expectedYield = 20;
   List<EditableIngredientRow> _rows = const [];
   List<RecipeStage> _stages = const [];
@@ -82,6 +83,7 @@ class VersionEditorViewModel extends BaseViewModel with NavigatorMixin {
   bool get willCreateNewVersion =>
       _baseDetail != null && _baseDetail!.summary.batchCount > 0;
   String get title => _title;
+  String get preparationNotes => _preparationNotes;
   int get expectedYield => _expectedYield;
   List<EditableIngredientRow> get rows => _rows;
   List<RecipeStage> get stages => _stages;
@@ -158,6 +160,7 @@ class VersionEditorViewModel extends BaseViewModel with NavigatorMixin {
       if (_baseDetail != null) {
         _title = willCreateNewVersion ? '' : _baseDetail!.summary.title;
         _expectedYield = _baseDetail!.summary.expectedYield;
+        _preparationNotes = _baseDetail!.summary.preparationNotes ?? '';
         _rows = [
           for (final ing in _baseDetail!.ingredients)
             if (supplyMap[ing.supplyId] != null)
@@ -190,8 +193,7 @@ class VersionEditorViewModel extends BaseViewModel with NavigatorMixin {
                   supply: _supplies.first,
                   quantity: 1.0,
                   unit: _supplies.first.buyUnit,
-                  customConversions:
-                      _conversionsBySupply[_supplies.first.id],
+                  customConversions: _conversionsBySupply[_supplies.first.id],
                 ),
               ];
         _stages = [
@@ -215,6 +217,14 @@ class VersionEditorViewModel extends BaseViewModel with NavigatorMixin {
   void setTitle(String next) {
     _title = next;
     _saveStatus = AppSaveStatus.idle;
+    // El campo se desmonta al salir de la vista y vuelve con este valor.
+    notifyListeners();
+  }
+
+  void setPreparationNotes(String next) {
+    _preparationNotes = next;
+    _saveStatus = AppSaveStatus.idle;
+    notifyListeners();
   }
 
   void setExpectedYield(int next) {
@@ -292,10 +302,7 @@ class VersionEditorViewModel extends BaseViewModel with NavigatorMixin {
     );
     _supplies = [..._supplies, created]
       ..sort((a, b) => a.name.compareTo(b.name));
-    _conversionsBySupply = {
-      ..._conversionsBySupply,
-      created.id: const {},
-    };
+    _conversionsBySupply = {..._conversionsBySupply, created.id: const {}};
     addSupplyIngredient(created);
     return created;
   }
@@ -388,6 +395,8 @@ class VersionEditorViewModel extends BaseViewModel with NavigatorMixin {
               ),
           ],
           stages: _stages,
+          preparationNotes: _preparationNotes,
+          sourceUrl: _baseDetail?.summary.sourceUrl,
         ),
       );
       _saveStatus = AppSaveStatus.done;

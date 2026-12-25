@@ -2031,7 +2031,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restoreErrorRecipe =>
-      'This file is a recipe, not a backup. Open it from the Recipes tab, under \"Open recipe\".';
+      'This file is a recipe, not a backup. Open it from the Recipes tab, under \"Bring in a recipe\".';
 
   @override
   String get restoreErrorNewer =>
@@ -4179,7 +4179,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not get the recipe ready to share. Try again.';
 
   @override
-  String get recipesOpenCta => 'Open recipe';
+  String get recipesOpenCta => 'Bring in a recipe';
 
   @override
   String get openRecipeErrorInvalid =>
@@ -4398,4 +4398,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get verDetailNoSalePriceNote => 'It has no selling price yet.';
+
+  @override
+  String get recipeSourceTitle => 'Where does the recipe come from?';
+
+  @override
+  String get recipeSourceWeb => 'From a web page or some text';
+
+  @override
+  String get recipeSourceWebHint =>
+      'Paste the link, or the recipe someone wrote to you.';
+
+  @override
+  String get recipeSourceFile => 'From a file';
+
+  @override
+  String get recipeSourceFileHint =>
+      'The one sent to you with \"Share recipe\".';
+
+  @override
+  String get recipePasteTitle => 'Paste a recipe';
+
+  @override
+  String get recipePasteLabel => 'Link or recipe text';
+
+  @override
+  String get recipePasteHint =>
+      'Paste the page link here, or the whole recipe with its ingredients.';
+
+  @override
+  String get recipePasteButton => 'Paste what you copied';
+
+  @override
+  String get recipePasteEmptyClipboard => 'There is no copied text.';
+
+  @override
+  String get recipePasteNote =>
+      'Reading a link needs internet. You check everything before saving.';
+
+  @override
+  String get recipePasteCta => 'Read recipe';
+
+  @override
+  String get recipePasteReading => 'Reading…';
+
+  @override
+  String get recipePasteDone => 'Done';
+
+  @override
+  String get recipePasteErrorLead => 'Could not read it. ';
+
+  @override
+  String get recipePasteErrorOffline =>
+      'The page could not be reached. Check your internet and that the link is complete.';
+
+  @override
+  String get recipePasteErrorTimeout =>
+      'The page took too long. Try again, or copy the recipe text and paste it here.';
+
+  @override
+  String get recipePasteErrorNotFound =>
+      'That page no longer exists. Check the link.';
+
+  @override
+  String get recipePasteErrorSite =>
+      'That page does not let the app read the recipe. Open it, copy the text and paste it here.';
+
+  @override
+  String get recipePasteErrorNotAPage =>
+      'That link does not lead to a page but to a photo, a video or a document.';
+
+  @override
+  String get recipePasteErrorNoRecipe =>
+      'No recipe was found on that page. Open it, copy the ingredients and the steps, and paste them here.';
+
+  @override
+  String get recipePasteErrorNoText =>
+      'No ingredients were found. Put each one on its own line, for example \"250 g flour\".';
+
+  @override
+  String get recipePasteErrorFailed => 'Something went wrong. Try again.';
+
+  @override
+  String importYieldUnsure(String text) {
+    return 'The recipe says \"$text\". Enter how many pieces it really makes: the cost of each one depends on it.';
+  }
+
+  @override
+  String get recipeNotesTitle => 'How to make it';
+
+  @override
+  String get recipeNotesHint => 'Write the steps, one per line.';
+
+  @override
+  String get recipeNotesShow => 'See how to make it';
+
+  @override
+  String get recipeNotesHide => 'Hide how to make it';
+
+  @override
+  String recipeSourceLink(String url) {
+    return 'Taken from $url';
+  }
+
+  @override
+  String get recipeSourceLinkHint => 'Tap to copy the link';
+
+  @override
+  String get recipeSourceLinkCopied => 'Link copied';
+
+  @override
+  String shoppingListUnpricedNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count have no price: you will spend more.',
+      one: '1 has no price: you will spend more.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get purchaseEnterPaidCta => 'Enter what you paid';
 }

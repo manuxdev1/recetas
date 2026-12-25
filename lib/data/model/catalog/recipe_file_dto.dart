@@ -14,6 +14,8 @@ class RecipeFileDto {
     this.expectedYield,
     required this.ingredients,
     required this.stages,
+    this.preparationNotes,
+    this.sourceUrl,
   });
 
   /// Recorta lo que pase de los límites que después exige [fromJson].
@@ -37,6 +39,10 @@ class RecipeFileDto {
               minutes: stage.minutes.clamp(0, _maxMinutes),
             ),
         ],
+        preparationNotes: PreparationNotes.clean(
+          version.summary.preparationNotes,
+        ),
+        sourceUrl: _link(version.summary.sourceUrl),
       );
 
   /// Lanza [FormatException] o [TypeError] si no es una receta nuestra sana, y
@@ -71,6 +77,8 @@ class RecipeFileDto {
         for (final (index, item) in stages.indexed)
           _stageFromJson(index + 1, item! as Map<String, Object?>),
       ],
+      preparationNotes: _notes(json['preparation']),
+      sourceUrl: _link(json['sourceUrl']),
     );
   }
 
@@ -94,6 +102,8 @@ class RecipeFileDto {
   final int? expectedYield;
   final List<RecipeFileIngredientDto> ingredients;
   final List<RecipeStageDto> stages;
+  final String? preparationNotes;
+  final String? sourceUrl;
 
   /// Nombre del archivo, p. ej. `receta-polvorones.zip`.
   String get fileName {
@@ -122,6 +132,8 @@ class RecipeFileDto {
           'minutes': s.minutes,
         },
     ],
+    'preparation': ?preparationNotes,
+    'sourceUrl': ?sourceUrl,
   };
 
   ImportedRecipe toDomain({String? photoPath}) => ImportedRecipe(
@@ -133,6 +145,8 @@ class RecipeFileDto {
     ingredients: [for (final i in ingredients) i.toDomain()],
     stages: [for (final s in stages) s.toDomain()],
     photoPath: photoPath,
+    preparationNotes: preparationNotes,
+    sourceUrl: sourceUrl,
   );
 
   static RecipeStageDto _stageFromJson(int index, Map<String, Object?> json) =>
@@ -156,6 +170,19 @@ class RecipeFileDto {
     if (text.runes.length > max) throw const FormatException('Texto muy largo');
     return text.isEmpty ? null : text;
   }
+
+  static String? _notes(Object? value) {
+    if (value == null) return null;
+    final text = value as String;
+    if (text.runes.length > PreparationNotes.maxLength) {
+      throw const FormatException('Texto muy largo');
+    }
+    return PreparationNotes.clean(text);
+  }
+
+  /// Un enlace raro no impide abrir la receta: solo se pierde el enlace.
+  static String? _link(Object? value) =>
+      value is String ? WebLink.parse(value)?.toString() : null;
 
   static int? _int(Object? value, int min, int max) {
     if (value == null) return null;

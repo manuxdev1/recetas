@@ -65,6 +65,8 @@ class RecipeVersionSummary {
     required this.lastUnitCostCup,
     required this.batchCount,
     this.lastMissedNote,
+    this.preparationNotes,
+    this.sourceUrl,
   });
 
   final String id;
@@ -77,6 +79,12 @@ class RecipeVersionSummary {
   final int lastUnitCostCup;
   final int batchCount;
   final String? lastMissedNote;
+
+  /// Cómo se hace, en texto libre.
+  final String? preparationNotes;
+
+  /// Página de donde salió.
+  final String? sourceUrl;
 }
 
 /// Detalle completo de una versión para iniciar el flujo de horneado (S22/S23).

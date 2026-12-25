@@ -5,6 +5,7 @@ import 'package:recetas/di/di.dart';
 import 'package:recetas/domain/model/catalog/models.dart';
 import 'package:recetas/ui/base/base.dart';
 import 'package:recetas/ui/guide/guide.dart';
+import 'package:recetas/ui/screen/recipe_import/recipe_import_sheets.dart';
 import 'package:recetas/ui/screen/recipes/recipes_viewmodel.dart';
 import 'package:recetas/ui/theme/theme.dart';
 import 'package:recetas/ui/widgets/widgets.dart';
@@ -35,8 +36,14 @@ class RecipesView extends StackedView<RecipesViewModel> {
     );
     final fabBottom = HangingTagNavBar.fabBottomOffset(context);
 
-    Future<void> openRecipe() async {
+    Future<void> bringRecipe() async {
       final messenger = ScaffoldMessenger.of(context);
+      final source = await showRecipeSourceSheet(context);
+      if (source == null) return;
+      if (source == RecipeSource.web) {
+        viewModel.openRecipePaste();
+        return;
+      }
       final error = await viewModel.openReceivedRecipe();
       if (error == null) return;
       messenger.showSnackBar(
@@ -82,8 +89,8 @@ class RecipesView extends StackedView<RecipesViewModel> {
                 ),
                 child: AppDashedButton(
                   label: l10n.recipesOpenCta,
-                  icon: Symbols.file_open_rounded,
-                  onTap: viewModel.isOpening ? null : openRecipe,
+                  icon: Symbols.download_rounded,
+                  onTap: viewModel.isOpening ? null : bringRecipe,
                 ),
               ),
               Expanded(

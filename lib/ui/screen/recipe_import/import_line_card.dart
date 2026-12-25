@@ -150,8 +150,11 @@ class ImportLineCard extends StatelessWidget {
                   if (supply != null &&
                       plainText(supply.name) != plainText(name))
                     l10n.importUses(supply.name),
-                  // El texto original ayuda cuando algo no se entendió.
-                  if (line.source.quantity == null || line.source.unit == null)
+                  // El texto original ayuda cuando algo no se entendió o se
+                  // convirtió.
+                  if (line.source.quantity == null ||
+                      line.source.unit == null ||
+                      line.source.isInterpreted)
                     l10n.importOriginal(line.source.originalText),
                   if (state == ImportLineState.low && unit != null)
                     l10n.importShortage(

@@ -7,6 +7,9 @@ import 'package:recetas/ui/widgets/widgets.dart';
 
 enum ImportLineAction { useOther, addNew, remove }
 
+/// De dónde se trae una receta.
+enum RecipeSource { web, file }
+
 Future<T?> _showSheet<T>(
   BuildContext context, {
   required String title,
@@ -65,6 +68,51 @@ Future<T?> _showSheet<T>(
         ),
       );
     },
+  );
+}
+
+Future<RecipeSource?> showRecipeSourceSheet(BuildContext context) {
+  final l10n = context.l10n;
+  return _showSheet(
+    context,
+    title: l10n.recipeSourceTitle,
+    children: (sheet) => [
+      for (final (source, icon, label, hint) in [
+        (
+          RecipeSource.web,
+          Symbols.content_paste_rounded,
+          l10n.recipeSourceWeb,
+          l10n.recipeSourceWebHint,
+        ),
+        (
+          RecipeSource.file,
+          Symbols.file_open_rounded,
+          l10n.recipeSourceFile,
+          l10n.recipeSourceFileHint,
+        ),
+      ]) ...[
+        AppCard(
+          padding: const EdgeInsets.all(14),
+          onTap: () => Navigator.of(sheet).pop(source),
+          child: Row(
+            children: [
+              AppIcon(icon, color: sheet.colors.onSurface),
+              horizontalSpaceM,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(label, style: sheet.text.heading),
+                    Text(hint, style: sheet.text.help),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        verticalSpaceS,
+      ],
+    ],
   );
 }
 

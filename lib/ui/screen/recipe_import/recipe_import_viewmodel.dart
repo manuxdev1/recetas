@@ -166,9 +166,12 @@ class RecipeImportViewModel extends BaseViewModel with NavigatorMixin {
                 ),
           photoPath: recipe.photoPath,
           productId: product?.id ?? '',
-          title: recipe.title ?? recipe.name,
+          // Una página o un texto no traen título: vale el nombre que dejó.
+          title: recipe.title ?? _name.trim(),
           expectedYield: _expectedYield,
           stages: stages,
+          preparationNotes: recipe.preparationNotes,
+          sourceUrl: recipe.sourceUrl,
         ),
       );
     } catch (_) {
@@ -178,8 +181,16 @@ class RecipeImportViewModel extends BaseViewModel with NavigatorMixin {
     }
     _saveStatus = AppSaveStatus.done;
     notifyListeners();
+    // Al volver no debe quedar esta revisión ni el texto que se pegó.
     unawaited(
-      navigationService.replaceWithVersionDetailView(versionId: versionId),
+      navigationService.pushNamedAndRemoveUntil<void>(
+        Routes.versionDetailView,
+        predicate: (route) => !const {
+          Routes.recipeImportView,
+          Routes.recipePasteView,
+        }.contains(route.settings.name),
+        arguments: VersionDetailViewArguments(versionId: versionId),
+      ),
     );
   }
 

@@ -164,32 +164,41 @@ class ShoppingListView extends StackedView<ShoppingListViewModel> {
                             ),
                           ),
                         ),
-                        Text.rich(
-                          TextSpan(
-                            children: [
-                              TextSpan(
-                                text:
-                                    '≈ ${MoneyFormat.groupInt(viewModel.selectedEstimatedCostCup, locale: locale)}',
-                                style: AppTextStyles.style(
-                                  size: 24,
-                                  weight: FontWeight.w800,
-                                  color: colors.onSurface,
-                                  tabular: true,
+                        // Sin ningún precio no hay total que decir.
+                        if (viewModel.selectedEstimatedCostCup > 0)
+                          Text.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text:
+                                      '≈ ${MoneyFormat.groupInt(viewModel.selectedEstimatedCostCup, locale: locale)}',
+                                  style: AppTextStyles.style(
+                                    size: 24,
+                                    weight: FontWeight.w800,
+                                    color: colors.onSurface,
+                                    tabular: true,
+                                  ),
                                 ),
-                              ),
-                              TextSpan(
-                                text: ' CUP',
-                                style: AppTextStyles.style(
-                                  size: 13,
-                                  weight: FontWeight.w800,
-                                  color: colors.onSurface,
+                                TextSpan(
+                                  text: ' CUP',
+                                  style: AppTextStyles.style(
+                                    size: 13,
+                                    weight: FontWeight.w800,
+                                    color: colors.onSurface,
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
                       ],
                     ),
+                    if (viewModel.unpricedCount > 0) ...[
+                      verticalSpaceXs,
+                      Text(
+                        l10n.shoppingListUnpricedNote(viewModel.unpricedCount),
+                        style: context.text.help,
+                      ),
+                    ],
                     verticalSpace(10),
                     AppButton.primary(
                       label: l10n.shoppingListSelectedCount(
@@ -330,7 +339,9 @@ class _ShoppingRowCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(
-                    '≈ ${MoneyFormat.groupInt(item.estimatedCostCup, locale: locale)}',
+                    item.unitPriceCup <= 0
+                        ? l10n.prodEditNoPrice
+                        : '≈ ${MoneyFormat.groupInt(item.estimatedCostCup, locale: locale)}',
                     style: AppTextStyles.style(
                       size: 15,
                       weight: FontWeight.w800,
@@ -338,15 +349,16 @@ class _ShoppingRowCard extends StatelessWidget {
                       tabular: true,
                     ),
                   ),
-                  Text(
-                    unitPriceLabel,
-                    style: AppTextStyles.style(
-                      size: 11,
-                      weight: FontWeight.w400,
-                      color: colors.onSurfaceVariant,
-                      tabular: true,
+                  if (item.unitPriceCup > 0)
+                    Text(
+                      unitPriceLabel,
+                      style: AppTextStyles.style(
+                        size: 11,
+                        weight: FontWeight.w400,
+                        color: colors.onSurfaceVariant,
+                        tabular: true,
+                      ),
                     ),
-                  ),
                 ],
               ),
             ],

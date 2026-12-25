@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -168,10 +169,13 @@ void main() {
     await tester.binding.setSurfaceSize(size);
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(
-      _app(
-        RecipeImportView(recipe: recipe),
-        dark: dark,
-        textScale: textScale,
+      _app(const Scaffold(), dark: dark, textScale: textScale),
+    );
+    // Encima de otra pantalla, como en la app: al guardar sale de la pila.
+    unawaited(
+      StackedService.navigatorKey!.currentState!.pushNamed(
+        Routes.recipeImportView,
+        arguments: RecipeImportViewArguments(recipe: recipe),
       ),
     );
     await settle(tester);
@@ -570,6 +574,12 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(_app(const Scaffold(body: RecipesView())));
     await settle(tester);
+    Future<void> openFile() async {
+      await tester.tap(find.text('Traer receta'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('De un archivo'));
+    }
+
     for (final (error, text) in [
       (RecipeFileError.invalidFile, 'no es una receta de esta app'),
       (RecipeFileError.backupFile, 'es una copia de seguridad'),
@@ -577,7 +587,7 @@ void main() {
       (RecipeFileError.failed, 'No se pudo abrir'),
     ]) {
       share.error = error;
-      await tester.tap(find.text('Abrir receta'));
+      await openFile();
       await tester.pumpAndSettle();
       expect(find.textContaining(text), findsOneWidget);
       ScaffoldMessenger.of(
@@ -587,12 +597,12 @@ void main() {
     }
     share.error = null;
     // Cerrar el selector sin elegir no hace nada.
-    await tester.tap(find.text('Abrir receta'));
+    await openFile();
     await tester.pumpAndSettle();
     expect(find.byType(RecipeImportView), findsNothing);
 
     share.toOpen = _recipe([_ing('Sal', 1, 'cda')]);
-    await tester.tap(find.text('Abrir receta'));
+    await openFile();
     await settle(tester);
     expect(find.byType(RecipeImportView), findsOneWidget);
   });

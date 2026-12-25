@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:recetas/core/core.dart';
 import 'package:recetas/ui/theme/theme.dart';
 import 'package:recetas/ui/widgets/motion/pressable.dart';
@@ -16,7 +17,9 @@ class AppTextField extends StatelessWidget {
     this.errorText,
     this.prefixIcon,
     this.suffixIcon,
+    this.minLines,
     this.maxLines = 1,
+    this.maxLength,
     this.textCapitalization = TextCapitalization.sentences,
     this.textInputAction,
     this.keyboardType,
@@ -32,7 +35,11 @@ class AppTextField extends StatelessWidget {
   final String? errorText;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
+  final int? minLines;
   final int maxLines;
+
+  /// Tope de caracteres; al llegar no deja escribir más.
+  final int? maxLength;
   final TextCapitalization textCapitalization;
   final TextInputAction? textInputAction;
   final TextInputType? keyboardType;
@@ -53,7 +60,11 @@ class AppTextField extends StatelessWidget {
         TextField(
           controller: controller,
           enabled: enabled,
+          minLines: minLines,
           maxLines: maxLines,
+          inputFormatters: [
+            if (maxLength != null) LengthLimitingTextInputFormatter(maxLength),
+          ],
           textCapitalization: textCapitalization,
           textInputAction: textInputAction,
           keyboardType: keyboardType,

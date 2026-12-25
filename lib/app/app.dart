@@ -24,6 +24,7 @@ import 'package:recetas/ui/screen/quality_check/screens.dart';
 import 'package:recetas/ui/screen/quick_purchase/screens.dart';
 import 'package:recetas/ui/screen/quick_sale/screens.dart';
 import 'package:recetas/ui/screen/recipe_import/screens.dart';
+import 'package:recetas/ui/screen/recipe_paste/screens.dart';
 import 'package:recetas/ui/screen/recipe_ready/screens.dart';
 import 'package:recetas/ui/screen/record_batch/screens.dart';
 import 'package:recetas/ui/screen/reports/screens.dart';
@@ -75,6 +76,7 @@ import 'package:stacked/stacked_annotations.dart';
     MaterialRoute(page: ProductEditorView),
     MaterialRoute(page: RecipeReadyView),
     MaterialRoute(page: RecipeImportView),
+    MaterialRoute(page: RecipePasteView),
     MaterialRoute(page: SupplyDetailView),
     MaterialRoute(page: SupplyEditorView),
     MaterialRoute(page: ShoppingListView),

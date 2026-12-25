@@ -167,6 +167,8 @@ class RecipeVersionDraft {
     required this.expectedYield,
     required this.ingredients,
     required this.stages,
+    this.preparationNotes,
+    this.sourceUrl,
   });
 
   final String? baseVersionId;
@@ -175,4 +177,10 @@ class RecipeVersionDraft {
   final int expectedYield;
   final List<DraftVersionIngredient> ingredients;
   final List<RecipeStage> stages;
+
+  /// Cómo se hace, en texto libre.
+  final String? preparationNotes;
+
+  /// Página de donde salió.
+  final String? sourceUrl;
 }

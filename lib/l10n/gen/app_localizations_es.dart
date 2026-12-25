@@ -2036,7 +2036,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get restoreErrorRecipe =>
-      'Este archivo es una receta, no una copia de seguridad. Ábrela desde la pestaña Recetas, en «Abrir receta».';
+      'Este archivo es una receta, no una copia de seguridad. Ábrela desde la pestaña Recetas, en «Traer receta».';
 
   @override
   String get restoreErrorNewer =>
@@ -4190,7 +4190,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudo preparar la receta para compartir. Prueba otra vez.';
 
   @override
-  String get recipesOpenCta => 'Abrir receta';
+  String get recipesOpenCta => 'Traer receta';
 
   @override
   String get openRecipeErrorInvalid =>
@@ -4409,4 +4409,126 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get verDetailNoSalePriceNote => 'Todavía no tiene precio de venta.';
+
+  @override
+  String get recipeSourceTitle => '¿De dónde viene la receta?';
+
+  @override
+  String get recipeSourceWeb => 'De una página o un texto';
+
+  @override
+  String get recipeSourceWebHint =>
+      'Pega el enlace, o la receta que te mandaron escrita.';
+
+  @override
+  String get recipeSourceFile => 'De un archivo';
+
+  @override
+  String get recipeSourceFileHint =>
+      'El que te mandaron con «Compartir receta».';
+
+  @override
+  String get recipePasteTitle => 'Pegar receta';
+
+  @override
+  String get recipePasteLabel => 'Enlace o texto de la receta';
+
+  @override
+  String get recipePasteHint =>
+      'Pega aquí el enlace de la página, o la receta completa con sus ingredientes.';
+
+  @override
+  String get recipePasteButton => 'Pegar lo copiado';
+
+  @override
+  String get recipePasteEmptyClipboard => 'No hay ningún texto copiado.';
+
+  @override
+  String get recipePasteNote =>
+      'Para leer un enlace hace falta internet. Después revisas todo antes de guardar.';
+
+  @override
+  String get recipePasteCta => 'Leer receta';
+
+  @override
+  String get recipePasteReading => 'Leyendo…';
+
+  @override
+  String get recipePasteDone => 'Lista';
+
+  @override
+  String get recipePasteErrorLead => 'No se pudo leer. ';
+
+  @override
+  String get recipePasteErrorOffline =>
+      'No se llegó a la página. Revisa que tengas internet y que el enlace esté completo.';
+
+  @override
+  String get recipePasteErrorTimeout =>
+      'La página tardó demasiado. Prueba otra vez, o copia el texto de la receta y pégalo aquí.';
+
+  @override
+  String get recipePasteErrorNotFound =>
+      'Esa página ya no existe. Revisa el enlace.';
+
+  @override
+  String get recipePasteErrorSite =>
+      'Esa página no deja leer la receta. Ábrela, copia el texto y pégalo aquí.';
+
+  @override
+  String get recipePasteErrorNotAPage =>
+      'Ese enlace no lleva a una página, sino a una foto, un video o un documento.';
+
+  @override
+  String get recipePasteErrorNoRecipe =>
+      'No encontré una receta en esa página. Ábrela, copia los ingredientes y la preparación, y pégalos aquí.';
+
+  @override
+  String get recipePasteErrorNoText =>
+      'No encontré los ingredientes. Pon cada uno en un renglón, por ejemplo «250 g de harina».';
+
+  @override
+  String get recipePasteErrorFailed => 'Algo salió mal. Prueba otra vez.';
+
+  @override
+  String importYieldUnsure(String text) {
+    return 'La receta dice «$text». Pon cuántas unidades salen de verdad: con eso se calcula el costo de cada una.';
+  }
+
+  @override
+  String get recipeNotesTitle => 'Cómo se hace';
+
+  @override
+  String get recipeNotesHint => 'Escribe los pasos, uno en cada renglón.';
+
+  @override
+  String get recipeNotesShow => 'Ver cómo se hace';
+
+  @override
+  String get recipeNotesHide => 'Ocultar cómo se hace';
+
+  @override
+  String recipeSourceLink(String url) {
+    return 'Sacada de $url';
+  }
+
+  @override
+  String get recipeSourceLinkHint => 'Toca para copiar el enlace';
+
+  @override
+  String get recipeSourceLinkCopied => 'Enlace copiado';
+
+  @override
+  String shoppingListUnpricedNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Falta el precio de $count: vas a gastar más.',
+      one: 'Falta el precio de 1: vas a gastar más.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get purchaseEnterPaidCta => 'Pon cuánto pagaste';
 }

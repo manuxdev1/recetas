@@ -437,6 +437,8 @@ class RecipeImportReview {
     required String title,
     required int expectedYield,
     required List<RecipeStage> stages,
+    String? preparationNotes,
+    String? sourceUrl,
   }) {
     if (!isReady) throw StateError('Quedan ingredientes por resolver');
     final used = {for (final line in _lines) line.supplyKey!};
@@ -457,6 +459,8 @@ class RecipeImportReview {
         expectedYield: expectedYield,
         ingredients: [for (final key in used) _mergedIngredient(key)],
         stages: stages,
+        preparationNotes: preparationNotes,
+        sourceUrl: sourceUrl,
       ),
       newSupplies: {
         for (final key in used)

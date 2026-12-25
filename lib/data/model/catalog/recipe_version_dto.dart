@@ -97,6 +97,8 @@ class RecipeVersionSummaryDto {
     required this.lastUnitCostCup,
     required this.batchCount,
     this.lastMissedNote,
+    this.preparationNotes,
+    this.sourceUrl,
   });
 
   final String id;
@@ -109,6 +111,8 @@ class RecipeVersionSummaryDto {
   final int lastUnitCostCup;
   final int batchCount;
   final String? lastMissedNote;
+  final String? preparationNotes;
+  final String? sourceUrl;
 
   RecipeVersionSummary toDomain() {
     return RecipeVersionSummary(
@@ -122,6 +126,8 @@ class RecipeVersionSummaryDto {
       lastUnitCostCup: lastUnitCostCup,
       batchCount: batchCount,
       lastMissedNote: lastMissedNote,
+      preparationNotes: preparationNotes,
+      sourceUrl: sourceUrl,
     );
   }
 }

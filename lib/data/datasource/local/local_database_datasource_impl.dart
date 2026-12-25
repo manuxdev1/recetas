@@ -12,7 +12,7 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
       _customPath = databasePath;
 
   static const String _dbName = 'recetas.db';
-  static const int _dbVersion = 6;
+  static const int _dbVersion = 7;
   static const String _backupSuffix = '.pre_sample';
 
   /// Archivos que acompañan a la base y se mueven con ella al reemplazarla.
@@ -87,6 +87,9 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
     }
     if (oldVersion < 6) {
       await _createV6Changes(database);
+    }
+    if (oldVersion < 7) {
+      await _createV7Changes(database);
     }
   }
 
@@ -315,6 +318,19 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
     await _createV4Changes(database);
     await _createV5Changes(database);
     await _createV6Changes(database);
+    await _createV7Changes(database);
+  }
+
+  /// Incorpora cómo se hace cada receta y la página de donde salió (S42/S43).
+  Future<void> _createV7Changes(Database database) async {
+    final cols = await database.rawQuery('PRAGMA table_info(recipe_versions)');
+    for (final column in ['preparation_notes', 'source_url']) {
+      if (!cols.any((c) => c['name'] == column)) {
+        await database.execute(
+          'ALTER TABLE recipe_versions ADD COLUMN $column TEXT',
+        );
+      }
+    }
   }
 
   /// Incorpora la pausa del temporizador de horno (S24).

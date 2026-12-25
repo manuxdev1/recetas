@@ -329,15 +329,20 @@ class QuickPurchaseView extends StackedView<QuickPurchaseViewModel> {
                   isLast: true,
                   targetBorderRadius: AppRadius.pillBorder,
                   child: AppButton.primary(
-                    label: l10n.purchaseSaveCta,
+                    // Un insumo sin precio llega en 0: se pide en vez de dejar
+                    // el botón apagado sin decir por qué.
+                    label: viewModel.totalPaidCup > 0
+                        ? l10n.purchaseSaveCta
+                        : l10n.purchaseEnterPaidCta,
                     icon: Symbols.shopping_basket_rounded,
                     expanded: true,
                     onPressed:
-                        (viewModel.quantity > 0 &&
-                            viewModel.totalPaidCup > 0 &&
-                            !viewModel.busy('purchase_save'))
+                        viewModel.quantity <= 0 ||
+                            viewModel.busy('purchase_save')
+                        ? null
+                        : viewModel.totalPaidCup > 0
                         ? () => _handleSave(context, viewModel)
-                        : null,
+                        : () => _openPaidKeypad(context, viewModel, supply),
                   ),
                 ),
               ),
@@ -417,7 +422,11 @@ class QuickPurchaseView extends StackedView<QuickPurchaseViewModel> {
         final per = viewModel.quantity > 0
             ? (val / viewModel.quantity).round()
             : val;
-        return '→ ${MoneyFormat.groupInt(per, locale: locale)} CUP / ${supply.buyUnit} · ${l10n.purchasePreviousRate(MoneyFormat.groupInt(supply.lastPriceCup, locale: locale))}';
+        final now =
+            '→ ${MoneyFormat.groupInt(per, locale: locale)} CUP / ${supply.buyUnit}';
+        return supply.lastPriceCup <= 0
+            ? now
+            : '$now · ${l10n.purchasePreviousRate(MoneyFormat.groupInt(supply.lastPriceCup, locale: locale))}';
       },
     );
     if (entered != null) {

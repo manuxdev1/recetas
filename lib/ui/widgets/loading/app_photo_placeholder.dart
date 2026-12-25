@@ -107,7 +107,8 @@ class AppPhotoFrame extends HookWidget {
       child: Container(
         width: width,
         height: height,
-        decoration: showBorder
+        // Por delante: detrás, la foto cuadrada tapa el borde en las esquinas.
+        foregroundDecoration: showBorder
             ? BoxDecoration(
                 borderRadius: borderRadius,
                 border: Border.all(

@@ -1089,7 +1089,7 @@
   "restoreSwapStep": "Poniendo tus datos de vuelta…",
   "restoreDone": "Tus datos ya están en este teléfono",
   "restoreErrorInvalid": "Ese archivo no es una copia de Recetas o está dañado. No se cambió nada en este teléfono.",
-  "restoreErrorRecipe": "Este archivo es una receta, no una copia de seguridad. Ábrela desde la pestaña Recetas, en «Abrir receta».",
+  "restoreErrorRecipe": "Este archivo es una receta, no una copia de seguridad. Ábrela desde la pestaña Recetas, en «Traer receta».",
   "restoreErrorNewer": "Esa copia se hizo con una versión más nueva de la app. Actualiza la app y prueba otra vez. No se cambió nada en este teléfono.",
   "restoreErrorFailed": "No se pudo recuperar la copia. Lo que tienes en este teléfono sigue igual. Si el archivo está en la nube, descárgalo primero.",
   "settingsClearSampleTitle": "Empezar limpio (borrar ejemplos)",
@@ -2509,7 +2509,7 @@
   "bakeSelectRecordBatchCta": "Ya lo hice sin temporizador",
   "shareRecipeCta": "Compartir receta",
   "shareRecipeFailed": "No se pudo preparar la receta para compartir. Prueba otra vez.",
-  "recipesOpenCta": "Abrir receta",
+  "recipesOpenCta": "Traer receta",
   "openRecipeErrorInvalid": "Ese archivo no es una receta de esta app o está dañado. No se cambió nada.",
   "openRecipeErrorBackup": "Ese archivo es una copia de seguridad, no una receta. Para usarlo ve a Ajustes, «Recuperar una copia».",
   "openRecipeErrorNewer": "Esa receta se hizo con una versión más nueva de la app. Actualiza la app y prueba otra vez.",
@@ -2657,5 +2657,53 @@
       "supplies": { "type": "String" }
     }
   },
-  "verDetailNoSalePriceNote": "Todavía no tiene precio de venta."
+  "verDetailNoSalePriceNote": "Todavía no tiene precio de venta.",
+  "recipeSourceTitle": "¿De dónde viene la receta?",
+  "recipeSourceWeb": "De una página o un texto",
+  "recipeSourceWebHint": "Pega el enlace, o la receta que te mandaron escrita.",
+  "recipeSourceFile": "De un archivo",
+  "recipeSourceFileHint": "El que te mandaron con «Compartir receta».",
+  "recipePasteTitle": "Pegar receta",
+  "recipePasteLabel": "Enlace o texto de la receta",
+  "recipePasteHint": "Pega aquí el enlace de la página, o la receta completa con sus ingredientes.",
+  "recipePasteButton": "Pegar lo copiado",
+  "recipePasteEmptyClipboard": "No hay ningún texto copiado.",
+  "recipePasteNote": "Para leer un enlace hace falta internet. Después revisas todo antes de guardar.",
+  "recipePasteCta": "Leer receta",
+  "recipePasteReading": "Leyendo…",
+  "recipePasteDone": "Lista",
+  "recipePasteErrorLead": "No se pudo leer. ",
+  "recipePasteErrorOffline": "No se llegó a la página. Revisa que tengas internet y que el enlace esté completo.",
+  "recipePasteErrorTimeout": "La página tardó demasiado. Prueba otra vez, o copia el texto de la receta y pégalo aquí.",
+  "recipePasteErrorNotFound": "Esa página ya no existe. Revisa el enlace.",
+  "recipePasteErrorSite": "Esa página no deja leer la receta. Ábrela, copia el texto y pégalo aquí.",
+  "recipePasteErrorNotAPage": "Ese enlace no lleva a una página, sino a una foto, un video o un documento.",
+  "recipePasteErrorNoRecipe": "No encontré una receta en esa página. Ábrela, copia los ingredientes y la preparación, y pégalos aquí.",
+  "recipePasteErrorNoText": "No encontré los ingredientes. Pon cada uno en un renglón, por ejemplo «250 g de harina».",
+  "recipePasteErrorFailed": "Algo salió mal. Prueba otra vez.",
+  "importYieldUnsure": "La receta dice «{text}». Pon cuántas unidades salen de verdad: con eso se calcula el costo de cada una.",
+  "@importYieldUnsure": {
+    "placeholders": {
+      "text": { "type": "String" }
+    }
+  },
+  "recipeNotesTitle": "Cómo se hace",
+  "recipeNotesHint": "Escribe los pasos, uno en cada renglón.",
+  "recipeNotesShow": "Ver cómo se hace",
+  "recipeNotesHide": "Ocultar cómo se hace",
+  "recipeSourceLink": "Sacada de {url}",
+  "@recipeSourceLink": {
+    "placeholders": {
+      "url": { "type": "String" }
+    }
+  },
+  "recipeSourceLinkHint": "Toca para copiar el enlace",
+  "recipeSourceLinkCopied": "Enlace copiado",
+  "shoppingListUnpricedNote": "{count, plural, =1{Falta el precio de 1: vas a gastar más.} other{Falta el precio de {count}: vas a gastar más.}}",
+  "@shoppingListUnpricedNote": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "purchaseEnterPaidCta": "Pon cuánto pagaste"
 }

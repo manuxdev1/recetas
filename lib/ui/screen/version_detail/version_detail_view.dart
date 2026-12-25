@@ -475,6 +475,14 @@ class _RecipeTabBody extends StatelessWidget {
           ),
           verticalSpaceS,
         ],
+        if (stats.summary.preparationNotes != null ||
+            stats.summary.sourceUrl != null) ...[
+          verticalSpaceS,
+          RecipeNotesCard(
+            notes: stats.summary.preparationNotes,
+            sourceUrl: stats.summary.sourceUrl,
+          ),
+        ],
       ],
     );
   }

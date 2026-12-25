@@ -325,6 +325,11 @@ class VersionEditorView extends StackedView<VersionEditorViewModel> {
                               temperatureNote: l10n.verEditStageDefaultTemp,
                             ),
                           ),
+                          verticalSpaceL,
+                          _NotesField(
+                            initialValue: viewModel.preparationNotes,
+                            onChanged: viewModel.setPreparationNotes,
+                          ),
                         ],
                       ),
                     ),
@@ -440,6 +445,33 @@ class _VersionTitleField extends HookWidget {
       controller: controller,
       label: l10n.verEditTitleLabel,
       hint: l10n.verEditTitleHint,
+      onChanged: onChanged,
+    );
+  }
+}
+
+class _NotesField extends HookWidget {
+  const _NotesField({required this.initialValue, required this.onChanged});
+
+  final String initialValue;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final controller = useTextEditingController(text: initialValue);
+    useEffect(() {
+      if (controller.text != initialValue) controller.text = initialValue;
+      return null;
+    }, [initialValue]);
+
+    return AppTextField(
+      controller: controller,
+      label: l10n.recipeNotesTitle,
+      hint: l10n.recipeNotesHint,
+      minLines: 4,
+      maxLines: 12,
+      maxLength: PreparationNotes.maxLength,
       onChanged: onChanged,
     );
   }

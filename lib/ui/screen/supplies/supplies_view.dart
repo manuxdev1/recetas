@@ -404,53 +404,57 @@ class _SupplyListRow extends StatelessWidget {
                 ),
               ),
               horizontalSpaceS,
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  RichText(
-                    text: TextSpan(
-                      style: AppTextStyles.style(
-                        size: 16,
-                        weight: FontWeight.w800,
-                        color: colors.onSurface,
-                        tabular: true,
-                      ),
-                      children: [
-                        TextSpan(
-                          text: MoneyFormat.groupInt(
-                            supply.lastPriceCup,
-                            locale: locale,
-                          ),
+              // Sin precio no hay nada que comparar.
+              if (supply.lastPriceCup <= 0)
+                Text(l10n.prodEditNoPrice, style: context.text.help)
+              else
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    RichText(
+                      text: TextSpan(
+                        style: AppTextStyles.style(
+                          size: 16,
+                          weight: FontWeight.w800,
+                          color: colors.onSurface,
+                          tabular: true,
                         ),
-                        TextSpan(
-                          text: ' /${supply.buyUnit}',
+                        children: [
+                          TextSpan(
+                            text: MoneyFormat.groupInt(
+                              supply.lastPriceCup,
+                              locale: locale,
+                            ),
+                          ),
+                          TextSpan(
+                            text: ' /${supply.buyUnit}',
+                            style: AppTextStyles.style(
+                              size: 12,
+                              weight: FontWeight.w700,
+                              color: colors.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AppIcon(deltaIcon, size: 16, color: deltaColor),
+                        horizontalSpace(2),
+                        Text(
+                          deltaText,
                           style: AppTextStyles.style(
                             size: 12,
-                            weight: FontWeight.w700,
-                            color: colors.onSurfaceVariant,
+                            weight: FontWeight.w800,
+                            color: deltaColor,
+                            tabular: true,
                           ),
                         ),
                       ],
                     ),
-                  ),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      AppIcon(deltaIcon, size: 16, color: deltaColor),
-                      horizontalSpace(2),
-                      Text(
-                        deltaText,
-                        style: AppTextStyles.style(
-                          size: 12,
-                          weight: FontWeight.w800,
-                          color: deltaColor,
-                          tabular: true,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
+                  ],
+                ),
             ],
           ),
         ),

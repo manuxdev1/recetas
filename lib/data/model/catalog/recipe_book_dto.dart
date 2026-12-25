@@ -272,6 +272,8 @@ class RecipeVersionDraftDto {
     required this.expectedYield,
     required this.ingredients,
     required this.stages,
+    this.preparationNotes,
+    this.sourceUrl,
   });
 
   factory RecipeVersionDraftDto.fromDomain(RecipeVersionDraft draft) =>
@@ -293,6 +295,8 @@ class RecipeVersionDraftDto {
               ),
             )
             .toList(),
+        preparationNotes: PreparationNotes.clean(draft.preparationNotes),
+        sourceUrl: draft.sourceUrl,
       );
 
   final String? baseVersionId;
@@ -301,4 +305,6 @@ class RecipeVersionDraftDto {
   final int expectedYield;
   final List<DraftVersionIngredientDto> ingredients;
   final List<RecipeStageDto> stages;
+  final String? preparationNotes;
+  final String? sourceUrl;
 }

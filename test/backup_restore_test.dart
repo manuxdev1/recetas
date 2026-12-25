@@ -157,7 +157,7 @@ class _Phone {
 Matcher _throwsBackup(BackupError error) =>
     throwsA(isA<BackupException>().having((e) => e.error, 'error', error));
 
-Map<String, Object?> _manifest({int schema = 6, int format = 1}) => {
+Map<String, Object?> _manifest({int schema = 7, int format = 1}) => {
   'app': 'recetas',
   'formatVersion': format,
   'schemaVersion': schema,
@@ -292,7 +292,7 @@ void main() {
     // Copiada desde `.pre_sample`: la base viva ya se habría migrado al abrir.
     await phone.db.backupBeforeSample();
     await phone.prefs.setBool(OnboardingDt.sampleActiveKey, true);
-    expect(await phone.db.db.getVersion(), 6);
+    expect(await phone.db.db.getVersion(), 7);
 
     final zip = await phone.repo.createBackup();
     final manifest =
@@ -314,8 +314,38 @@ void main() {
     await phone.repo.checkBackup(zip);
     await phone.repo.restoreCheckedBackup();
     expect(await phone.productNames(), ['De antes']);
-    expect(await phone.db.db.getVersion(), 6);
+    expect(await phone.db.db.getVersion(), 7);
     await phone.db.db.rawQuery('SELECT stage_paused_at FROM batches');
+  });
+
+  test('una copia de la versión 6 se recupera sin perder recetas', () async {
+    final phone = await _Phone.create(root, 'tel');
+    await SampleDataSeeder.seed(phone.db);
+    for (final column in ['preparation_notes', 'source_url']) {
+      await phone.db.db.execute(
+        'ALTER TABLE recipe_versions DROP COLUMN $column',
+      );
+    }
+    await phone.db.db.setVersion(6);
+    final before = await phone.dump();
+    await phone.db.close();
+    final zip = await _writeZip(root, {
+      'manifest.json': _json(_manifest(schema: 6)),
+      'recetas.db': await File(phone.dbPath).readAsBytes(),
+    });
+
+    final fresh = await _Phone.create(root, 'nuevo');
+    await fresh.repo.checkBackup(zip);
+    await fresh.repo.restoreCheckedBackup();
+    expect(await fresh.db.db.getVersion(), 7);
+    final after = await fresh.dump();
+    expect(after['recipe_versions'], [
+      for (final row in before['recipe_versions']!)
+        {...row, 'preparation_notes': null, 'source_url': null},
+    ]);
+    after.remove('recipe_versions');
+    before.remove('recipe_versions');
+    expect(after, before);
   });
 
   group('rechaza sin tocar lo que hay', () {
@@ -390,7 +420,7 @@ void main() {
         utf8.encode('esto no es sqlite'),
         <int>[],
         await sqliteBytes(version: 0),
-        await sqliteBytes(version: 6),
+        await sqliteBytes(version: 7),
       ]) {
         await expectRejected(
           await _writeZip(root, {
@@ -408,7 +438,7 @@ void main() {
 
     test('hecha con una versión más nueva de la app', () async {
       final db = await validDbBytes('Ajeno');
-      for (final manifest in [_manifest(schema: 7), _manifest(format: 2)]) {
+      for (final manifest in [_manifest(schema: 8), _manifest(format: 2)]) {
         await expectRejected(
           await _writeZip(root, {
             'manifest.json': _json(manifest),
@@ -422,7 +452,7 @@ void main() {
         await _writeZip(root, {
           'manifest.json': _json(_manifest()),
           'recetas.db': await sqliteBytes(
-            version: 7,
+            version: 8,
             statements: ['CREATE TABLE products (id TEXT)'],
           ),
         }),

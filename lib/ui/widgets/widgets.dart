@@ -30,6 +30,7 @@ export 'package:recetas/ui/widgets/package_offer_fields.dart';
 export 'package:recetas/ui/widgets/package_price_sheet.dart';
 export 'package:recetas/ui/widgets/photo_source_sheet.dart';
 export 'package:recetas/ui/widgets/product_photo_tile.dart';
+export 'package:recetas/ui/widgets/recipe_notes_card.dart';
 export 'package:recetas/ui/widgets/section_label.dart';
 export 'package:recetas/ui/widgets/signed_money.dart';
 export 'package:recetas/ui/widgets/sticky_bottom_bar.dart';

@@ -191,7 +191,10 @@ class _Body extends StatelessWidget {
           label: l10n.verEditYieldTitle,
           hint: viewModel.recipe.expectedYield == null
               ? l10n.importYieldMissing
-              : l10n.verEditYieldHint,
+              : switch (viewModel.recipe.unsureYieldText) {
+                  final text? => l10n.importYieldUnsure(text),
+                  null => l10n.verEditYieldHint,
+                },
           value: viewModel.expectedYield,
           max: 9999,
           onChanged: viewModel.setExpectedYield,
@@ -249,6 +252,15 @@ class _Body extends StatelessWidget {
                 Text('${stage.minutes} min', style: context.text.heading),
               ],
             ),
+          ),
+        ],
+        if (viewModel.recipe.preparationNotes != null ||
+            viewModel.recipe.sourceUrl != null) ...[
+          verticalSpaceL,
+          RecipeNotesCard(
+            notes: viewModel.recipe.preparationNotes,
+            sourceUrl: viewModel.recipe.sourceUrl,
+            collapsible: true,
           ),
         ],
       ],
