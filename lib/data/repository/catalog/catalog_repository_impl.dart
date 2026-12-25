@@ -74,6 +74,29 @@ class CatalogRepositoryImpl implements CatalogRepository {
       _datasource.fetchLastPurchaseQuantity(supplyId);
 
   @override
+  Future<List<String>> getPurchasePlaces() => _datasource.fetchPurchasePlaces();
+
+  @override
+  Future<Map<String, PlacePrice>> getCheapestPlaces() async {
+    final purchases = await _datasource.fetchPurchasesWithPlace();
+    if (purchases.isEmpty) return const {};
+    final supplies = await _datasource.fetchAllSupplies();
+    final conversions = await getConversionsBySupplyIds([...purchases.keys]);
+    final now = DateTime.now();
+    return {
+      for (final supply in supplies)
+        supply.id: ?PlaceComparison.of(
+          purchases: (purchases[supply.id] ?? const []).map(
+            (dto) => dto.toDomain(),
+          ),
+          buyUnit: supply.buyUnit,
+          conversions: conversions[supply.id] ?? const {},
+          now: now,
+        ).cheapest,
+    };
+  }
+
+  @override
   Future<SupplyRecipeImpact?> getRecipeImpactForSupply({
     required String supplyId,
     required int newUnitPriceCup,

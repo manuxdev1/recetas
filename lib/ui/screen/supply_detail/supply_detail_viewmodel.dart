@@ -20,6 +20,21 @@ class SupplyDetailViewModel extends BaseViewModel with NavigatorMixin {
   bool _loadFailed = false;
 
   SupplyDetail? get detail => _detail;
+
+  /// Lo último que costó en cada sitio donde lo compró.
+  PlaceComparison? get placeComparison {
+    final detail = _detail;
+    if (detail == null) return null;
+    return PlaceComparison.of(
+      purchases: detail.purchases,
+      buyUnit: detail.supply.buyUnit,
+      conversions: {
+        for (final c in detail.conversions) c.recipeUnit: c.unitsPerBuyUnit,
+      },
+      now: DateTime.now(),
+    );
+  }
+
   @override
   bool get hasError => _loadFailed;
 

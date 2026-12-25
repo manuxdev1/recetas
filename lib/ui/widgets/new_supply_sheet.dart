@@ -35,11 +35,13 @@ class NewSupplyInput {
 
 /// Hoja modal compartida para crear rápidamente un insumo nuevo desde S53 o S50.
 /// Con [forRecipe] llega con esos datos, el precio es opcional y pregunta si hay
-/// que comprarlo.
+/// que comprarlo. Con [initialPackage] llega con la unidad y el precio de esa
+/// oferta.
 Future<NewSupplyInput?> showNewSupplySheet(
   BuildContext context, {
   num? usdRate,
   ({String name, String buyUnit})? forRecipe,
+  PackageOffer? initialPackage,
 }) {
   final animations = context.animations;
   return showModalBottomSheet<NewSupplyInput>(
@@ -52,16 +54,24 @@ Future<NewSupplyInput?> showNewSupplySheet(
       duration: animations.sheetIn,
       reverseDuration: animations.sheetOut,
     ),
-    builder: (sheetCtx) =>
-        _NewSupplySheetBody(usdRate: usdRate, forRecipe: forRecipe),
+    builder: (sheetCtx) => _NewSupplySheetBody(
+      usdRate: usdRate,
+      forRecipe: forRecipe,
+      initialPackage: initialPackage,
+    ),
   );
 }
 
 class _NewSupplySheetBody extends HookWidget {
-  const _NewSupplySheetBody({this.usdRate, this.forRecipe});
+  const _NewSupplySheetBody({
+    this.usdRate,
+    this.forRecipe,
+    this.initialPackage,
+  });
 
   final num? usdRate;
   final ({String name, String buyUnit})? forRecipe;
+  final PackageOffer? initialPackage;
 
   static const List<String> _units = UnitConverter.buyUnits;
 
@@ -74,10 +84,15 @@ class _NewSupplySheetBody extends HookWidget {
     final recipe = forRecipe;
     final nameController = useTextEditingController(text: recipe?.name);
     final nameText = useValueListenable(nameController).text.trim();
-    final selectedUnit = useState(recipe?.buyUnit ?? 'lb');
-    final initialPrice = useState(recipe == null ? 500 : 0);
+    final selectedUnit = useState(
+      recipe?.buyUnit ?? initialPackage?.storageUnit ?? 'lb',
+    );
+    final initialPrice = useState(
+      initialPackage?.roundedPricePer(initialPackage!.storageUnit) ??
+          (recipe == null ? 500 : 0),
+    );
     final toBuy = useState(recipe != null);
-    final package = useState<PackageOffer?>(null);
+    final package = useState<PackageOffer?>(initialPackage);
 
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
     final bottomPad = MediaQuery.paddingOf(context).bottom;

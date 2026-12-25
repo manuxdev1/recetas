@@ -1682,5 +1682,52 @@
       "unit": { "type": "String" },
       "price": { "type": "String" }
     }
+  },
+  "purchasePlaceLabel": "Where did you buy it?",
+  "purchasePlaceHint": "A person, a shop, a market",
+  "purchasePlaceHelp": "Optional · so you know where it is cheaper.",
+  "purchasePlaceLine": "Where: {place}",
+  "@purchasePlaceLine": {
+    "placeholders": {
+      "place": { "type": "String" }
+    }
+  },
+  "purchaseAge": "{days, plural, =0{today} =1{yesterday} other{{days} days ago}}",
+  "@purchaseAge": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "placePricesTitle": "Where you got the best price",
+  "placePriceCheapest": "Cheapest",
+  "placePriceSaving": "{amount} less than the most expensive",
+  "@placePriceSaving": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "placePriceMostExpensive": "The most expensive",
+  "placePriceOld": "Old price",
+  "placePriceOldNote": "Prices from more than {days} days ago are not compared: they may have changed.",
+  "@placePriceOldNote": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "placePriceTie": "They all cost about the same now.",
+  "shoppingListCheapest": "Cheaper at {place}, {age}",
+  "@shoppingListCheapest": {
+    "placeholders": {
+      "place": { "type": "String" },
+      "age": { "type": "String" }
+    }
+  },
+  "offerCompareRecordCta": "Record this purchase",
+  "offerCompareAskQuantity": "{supply} is bought by {unit}. How much is it all together?",
+  "@offerCompareAskQuantity": {
+    "placeholders": {
+      "supply": { "type": "String" },
+      "unit": { "type": "String" }
+    }
   }
 }

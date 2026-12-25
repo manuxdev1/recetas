@@ -88,6 +88,7 @@ class SupplyPurchaseDraftDto {
     required this.unit,
     required this.totalPaidCup,
     required this.unitPriceCup,
+    this.place,
   });
 
   factory SupplyPurchaseDraftDto.fromDomain(SupplyPurchaseDraft draft) {
@@ -97,6 +98,7 @@ class SupplyPurchaseDraftDto {
       unit: draft.unit,
       totalPaidCup: draft.totalPaidCup,
       unitPriceCup: draft.unitPriceCup,
+      place: draft.place,
     );
   }
 
@@ -105,6 +107,7 @@ class SupplyPurchaseDraftDto {
   final String unit;
   final int totalPaidCup;
   final int unitPriceCup;
+  final String? place;
 }
 
 /// DTO de compra registrada con respaldo del estado anterior del insumo.

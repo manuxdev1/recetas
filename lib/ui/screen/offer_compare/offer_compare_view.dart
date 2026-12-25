@@ -63,9 +63,20 @@ class OfferCompareView extends StackedView<OfferCompareViewModel> {
             ),
             // Fijo abajo para ver el resultado mientras se llenan las ofertas.
             StickyBottomBar(
-              child: _ComparisonResult(
-                comparison: comparison,
-                areComparable: viewModel.areComparable,
+              // Con letra grande no debe tapar las ofertas: se desliza por
+              // dentro y deja a la vista el final, donde está el botón.
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.sizeOf(context).height * 0.45,
+                ),
+                child: SingleChildScrollView(
+                  reverse: true,
+                  child: _ComparisonResult(
+                    comparison: comparison,
+                    areComparable: viewModel.areComparable,
+                    onRecord: () => _record(context, viewModel),
+                  ),
+                ),
               ),
             ),
           ],
@@ -74,9 +85,96 @@ class OfferCompareView extends StackedView<OfferCompareViewModel> {
     );
   }
 
+  /// Lleva la ganadora a «Compré» para el insumo que elija. Si no se sabe pasar
+  /// la medida, se pregunta en vez de adivinar.
+  Future<void> _record(
+    BuildContext context,
+    OfferCompareViewModel viewModel,
+  ) async {
+    final offer = viewModel.winningOffer;
+    if (offer == null) return;
+    final supplies = await viewModel.loadSupplies();
+    if (!context.mounted) return;
+    final choice = await showAppSheet<({Supply? supply})>(
+      context,
+      (_) => _SupplyChoiceSheet(supplies: supplies),
+    );
+    if (choice == null || !context.mounted) return;
+
+    var supply = choice.supply;
+    if (supply == null) {
+      final created = await showNewSupplySheet(context, initialPackage: offer);
+      if (created == null) return;
+      supply = await viewModel.createSupply(
+        name: created.name,
+        buyUnit: created.buyUnit,
+        initialPriceCup: created.initialPriceCup,
+      );
+    }
+
+    var quantity = await viewModel.quantityFor(supply, offer);
+    if (quantity == null) {
+      if (!context.mounted) return;
+      quantity = await showDecimalKeypadSheet(
+        context,
+        initialValue: 0,
+        title: context.l10n.offerCompareAskQuantity(
+          supply.name,
+          supply.buyUnit,
+        ),
+        suffix: supply.buyUnit,
+      );
+      if (quantity == null || quantity <= 0) return;
+    }
+    viewModel.openPurchase(
+      supply: supply,
+      quantity: quantity,
+      totalCup: offer.totalCup,
+    );
+  }
+
   @override
   OfferCompareViewModel viewModelBuilder(BuildContext context) =>
       getIt<OfferCompareViewModel>();
+}
+
+/// Pregunta para qué insumo es la oferta. Devuelve un registro sin insumo si es
+/// uno nuevo.
+class _SupplyChoiceSheet extends StatelessWidget {
+  const _SupplyChoiceSheet({required this.supplies});
+
+  final List<Supply> supplies;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.purchaseWhatLabel, style: context.text.title),
+        verticalSpaceM,
+        Wrap(
+          spacing: AppSpacing.s8,
+          runSpacing: AppSpacing.s8,
+          children: [
+            for (final supply in supplies)
+              AppChip(
+                label: supply.name,
+                selected: false,
+                onTap: () => Navigator.of(context).pop((supply: supply)),
+              ),
+          ],
+        ),
+        verticalSpaceM,
+        AppDashedButton(
+          label: l10n.suppliesAddNew,
+          icon: Symbols.add_rounded,
+          onTap: () => Navigator.of(context).pop((supply: null)),
+        ),
+      ],
+    );
+  }
 }
 
 class _OfferCard extends StatelessWidget {
@@ -248,10 +346,12 @@ class _ComparisonResult extends StatelessWidget {
   const _ComparisonResult({
     required this.comparison,
     required this.areComparable,
+    required this.onRecord,
   });
 
   final OfferComparison? comparison;
   final bool areComparable;
+  final VoidCallback onRecord;
 
   @override
   Widget build(BuildContext context) {
@@ -308,7 +408,16 @@ class _ComparisonResult extends StatelessWidget {
             title,
             style: result == null ? context.text.body : context.text.title,
           ),
-          if (detail != null) Text(detail, style: context.text.body),
+          if (detail != null) ...[
+            Text(detail, style: context.text.body),
+            verticalSpaceM,
+            AppButton.primary(
+              label: l10n.offerCompareRecordCta,
+              icon: Symbols.shopping_basket_rounded,
+              expanded: true,
+              onPressed: onRecord,
+            ),
+          ],
         ],
       ),
     );

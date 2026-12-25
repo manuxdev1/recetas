@@ -23,6 +23,12 @@ abstract class CatalogDt {
 
   Future<double?> fetchLastPurchaseQuantity(String supplyId);
 
+  /// Sitios donde compró, primero el más reciente.
+  Future<List<String>> fetchPurchasePlaces();
+
+  /// Compras con sitio anotado, por insumo.
+  Future<Map<String, List<SupplyPurchaseRecordDto>>> fetchPurchasesWithPlace();
+
   Future<SupplyRecipeImpactDto?> fetchRecipeImpactForSupply({
     required String supplyId,
     required int newUnitPriceCup,

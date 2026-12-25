@@ -12,7 +12,7 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
       _customPath = databasePath;
 
   static const String _dbName = 'recetas.db';
-  static const int _dbVersion = 10;
+  static const int _dbVersion = 11;
   static const String _backupSuffix = '.pre_sample';
 
   /// Archivos que acompañan a la base y se mueven con ella al reemplazarla.
@@ -99,6 +99,9 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
     }
     if (oldVersion < 10) {
       await _createV10Changes(database);
+    }
+    if (oldVersion < 11) {
+      await _createV11Changes(database);
     }
   }
 
@@ -331,6 +334,18 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
     await _createV8Changes(database);
     await _createV9Changes(database);
     await _createV10Changes(database);
+    await _createV11Changes(database);
+  }
+
+  /// Incorpora dónde se hizo cada compra. `NULL` es «sin anotar». No tiene que
+  /// ver con `selling_points`, que es donde se vende.
+  Future<void> _createV11Changes(Database database) async {
+    final cols = await database.rawQuery('PRAGMA table_info(supply_purchases)');
+    if (!cols.any((c) => c['name'] == 'purchase_place')) {
+      await database.execute(
+        'ALTER TABLE supply_purchases ADD COLUMN purchase_place TEXT',
+      );
+    }
   }
 
   /// Incorpora los minutos de trabajo de cada receta y de cada tanda. `NULL` es

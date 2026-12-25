@@ -40,6 +40,7 @@ class SupplyPurchaseRecordDto {
     required this.totalPaidCup,
     required this.unitPriceCup,
     required this.purchasedAtMs,
+    this.place,
   });
 
   factory SupplyPurchaseRecordDto.fromMap(Map<String, Object?> map) {
@@ -50,6 +51,7 @@ class SupplyPurchaseRecordDto {
       totalPaidCup: (map['total_paid_cup']! as num).toInt(),
       unitPriceCup: (map['unit_price_cup']! as num).toInt(),
       purchasedAtMs: (map['purchased_at']! as num).toInt(),
+      place: map['purchase_place'] as String?,
     );
   }
 
@@ -59,6 +61,7 @@ class SupplyPurchaseRecordDto {
   final int totalPaidCup;
   final int unitPriceCup;
   final int purchasedAtMs;
+  final String? place;
 
   SupplyPurchaseRecord toDomain() {
     return SupplyPurchaseRecord(
@@ -68,6 +71,7 @@ class SupplyPurchaseRecordDto {
       totalPaidCup: totalPaidCup,
       unitPriceCup: unitPriceCup,
       purchasedAt: DateTime.fromMillisecondsSinceEpoch(purchasedAtMs),
+      place: place,
     );
   }
 }

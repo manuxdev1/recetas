@@ -402,6 +402,34 @@ class CatalogImplDt implements CatalogDt {
   }
 
   @override
+  Future<List<String>> fetchPurchasePlaces() async {
+    final rows = await _database.db.rawQuery('''
+      SELECT purchase_place
+      FROM supply_purchases
+      WHERE purchase_place IS NOT NULL
+      GROUP BY purchase_place
+      ORDER BY MAX(purchased_at) DESC
+    ''');
+    return [for (final row in rows) row['purchase_place']! as String];
+  }
+
+  @override
+  Future<Map<String, List<SupplyPurchaseRecordDto>>>
+  fetchPurchasesWithPlace() async {
+    final rows = await _database.db.query(
+      'supply_purchases',
+      where: 'purchase_place IS NOT NULL',
+    );
+    final bySupply = <String, List<SupplyPurchaseRecordDto>>{};
+    for (final row in rows) {
+      bySupply
+          .putIfAbsent(row['supply_id']! as String, () => [])
+          .add(SupplyPurchaseRecordDto.fromMap(row));
+    }
+    return bySupply;
+  }
+
+  @override
   Future<SupplyRecipeImpactDto?> fetchRecipeImpactForSupply({
     required String supplyId,
     required int newUnitPriceCup,
@@ -561,6 +589,17 @@ class CatalogImplDt implements CatalogDt {
           ? (draft.totalPaidCup / addedInBuyUnit).round()
           : draft.unitPriceCup;
 
+      // El mismo sitio se guarda siempre igual, como se escribió primero.
+      final placeRows = await txn.query(
+        'supply_purchases',
+        columns: ['purchase_place'],
+        where: 'purchase_place IS NOT NULL',
+        orderBy: 'purchased_at ASC',
+      );
+      final place = purchasePlaceName(draft.place, [
+        for (final row in placeRows) row['purchase_place']! as String,
+      ]);
+
       await txn.insert('supply_purchases', {
         'id': purchaseId,
         'supply_id': draft.supplyId,
@@ -569,6 +608,7 @@ class CatalogImplDt implements CatalogDt {
         'total_paid_cup': draft.totalPaidCup,
         'unit_price_cup': effectiveUnitPrice,
         'purchased_at': nowMs,
+        'purchase_place': place,
       });
 
       await txn.update(

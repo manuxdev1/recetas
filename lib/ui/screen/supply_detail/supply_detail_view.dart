@@ -32,6 +32,7 @@ class SupplyDetailView extends StackedView<SupplyDetailViewModel> {
     final tokens = context.tokens;
     final locale = context.localeCode;
     final detail = viewModel.detail;
+    final comparison = viewModel.placeComparison;
 
     final String? subtitle;
     if (detail == null) {
@@ -113,6 +114,16 @@ class SupplyDetailView extends StackedView<SupplyDetailViewModel> {
                             SectionLabel(l10n.supplyDetailPriceHistory),
                             verticalSpaceS,
                             _PriceHistoryChartCard(detail: detail),
+                            if (comparison != null &&
+                                comparison.canCompare) ...[
+                              verticalSpaceL,
+                              SectionLabel(l10n.placePricesTitle),
+                              verticalSpaceS,
+                              _PlacePricesCard(
+                                comparison: comparison,
+                                buyUnit: detail.supply.buyUnit,
+                              ),
+                            ],
                             verticalSpaceL,
                             SectionLabel(
                               detail.usedInRecipes.isEmpty
@@ -961,7 +972,8 @@ class _PriceHistoryChartCard extends HookWidget {
             curve: animations.standardCurve,
             builder: (context, t, _) {
               return SizedBox(
-                height: 128,
+                // Barras fijas más dos renglones que crecen con la letra.
+                height: 96 + MediaQuery.textScalerOf(context).scale(32),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
@@ -1147,6 +1159,137 @@ class _RecipeUsageRow extends StatelessWidget {
   }
 }
 
+/// Último precio en cada sitio donde compró, con lo que hace de cada uno.
+class _PlacePricesCard extends StatelessWidget {
+  const _PlacePricesCard({required this.comparison, required this.buyUnit});
+
+  final PlaceComparison comparison;
+  final String buyUnit;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final places = comparison.places;
+    final current = places.where((p) => p.isCurrent).length;
+    final hasCheapest = comparison.cheapest != null;
+
+    return AppCard(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (i, price) in places.indexed) ...[
+            if (i > 0) const AppDivider(height: 1),
+            _PlacePriceRow(
+              price: price,
+              buyUnit: buyUnit,
+              saving: comparison.savingOf(price),
+              isCheapest: hasCheapest && i == 0,
+              isMostExpensive: hasCheapest && i == current - 1,
+            ),
+          ],
+          if (current >= 2 && !hasCheapest)
+            _PlacePricesNote(l10n.placePriceTie),
+          if (current < places.length)
+            _PlacePricesNote(
+              l10n.placePriceOldNote(PlaceComparison.currentDays),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PlacePricesNote extends StatelessWidget {
+  const _PlacePricesNote(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(
+      AppSpacing.l16,
+      AppSpacing.xs4,
+      AppSpacing.l16,
+      AppSpacing.m12,
+    ),
+    child: Text(text, style: context.text.help),
+  );
+}
+
+class _PlacePriceRow extends StatelessWidget {
+  const _PlacePriceRow({
+    required this.price,
+    required this.buyUnit,
+    required this.saving,
+    required this.isCheapest,
+    required this.isMostExpensive,
+  });
+
+  final PlacePrice price;
+  final String buyUnit;
+  final double? saving;
+  final bool isCheapest;
+  final bool isMostExpensive;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final tokens = context.tokens;
+    final locale = context.localeCode;
+    String cup(double value) =>
+        '${QuantityFormat.unitPrice(value, locale: locale)} CUP';
+
+    final note = !price.isCurrent
+        ? l10n.placePriceOld
+        : isMostExpensive
+        ? l10n.placePriceMostExpensive
+        : saving == null
+        ? null
+        : l10n.placePriceSaving(cup(saving!));
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.l16,
+        vertical: AppSpacing.m12,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (isCheapest)
+            Container(
+              margin: const EdgeInsets.only(bottom: AppSpacing.xs4),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.m12,
+                vertical: AppSpacing.xs4,
+              ),
+              decoration: BoxDecoration(
+                color: tokens.successContainer,
+                borderRadius: AppRadius.pillBorder,
+                border: Border.all(
+                  color: context.colors.outline,
+                  width: tokens.borderWidth,
+                ),
+              ),
+              child: Text(
+                l10n.placePriceCheapest,
+                style: context.text.chipSmall.copyWith(
+                  color: tokens.onSuccessContainer,
+                ),
+              ),
+            ),
+          Text(price.place, style: context.text.heading),
+          Text(
+            '${l10n.supplyDetailUnitPriceLine(cup(price.unitPriceCup), buyUnit)} · ${l10n.purchaseAge(price.daysAgo)}',
+            style: context.text.body,
+          ),
+          if (note != null) Text(note, style: context.text.help),
+        ],
+      ),
+    );
+  }
+}
+
 class _PurchaseHistoryRow extends StatelessWidget {
   const _PurchaseHistoryRow({required this.record, required this.buyUnit});
 
@@ -1182,6 +1325,8 @@ class _PurchaseHistoryRow extends StatelessWidget {
                   '${_shortDate(record.purchasedAt, locale)} · ${l10n.supplyDetailUnitPriceLine(MoneyFormat.cup(record.unitPriceCup, locale: locale), buyUnit)}',
                   style: context.text.help,
                 ),
+                if (record.place case final place?)
+                  Text(l10n.purchasePlaceLine(place), style: context.text.help),
               ],
             ),
           ),

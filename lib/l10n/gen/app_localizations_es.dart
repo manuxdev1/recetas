@@ -5382,4 +5382,69 @@ class AppLocalizationsEs extends AppLocalizations {
   String workTimeCalcNote(String unit, String price) {
     return 'Son $unit más en cada unidad. Para cubrir también tu hora, véndela al menos a $price.';
   }
+
+  @override
+  String get purchasePlaceLabel => '¿Dónde lo compraste?';
+
+  @override
+  String get purchasePlaceHint => 'Una persona, una tienda, un mercado';
+
+  @override
+  String get purchasePlaceHelp =>
+      'Opcional · así sabrás dónde te sale más barato.';
+
+  @override
+  String purchasePlaceLine(String place) {
+    return 'Dónde: $place';
+  }
+
+  @override
+  String purchaseAge(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'hace $days días',
+      one: 'ayer',
+      zero: 'hoy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get placePricesTitle => 'Dónde te salió mejor';
+
+  @override
+  String get placePriceCheapest => 'Más barato';
+
+  @override
+  String placePriceSaving(String amount) {
+    return '$amount menos que el más caro';
+  }
+
+  @override
+  String get placePriceMostExpensive => 'El más caro';
+
+  @override
+  String get placePriceOld => 'Precio viejo';
+
+  @override
+  String placePriceOldNote(int days) {
+    return 'Los precios de hace más de $days días no se comparan: ya pueden ser otros.';
+  }
+
+  @override
+  String get placePriceTie => 'Ahora te sale casi igual en todos.';
+
+  @override
+  String shoppingListCheapest(String place, String age) {
+    return 'Más barato en $place, $age';
+  }
+
+  @override
+  String get offerCompareRecordCta => 'Anotar esta compra';
+
+  @override
+  String offerCompareAskQuantity(String supply, String unit) {
+    return '$supply se compra por $unit. ¿Cuánto es todo junto?';
+  }
 }

@@ -22,6 +22,13 @@ abstract class CatalogRepository {
 
   Future<double?> getLastPurchaseQuantity(String supplyId);
 
+  /// Sitios donde compró, primero el más reciente.
+  Future<List<String>> getPurchasePlaces();
+
+  /// Dónde está más barato hoy cada insumo (`supplyId → precio`), solo de los
+  /// que se puede decir. Ver [PlaceComparison].
+  Future<Map<String, PlacePrice>> getCheapestPlaces();
+
   Future<SupplyRecipeImpact?> getRecipeImpactForSupply({
     required String supplyId,
     required int newUnitPriceCup,

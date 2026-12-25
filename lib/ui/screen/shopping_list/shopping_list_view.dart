@@ -117,6 +117,9 @@ class ShoppingListView extends StackedView<ShoppingListViewModel> {
                         if (i > 0) verticalSpace(10),
                         _ShoppingRowCard(
                           item: viewModel.items[i],
+                          cheapest: viewModel.cheapestPlaceOf(
+                            viewModel.items[i].supplyId,
+                          ),
                           selected: viewModel.isSelected(
                             viewModel.items[i].supplyId,
                           ),
@@ -292,12 +295,14 @@ class ShoppingListView extends StackedView<ShoppingListViewModel> {
 class _ShoppingRowCard extends StatelessWidget {
   const _ShoppingRowCard({
     required this.item,
+    required this.cheapest,
     required this.selected,
     required this.locale,
     required this.onTap,
   });
 
   final ShoppingListItem item;
+  final PlacePrice? cheapest;
   final bool selected;
   final String locale;
   final VoidCallback onTap;
@@ -387,6 +392,18 @@ class _ShoppingRowCard extends StatelessWidget {
                         tabular: true,
                       ),
                     ),
+                    if (cheapest case final best?)
+                      Text(
+                        l10n.shoppingListCheapest(
+                          best.place,
+                          l10n.purchaseAge(best.daysAgo),
+                        ),
+                        style: AppTextStyles.style(
+                          size: 12,
+                          weight: FontWeight.w700,
+                          color: colors.onSurface,
+                        ),
+                      ),
                   ],
                 ),
               ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:recetas/core/core.dart';
 import 'package:recetas/di/di.dart';
@@ -17,6 +18,8 @@ class QuickPurchaseView extends StackedView<QuickPurchaseViewModel> {
     this.initialSupplyId,
     this.queuedSupplyIds,
     this.plannedQuantities,
+    this.initialQuantity,
+    this.initialTotalCup,
   });
 
   final String? initialSupplyId;
@@ -25,12 +28,19 @@ class QuickPurchaseView extends StackedView<QuickPurchaseViewModel> {
   /// Lo que falta comprar de cada insumo para «Voy a hornear».
   final Map<String, double>? plannedQuantities;
 
+  /// Compra que ya llega hecha del comparador de ofertas, en la unidad del
+  /// insumo. Van las dos o ninguna.
+  final double? initialQuantity;
+  final int? initialTotalCup;
+
   @override
   void onViewModelReady(QuickPurchaseViewModel viewModel) {
     viewModel.init(
       initialSupplyId: initialSupplyId,
       queuedSupplyIds: queuedSupplyIds,
       plannedQuantities: plannedQuantities,
+      initialQuantity: initialQuantity,
+      initialTotalCup: initialTotalCup,
     );
   }
 
@@ -48,6 +58,19 @@ class QuickPurchaseView extends StackedView<QuickPurchaseViewModel> {
 
     return Scaffold(
       backgroundColor: tokens.background,
+      // Aquí, y no en el cuerpo, para que «Deshacer» salga encima y no la tape.
+      bottomNavigationBar: supply == null
+          ? null
+          : StickyBottomBar(
+              child: GuideShowcase(
+                showcaseKey: GuideKeys.purchaseSave,
+                title: l10n.guidePurchaseSaveTitle,
+                description: l10n.guidePurchaseSaveBody,
+                isLast: true,
+                targetBorderRadius: AppRadius.pillBorder,
+                child: _mainButton(context, viewModel, supply),
+              ),
+            ),
       body: SafeArea(
         bottom: false,
         child: Column(
@@ -65,7 +88,7 @@ class QuickPurchaseView extends StackedView<QuickPurchaseViewModel> {
               backTooltip: l10n.actionClose,
               onBack: viewModel.close,
             ),
-            if (viewModel.isBusy && viewModel.supplies.isEmpty)
+            if (viewModel.busy('purchase_load') && viewModel.supplies.isEmpty)
               const Expanded(
                 child: AppDelayedLoader(
                   isLoading: true,
@@ -314,40 +337,30 @@ class QuickPurchaseView extends StackedView<QuickPurchaseViewModel> {
                           style: context.text.help,
                         ),
                       ),
+                      if (!viewModel.isSaved) ...[
+                        verticalSpaceM,
+                        _PlaceField(
+                          place: viewModel.place,
+                          recent: viewModel.recentPlaces,
+                          isSelected: viewModel.isSelectedPlace,
+                          onChanged: viewModel.setPlace,
+                        ),
+                      ] else if (viewModel.savedPlace case final place?) ...[
+                        verticalSpaceM,
+                        Text(
+                          l10n.purchasePlaceLine(place),
+                          style: context.text.heading,
+                        ),
+                      ],
                       verticalSpaceM,
                       _PurchaseResultHeroCard(
                         supply: supply,
                         unitPriceCup: viewModel.unitPriceCup,
                         deltaPct: viewModel.priceDeltaPct,
                         impact: viewModel.recipeImpact,
-                        showSavedStamp: viewModel.showSavedStamp,
+                        showSavedStamp: viewModel.isSaved,
                       ),
                     ],
-                  ),
-                ),
-              ),
-              StickyBottomBar(
-                child: GuideShowcase(
-                  showcaseKey: GuideKeys.purchaseSave,
-                  title: l10n.guidePurchaseSaveTitle,
-                  description: l10n.guidePurchaseSaveBody,
-                  isLast: true,
-                  targetBorderRadius: AppRadius.pillBorder,
-                  child: AppButton.primary(
-                    // Un insumo sin precio llega en 0: se pide en vez de dejar
-                    // el botón apagado sin decir por qué.
-                    label: viewModel.totalPaidCup > 0
-                        ? l10n.purchaseSaveCta
-                        : l10n.purchaseEnterPaidCta,
-                    icon: Symbols.shopping_basket_rounded,
-                    expanded: true,
-                    onPressed:
-                        viewModel.quantity <= 0 ||
-                            viewModel.busy('purchase_save')
-                        ? null
-                        : viewModel.totalPaidCup > 0
-                        ? () => _handleSave(context, viewModel)
-                        : () => _openPaidKeypad(context, viewModel, supply),
                   ),
                 ),
               ),
@@ -355,6 +368,40 @@ class QuickPurchaseView extends StackedView<QuickPurchaseViewModel> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _mainButton(
+    BuildContext context,
+    QuickPurchaseViewModel viewModel,
+    Supply supply,
+  ) {
+    final l10n = context.l10n;
+    if (viewModel.isDone) {
+      return AppButton.primary(
+        label: l10n.actionDone,
+        icon: Symbols.check_rounded,
+        expanded: true,
+        onPressed: viewModel.canClose ? viewModel.close : null,
+      );
+    }
+    // Un insumo sin precio llega en 0: se pide en vez de dejar el botón apagado
+    // sin decir por qué.
+    if (viewModel.totalPaidCup <= 0) {
+      return AppButton.primary(
+        label: l10n.purchaseEnterPaidCta,
+        icon: Symbols.shopping_basket_rounded,
+        expanded: true,
+        onPressed: () => _openPaidKeypad(context, viewModel, supply),
+      );
+    }
+    return AppButton.primary(
+      label: l10n.purchaseSaveCta,
+      icon: Symbols.shopping_basket_rounded,
+      expanded: true,
+      onPressed: viewModel.canSave
+          ? () => _handleSave(context, viewModel)
+          : null,
     );
   }
 
@@ -443,12 +490,19 @@ class QuickPurchaseView extends StackedView<QuickPurchaseViewModel> {
     BuildContext context,
     QuickPurchaseViewModel viewModel,
   ) async {
-    final recorded = await viewModel.savePurchase();
-    if (recorded == null || !context.mounted) return;
+    final errorText = context.l10n.orderActionError;
+    final messenger = ScaffoldMessenger.of(context);
+    final ({RecordedSupplyPurchase recorded, bool movedNext})? saved;
+    try {
+      saved = await viewModel.savePurchase();
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(errorText)));
+      return;
+    }
+    if (saved == null || !context.mounted) return;
+    final recorded = saved.recorded;
     final locale = context.localeCode;
-    final movedNext = await viewModel.advanceQueueOrStay();
-    if (!context.mounted) return;
-    if (movedNext) {
+    if (saved.movedNext) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
@@ -470,7 +524,13 @@ class QuickPurchaseView extends StackedView<QuickPurchaseViewModel> {
         recorded.updatedSupply.buyUnit,
       ),
       showSuccessBadge: true,
-      onUndo: viewModel.undoLastPurchase,
+      onUndo: () async {
+        try {
+          await viewModel.undoLastPurchase();
+        } catch (_) {
+          messenger.showSnackBar(SnackBar(content: Text(errorText)));
+        }
+      },
     );
   }
 
@@ -514,6 +574,69 @@ class _SupplyChoicePill extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Dónde lo compró: los últimos sitios a un toque, o escrito.
+class _PlaceField extends HookWidget {
+  const _PlaceField({
+    required this.place,
+    required this.recent,
+    required this.isSelected,
+    required this.onChanged,
+  });
+
+  static const int _maxRecent = 6;
+  static const int _maxLength = 40;
+
+  final String place;
+  final List<String> recent;
+  final bool Function(String name) isSelected;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final controller = useTextEditingController(text: place);
+
+    void choose(String next) {
+      controller.text = next;
+      onChanged(next);
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.purchasePlaceLabel, style: context.text.heading),
+        verticalSpaceS,
+        if (recent.isNotEmpty) ...[
+          Wrap(
+            spacing: AppSpacing.s8,
+            runSpacing: AppSpacing.s8,
+            children: [
+              for (final name in recent.take(_maxRecent))
+                AppChip(
+                  label: name,
+                  selected: isSelected(name),
+                  // Tocarlo otra vez lo quita.
+                  onTap: () => choose(isSelected(name) ? '' : name),
+                ),
+            ],
+          ),
+          verticalSpaceS,
+        ],
+        AppTextField(
+          controller: controller,
+          hint: l10n.purchasePlaceHint,
+          maxLength: _maxLength,
+          textInputAction: TextInputAction.done,
+          onChanged: onChanged,
+        ),
+        verticalSpaceXs,
+        // Fuera del campo: su ayuda se corta en un renglón.
+        Text(l10n.purchasePlaceHelp, style: context.text.help),
+      ],
     );
   }
 }

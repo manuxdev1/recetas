@@ -8557,6 +8557,96 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Son {unit} más en cada unidad. Para cubrir también tu hora, véndela al menos a {price}.'**
   String workTimeCalcNote(String unit, String price);
+
+  /// No description provided for @purchasePlaceLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Dónde lo compraste?'**
+  String get purchasePlaceLabel;
+
+  /// No description provided for @purchasePlaceHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Una persona, una tienda, un mercado'**
+  String get purchasePlaceHint;
+
+  /// No description provided for @purchasePlaceHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Opcional · así sabrás dónde te sale más barato.'**
+  String get purchasePlaceHelp;
+
+  /// No description provided for @purchasePlaceLine.
+  ///
+  /// In es, this message translates to:
+  /// **'Dónde: {place}'**
+  String purchasePlaceLine(String place);
+
+  /// No description provided for @purchaseAge.
+  ///
+  /// In es, this message translates to:
+  /// **'{days, plural, =0{hoy} =1{ayer} other{hace {days} días}}'**
+  String purchaseAge(int days);
+
+  /// No description provided for @placePricesTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Dónde te salió mejor'**
+  String get placePricesTitle;
+
+  /// No description provided for @placePriceCheapest.
+  ///
+  /// In es, this message translates to:
+  /// **'Más barato'**
+  String get placePriceCheapest;
+
+  /// No description provided for @placePriceSaving.
+  ///
+  /// In es, this message translates to:
+  /// **'{amount} menos que el más caro'**
+  String placePriceSaving(String amount);
+
+  /// No description provided for @placePriceMostExpensive.
+  ///
+  /// In es, this message translates to:
+  /// **'El más caro'**
+  String get placePriceMostExpensive;
+
+  /// No description provided for @placePriceOld.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio viejo'**
+  String get placePriceOld;
+
+  /// No description provided for @placePriceOldNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Los precios de hace más de {days} días no se comparan: ya pueden ser otros.'**
+  String placePriceOldNote(int days);
+
+  /// No description provided for @placePriceTie.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahora te sale casi igual en todos.'**
+  String get placePriceTie;
+
+  /// No description provided for @shoppingListCheapest.
+  ///
+  /// In es, this message translates to:
+  /// **'Más barato en {place}, {age}'**
+  String shoppingListCheapest(String place, String age);
+
+  /// No description provided for @offerCompareRecordCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Anotar esta compra'**
+  String get offerCompareRecordCta;
+
+  /// No description provided for @offerCompareAskQuantity.
+  ///
+  /// In es, this message translates to:
+  /// **'{supply} se compra por {unit}. ¿Cuánto es todo junto?'**
+  String offerCompareAskQuantity(String supply, String unit);
 }
 
 class _AppLocalizationsDelegate

@@ -108,8 +108,13 @@ class _Phone {
     'default_price_cup': 100,
   });
 
+  /// La base como era antes de la versión 11.
+  Future<void> dropPurchasePlace() =>
+      db.db.execute('ALTER TABLE supply_purchases DROP COLUMN purchase_place');
+
   /// La base como era antes de la versión 10.
   Future<void> dropWorkTime() async {
+    await dropPurchasePlace();
     for (final table in ['recipe_versions', 'batches']) {
       await db.db.execute('ALTER TABLE $table DROP COLUMN work_minutes');
     }
@@ -174,11 +179,23 @@ class _Phone {
   }
 }
 
+/// Lo que queda de una copia anterior a la versión 11: igual, sin el sitio de
+/// cada compra.
+Map<String, List<Map<String, Object?>>> _withoutPurchasePlace(
+  Map<String, List<Map<String, Object?>>> dump,
+) => {
+  ...dump,
+  'supply_purchases': [
+    for (final row in dump['supply_purchases']!)
+      {...row, 'purchase_place': null},
+  ],
+};
+
 /// Lo que queda de una copia anterior a la versión 10: igual, sin tiempo anotado.
 Map<String, List<Map<String, Object?>>> _withoutWorkTime(
   Map<String, List<Map<String, Object?>>> dump,
 ) => {
-  ...dump,
+  ..._withoutPurchasePlace(dump),
   for (final table in ['recipe_versions', 'batches'])
     table: [
       for (final row in dump[table]!) {...row, 'work_minutes': null},
@@ -188,7 +205,7 @@ Map<String, List<Map<String, Object?>>> _withoutWorkTime(
 Matcher _throwsBackup(BackupError error) =>
     throwsA(isA<BackupException>().having((e) => e.error, 'error', error));
 
-Map<String, Object?> _manifest({int schema = 10, int format = 1}) => {
+Map<String, Object?> _manifest({int schema = 11, int format = 1}) => {
   'app': 'recetas',
   'formatVersion': format,
   'schemaVersion': schema,
@@ -328,7 +345,7 @@ void main() {
     // Copiada desde `.pre_sample`: la base viva ya se habría migrado al abrir.
     await phone.db.backupBeforeSample();
     await phone.prefs.setBool(OnboardingDt.sampleActiveKey, true);
-    expect(await phone.db.db.getVersion(), 10);
+    expect(await phone.db.db.getVersion(), 11);
 
     final zip = await phone.repo.createBackup();
     final manifest =
@@ -350,7 +367,7 @@ void main() {
     await phone.repo.checkBackup(zip);
     await phone.repo.restoreCheckedBackup();
     expect(await phone.productNames(), ['De antes']);
-    expect(await phone.db.db.getVersion(), 10);
+    expect(await phone.db.db.getVersion(), 11);
     await phone.db.db.rawQuery('SELECT stage_paused_at FROM batches');
   });
 
@@ -374,7 +391,7 @@ void main() {
     final fresh = await _Phone.create(root, 'nuevo');
     await fresh.repo.checkBackup(zip);
     await fresh.repo.restoreCheckedBackup();
-    expect(await fresh.db.db.getVersion(), 10);
+    expect(await fresh.db.db.getVersion(), 11);
     final after = await fresh.dump();
     expect(after['recipe_versions'], [
       for (final row in before['recipe_versions']!)
@@ -420,12 +437,34 @@ void main() {
       );
       await fresh.repo.checkBackup(zip);
       await fresh.repo.restoreCheckedBackup();
-      expect(await fresh.db.db.getVersion(), 10);
+      expect(await fresh.db.db.getVersion(), 11);
       expect(await fresh.dump(), _withoutWorkTime(before));
       final settings = fresh.settingsDt.readSettings();
       expect(settings.themeMode, 'dark');
       // Como los demás ajustes: queda como estaba en la copia, apagado.
       expect(settings.hourlyValueCup, isNull);
+    },
+  );
+
+  test(
+    'una copia de la versión 10, sin sitios de compra, se recupera',
+    () async {
+      final phone = await _Phone.create(root, 'tel');
+      await SampleDataSeeder.seed(phone.db);
+      await phone.dropPurchasePlace();
+      await phone.db.db.setVersion(10);
+      final before = await phone.dump();
+      await phone.db.close();
+      final zip = await _writeZip(root, {
+        'manifest.json': _json(_manifest(schema: 10)),
+        'recetas.db': await File(phone.dbPath).readAsBytes(),
+      });
+
+      final fresh = await _Phone.create(root, 'nuevo');
+      await fresh.repo.checkBackup(zip);
+      await fresh.repo.restoreCheckedBackup();
+      expect(await fresh.db.db.getVersion(), 11);
+      expect(await fresh.dump(), _withoutPurchasePlace(before));
     },
   );
 
@@ -451,7 +490,7 @@ void main() {
 
     // La misma actualización que recibe quien ya tiene la app.
     await phone.db.init();
-    expect(await phone.db.db.getVersion(), 10);
+    expect(await phone.db.db.getVersion(), 11);
     expect(await phone.dump(), {
       ..._withoutWorkTime(before),
       'bake_plan_items': isEmpty,
@@ -460,7 +499,7 @@ void main() {
     final fresh = await _Phone.create(root, 'nuevo');
     await fresh.repo.checkBackup(zip);
     await fresh.repo.restoreCheckedBackup();
-    expect(await fresh.db.db.getVersion(), 10);
+    expect(await fresh.db.db.getVersion(), 11);
     expect(await fresh.dump(), {
       ..._withoutWorkTime(before),
       'bake_plan_items': isEmpty,
@@ -489,7 +528,7 @@ void main() {
     final fresh = await _Phone.create(root, 'nuevo');
     await fresh.repo.checkBackup(zip);
     await fresh.repo.restoreCheckedBackup();
-    expect(await fresh.db.db.getVersion(), 10);
+    expect(await fresh.db.db.getVersion(), 11);
     expect(await fresh.dump(), {
       ..._withoutWorkTime(before),
       'orders': isEmpty,
@@ -605,7 +644,7 @@ void main() {
 
     test('hecha con una versión más nueva de la app', () async {
       final db = await validDbBytes('Ajeno');
-      for (final manifest in [_manifest(schema: 11), _manifest(format: 2)]) {
+      for (final manifest in [_manifest(schema: 12), _manifest(format: 2)]) {
         await expectRejected(
           await _writeZip(root, {
             'manifest.json': _json(manifest),
@@ -619,7 +658,7 @@ void main() {
         await _writeZip(root, {
           'manifest.json': _json(_manifest()),
           'recetas.db': await sqliteBytes(
-            version: 11,
+            version: 12,
             statements: ['CREATE TABLE products (id TEXT)'],
           ),
         }),

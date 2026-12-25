@@ -187,10 +187,9 @@ void main() {
       expect(detail, isNotNull);
 
       // 100 unidades ⇒ ×5 sobre rendimiento 20 ⇒ 10 lb de harina.
-      final draft = buildBatchDraftFromDetail(detail!).copyWith(
-        expectedUnits: 100,
-        multiplier: 5.0,
-      );
+      final draft = buildBatchDraftFromDetail(
+        detail!,
+      ).copyWith(expectedUnits: 100, multiplier: 5.0);
       expect(draft.ingredientsCostCup, 5000);
 
       final flourBefore = (await catalog.getSupplyDetail(flour.id))!.supply;

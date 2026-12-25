@@ -139,16 +139,18 @@ class OfferComparison {
     return OfferComparison._(unit: unit, priceA: priceA, priceB: priceB);
   }
 
-  double get _difference {
-    final highest = priceA > priceB ? priceA : priceB;
-    return (priceA - priceB).abs() / highest;
-  }
+  static double _relativeDifference(double a, double b) =>
+      a == b ? 0 : (a - b).abs() / (a > b ? a : b);
+
+  /// Indica si dos precios de la misma unidad salen casi igual.
+  static bool isTie(double a, double b) =>
+      _relativeDifference(a, b) < _tieThreshold;
 
   OfferWinner get winner {
-    if (_difference < _tieThreshold) return OfferWinner.tie;
+    if (isTie(priceA, priceB)) return OfferWinner.tie;
     return priceA < priceB ? OfferWinner.a : OfferWinner.b;
   }
 
   /// Cuánto más barata sale la ganadora respecto de la otra, en %.
-  int get percentCheaper => (_difference * 100).round();
+  int get percentCheaper => (_relativeDifference(priceA, priceB) * 100).round();
 }

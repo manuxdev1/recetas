@@ -5,6 +5,7 @@ export 'package:recetas/domain/model/catalog/oven_stage.dart';
 export 'package:recetas/domain/model/catalog/package_offer.dart';
 export 'package:recetas/domain/model/catalog/preparation_notes.dart';
 export 'package:recetas/domain/model/catalog/product.dart';
+export 'package:recetas/domain/model/catalog/purchase_place.dart';
 export 'package:recetas/domain/model/catalog/recipe_book_models.dart';
 export 'package:recetas/domain/model/catalog/recipe_file_error.dart';
 export 'package:recetas/domain/model/catalog/recipe_import_review.dart';

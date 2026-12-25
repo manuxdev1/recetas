@@ -31,6 +31,7 @@ class ShoppingListViewModel extends BaseViewModel with NavigatorMixin {
 
   List<ShoppingListItem> _belowMinimum = const [];
   BakePlan? _plan;
+  Map<String, PlacePrice> _cheapestPlaces = const {};
   bool _openedFromPlan = false;
   bool _wantsPlan = false;
   final Set<String> _selectedIds = <String>{};
@@ -58,6 +59,9 @@ class ShoppingListViewModel extends BaseViewModel with NavigatorMixin {
             .where((s) => s.suggestedBuyQty <= 0 && !s.needsUnitReview)
             .toList()
       : const [];
+
+  /// Dónde está más barato ese insumo; `null` si no se sabe.
+  PlacePrice? cheapestPlaceOf(String supplyId) => _cheapestPlaces[supplyId];
 
   Set<String> get selectedIds => _selectedIds;
   bool get hasLoaded => _hasLoaded;
@@ -94,12 +98,17 @@ class ShoppingListViewModel extends BaseViewModel with NavigatorMixin {
     _hasError = false;
     notifyListeners();
     try {
-      final (belowMinimum, plan) = await runBusyFuture(
-        (_catalogRepository.getShoppingList(), _planRepository.getPlan()).wait,
+      final (belowMinimum, plan, cheapestPlaces) = await runBusyFuture(
+        (
+          _catalogRepository.getShoppingList(),
+          _planRepository.getPlan(),
+          _catalogRepository.getCheapestPlaces(),
+        ).wait,
         busyObject: 'shopping_list_load',
       );
       _belowMinimum = belowMinimum;
       _plan = plan;
+      _cheapestPlaces = cheapestPlaces;
       final availableIds = items.map((e) => e.supplyId).toSet();
       if (!_hasLoaded) {
         // Inicia sin marcar para mostrar tarjetas listas para tachar al tocar.
@@ -143,6 +152,8 @@ class ShoppingListViewModel extends BaseViewModel with NavigatorMixin {
       );
       buffer.writeln();
       buffer.write('• ${item.supplyName}: $about$buyStr ${item.buyUnit}');
+      final cheapest = _cheapestPlaces[item.supplyId];
+      if (cheapest != null) buffer.write(' (${cheapest.place})');
     }
     if (_selectedIds.isEmpty) {
       for (final item in toReview) {

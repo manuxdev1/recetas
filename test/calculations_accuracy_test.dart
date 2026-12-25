@@ -115,14 +115,8 @@ void main() {
         ),
         closeTo(57, 1),
       );
-      expect(
-        UnitConverter.buyUnits,
-        containsAll(['g', 'ml', 'oz']),
-      );
-      expect(
-        UnitConverter.recipeUnits,
-        containsAll(['g', 'ml', 'oz']),
-      );
+      expect(UnitConverter.buyUnits, containsAll(['g', 'ml', 'oz']));
+      expect(UnitConverter.recipeUnits, containsAll(['g', 'ml', 'oz']));
     });
 
     test('conversión personalizada tiene prioridad sobre tabla estándar', () {

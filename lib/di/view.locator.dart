@@ -321,7 +321,9 @@ void viewLocator() {
       getIt<BakePlanRepository>(),
     ),
   );
-  getIt.registerFactory<OfferCompareViewModel>(OfferCompareViewModel.new);
+  getIt.registerFactory<OfferCompareViewModel>(
+    () => OfferCompareViewModel(getIt<CatalogRepository>()),
+  );
   getIt.registerFactory<StockCountViewModel>(
     () => StockCountViewModel(
       getIt<CatalogRepository>(),

@@ -55,12 +55,16 @@ class SupplyPurchaseDraft {
     required this.quantity,
     required this.unit,
     required this.totalPaidCup,
+    this.place,
   });
 
   final String supplyId;
   final double quantity;
   final String unit;
   final int totalPaidCup;
+
+  /// Dónde o a quién se lo compró, tal como lo escribió.
+  final String? place;
 
   int get unitPriceCup =>
       quantity > 0 ? (totalPaidCup / quantity).round() : totalPaidCup;
@@ -176,6 +180,7 @@ class SupplyPurchaseRecord {
     required this.totalPaidCup,
     required this.unitPriceCup,
     required this.purchasedAt,
+    this.place,
   });
 
   final String id;
@@ -184,6 +189,9 @@ class SupplyPurchaseRecord {
   final int totalPaidCup;
   final int unitPriceCup;
   final DateTime purchasedAt;
+
+  /// Dónde o a quién se lo compró; `null` si no lo anotó.
+  final String? place;
 }
 
 /// Uso de un insumo dentro de una versión de receta para S51.

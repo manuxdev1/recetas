@@ -471,7 +471,7 @@ void main() {
     }
   });
 
-  test('de la versión 9 a la 10 no se pierde ni se inventa nada', () async {
+  test('desde la versión 9 no se pierde ni se inventa nada', () async {
     final root = await Directory.systemTemp.createTemp('recetas_v10_test');
     addTearDown(() => root.delete(recursive: true));
     final db = LocalDatabaseImplDt(
@@ -491,7 +491,7 @@ void main() {
     await db.close();
 
     await db.init();
-    expect(await db.db.getVersion(), 10);
+    expect(await db.db.getVersion(), 11);
     for (final table in tables) {
       expect(await db.db.query(table), [
         for (final row in before[table]!) {...row, 'work_minutes': null},

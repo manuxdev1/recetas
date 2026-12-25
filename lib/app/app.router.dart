@@ -407,6 +407,8 @@ class StackedRouter extends _i1.RouterBase {
           initialSupplyId: args.initialSupplyId,
           queuedSupplyIds: args.queuedSupplyIds,
           plannedQuantities: args.plannedQuantities,
+          initialQuantity: args.initialQuantity,
+          initialTotalCup: args.initialTotalCup,
         ),
         settings: data,
       );
@@ -1086,6 +1088,8 @@ class QuickPurchaseViewArguments {
     this.initialSupplyId,
     this.queuedSupplyIds,
     this.plannedQuantities,
+    this.initialQuantity,
+    this.initialTotalCup,
   });
 
   final _i48.Key? key;
@@ -1096,9 +1100,13 @@ class QuickPurchaseViewArguments {
 
   final Map<String, double>? plannedQuantities;
 
+  final double? initialQuantity;
+
+  final int? initialTotalCup;
+
   @override
   String toString() {
-    return '{"key": "$key", "initialSupplyId": "$initialSupplyId", "queuedSupplyIds": "$queuedSupplyIds", "plannedQuantities": "$plannedQuantities"}';
+    return '{"key": "$key", "initialSupplyId": "$initialSupplyId", "queuedSupplyIds": "$queuedSupplyIds", "plannedQuantities": "$plannedQuantities", "initialQuantity": "$initialQuantity", "initialTotalCup": "$initialTotalCup"}';
   }
 
   @override
@@ -1107,7 +1115,9 @@ class QuickPurchaseViewArguments {
     return other.key == key &&
         other.initialSupplyId == initialSupplyId &&
         other.queuedSupplyIds == queuedSupplyIds &&
-        other.plannedQuantities == plannedQuantities;
+        other.plannedQuantities == plannedQuantities &&
+        other.initialQuantity == initialQuantity &&
+        other.initialTotalCup == initialTotalCup;
   }
 
   @override
@@ -1115,7 +1125,9 @@ class QuickPurchaseViewArguments {
     return key.hashCode ^
         initialSupplyId.hashCode ^
         queuedSupplyIds.hashCode ^
-        plannedQuantities.hashCode;
+        plannedQuantities.hashCode ^
+        initialQuantity.hashCode ^
+        initialTotalCup.hashCode;
   }
 }
 
@@ -2208,6 +2220,8 @@ extension NavigatorStateExtension on _i53.NavigationService {
     String? initialSupplyId,
     List<String>? queuedSupplyIds,
     Map<String, double>? plannedQuantities,
+    double? initialQuantity,
+    int? initialTotalCup,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -2221,6 +2235,8 @@ extension NavigatorStateExtension on _i53.NavigationService {
         initialSupplyId: initialSupplyId,
         queuedSupplyIds: queuedSupplyIds,
         plannedQuantities: plannedQuantities,
+        initialQuantity: initialQuantity,
+        initialTotalCup: initialTotalCup,
       ),
       id: routerId,
       preventDuplicates: preventDuplicates,
@@ -3149,6 +3165,8 @@ extension NavigatorStateExtension on _i53.NavigationService {
     String? initialSupplyId,
     List<String>? queuedSupplyIds,
     Map<String, double>? plannedQuantities,
+    double? initialQuantity,
+    int? initialTotalCup,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -3162,6 +3180,8 @@ extension NavigatorStateExtension on _i53.NavigationService {
         initialSupplyId: initialSupplyId,
         queuedSupplyIds: queuedSupplyIds,
         plannedQuantities: plannedQuantities,
+        initialQuantity: initialQuantity,
+        initialTotalCup: initialTotalCup,
       ),
       id: routerId,
       preventDuplicates: preventDuplicates,
