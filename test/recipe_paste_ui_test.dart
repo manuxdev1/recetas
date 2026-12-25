@@ -385,4 +385,52 @@ void main() {
     expect(saved.summary.preparationNotes, 'Amasar.\nReposar.');
     expect(saved.summary.sourceUrl, _link);
   });
+
+  testWidgets('S43 en 320 con letra grande y costos altos no se sale', (
+    tester,
+  ) async {
+    final version = (await tester.runAsync(() async {
+      final nuts = await catalog.saveSupply(
+        const SupplyDraft(
+          name: 'Almendras',
+          buyUnit: 'lb',
+          priceCup: 987654,
+          conversions: [],
+        ),
+      );
+      final product = await catalog.saveProduct(
+        const ProductDraft(
+          name: 'Turrón',
+          unitName: 'unidad',
+          shelfLifeDays: 5,
+          defaultPriceCup: 60,
+        ),
+      );
+      return catalog.saveRecipeVersion(
+        RecipeVersionDraft(
+          productId: product.id,
+          title: 'Normal',
+          expectedYield: 2,
+          ingredients: [
+            DraftVersionIngredient(supplyId: nuts.id, quantity: 8, unit: 'lb'),
+          ],
+          stages: const [],
+        ),
+      );
+    }))!;
+    for (final scale in [1.0, 1.6]) {
+      await show(
+        tester,
+        VersionEditorView(
+          key: ValueKey(scale),
+          productId: version.productId,
+          baseVersionId: version.id,
+        ),
+        textScale: scale,
+      );
+      expect(tester.takeException(), isNull, reason: 'letra ×$scale');
+      expect(find.textContaining('3.950.721 CUP c/u'), findsOneWidget);
+      expect(find.textContaining('7.901.442'), findsOneWidget);
+    }
+  });
 }

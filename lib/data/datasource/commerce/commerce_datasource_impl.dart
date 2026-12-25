@@ -1,4 +1,6 @@
+import 'package:recetas/core/core.dart';
 import 'package:recetas/data/datasource/commerce/commerce_datasource.dart';
+import 'package:recetas/data/datasource/commerce/order_sql.dart';
 import 'package:recetas/data/datasource/local/datasources.dart';
 import 'package:recetas/data/model/commerce/models.dart';
 import 'package:recetas/domain/model/catalog/models.dart';
@@ -219,6 +221,29 @@ class CommerceImplDt implements CommerceDt {
         await txn.delete('sales', where: 'id = ?', whereArgs: [id]);
       }
     });
+  }
+
+  /// Un encargo entregado sin su venta vuelve a estar por entregar: así las
+  /// unidades, el dinero y el encargo siempre cuentan lo mismo.
+  Future<void> _reopenOrderOf(Transaction txn, String saleGroupId) async {
+    final orderId = CustomerOrder.idFromSaleGroup(saleGroupId);
+    if (orderId == null) return;
+    await txn.update(
+      'orders',
+      {
+        'status': 'pending',
+        'closed_at': null,
+        'updated_at': DateTime.now().millisecondsSinceEpoch,
+      },
+      where: "id = ? AND status = 'delivered'",
+      whereArgs: [orderId],
+    );
+  }
+
+  void _rejectOrderSale(String? saleGroupId) {
+    if (CustomerOrder.idFromSaleGroup(saleGroupId) != null) {
+      throw StateError('Esta venta es de un encargo: cambia el encargo.');
+    }
   }
 
   @override
@@ -803,7 +828,12 @@ class CommerceImplDt implements CommerceDt {
     final hasAnyActivity =
         (anySalesRow.first['cnt']! as num).toInt() > 0 ||
         (anyDelivRow.first['cnt']! as num).toInt() > 0 ||
-        (anySettleRow.first['cnt']! as num).toInt() > 0;
+        (anySettleRow.first['cnt']! as num).toInt() > 0 ||
+        (await db.query(
+          'orders',
+          where: 'advance_cup > 0',
+          limit: 1,
+        )).isNotEmpty;
 
     // Calcular inventario disponible en casa por producto.
     final prodRows = await db.query(
@@ -898,10 +928,46 @@ class CommerceImplDt implements CommerceDt {
       group.productNames.add(prodName);
     }
 
+    final orderMoves = await queryOrderMoneyMoves(db, fromMs: sinceMs);
+    final appliedAdvances = {
+      for (final m in orderMoves)
+        if (m.kind == OrderMoneyKind.applied) m.orderId: m.advanceCup,
+    };
+    final deliveredCustomers = {
+      for (final row in await db.query(
+        'orders',
+        columns: ['id', 'customer_name'],
+        where: "status = 'delivered' AND closed_at >= ?",
+        whereArgs: [sinceMs],
+      ))
+        row['id']! as String: row['customer_name']! as String,
+    };
+
     for (final g in groupedSales.values) {
       final payText = g.paymentMethod == PaymentMethod.transfer
           ? 'transferencia'
           : 'efectivo';
+      final orderId = CustomerOrder.idFromSaleGroup(g.groupId);
+      if (orderId != null) {
+        final advance = appliedAdvances[orderId] ?? 0;
+        items.add(
+          SalesActivityItemDto(
+            id: g.groupId,
+            kind: SalesActivityKind.homeSale,
+            title: 'Encargo de ${deliveredCustomers[orderId]}',
+            subtitle: advance == 0
+                ? '${g.totalUnits} u · $payText'
+                : advance == g.totalAmountCup
+                ? '${g.totalUnits} u · ya estaba pagado'
+                : '${g.totalUnits} u · $payText · ya te había dado ${MoneyFormat.cup(advance)}',
+            // Lo que entró ese día; el adelanto tiene su propia fila.
+            amountCup: g.totalAmountCup - advance,
+            timestampMs: g.timestampMs,
+            paymentMethod: g.paymentMethod,
+          ),
+        );
+        continue;
+      }
       final isMixed = g.productNames.length > 1;
       final title = isMixed
           ? 'Venta mixta · ${g.totalUnits} u'
@@ -918,6 +984,30 @@ class CommerceImplDt implements CommerceDt {
           amountCup: g.totalAmountCup,
           timestampMs: g.timestampMs,
           paymentMethod: g.paymentMethod,
+        ),
+      );
+    }
+
+    // Adelantos de encargos: entran, se devuelven o se quedan al cancelar.
+    for (final m in orderMoves) {
+      moneyIn += m.cashCup;
+      profit += m.earnedCup;
+      if (m.kind == OrderMoneyKind.applied) continue;
+      final kept = m.kind == OrderMoneyKind.kept;
+      items.add(
+        SalesActivityItemDto(
+          id: m.orderId,
+          kind: SalesActivityKind.orderAdvance,
+          title: switch (m.kind) {
+            OrderMoneyKind.returned => 'Adelanto devuelto',
+            OrderMoneyKind.kept => 'Encargo cancelado',
+            _ => 'Adelanto de un encargo',
+          },
+          subtitle: kept
+              ? '${m.customerName} · te quedaste ${MoneyFormat.cup(m.advanceCup)}, ya es ganancia'
+              : '${m.customerName} · ${m.methodRaw == 'transfer' ? 'transferencia' : 'efectivo'}',
+          amountCup: m.cashCup,
+          timestampMs: m.atMs,
         ),
       );
     }
@@ -1485,92 +1575,106 @@ class CommerceImplDt implements CommerceDt {
       throw ArgumentError('Debes incluir al menos un producto con unidades.');
     }
     final nowMs = DateTime.now().millisecondsSinceEpoch;
-    final saleGroupId = 'sg_mix_$nowMs';
+    return _database.transaction(
+      (txn) => insertMixedSaleRows(
+        txn,
+        draft,
+        saleGroupId: 'sg_mix_$nowMs',
+        soldAtMs: nowMs,
+      ),
+    );
+  }
 
-    return _database.transaction((txn) async {
-      final saleIds = <String>[];
-      var totalUnits = 0;
-      var totalAmount = 0;
-      var totalCost = 0;
-      var seq = 0;
+  @override
+  Future<RecordedMixedSaleDto> insertMixedSaleRows(
+    Transaction txn,
+    MixedSaleDraftDto draft, {
+    required String saleGroupId,
+    required int soldAtMs,
+  }) async {
+    final activeLines = draft.lines.where((l) => l.units > 0).toList();
+    final saleIds = <String>[];
+    var totalUnits = 0;
+    var totalAmount = 0;
+    var totalCost = 0;
+    var seq = 0;
 
-      for (final line in activeLines) {
-        final batches = await _loadCompletedBatchesForProduct(
-          txn,
-          line.productId,
+    for (final line in activeLines) {
+      final batches = await _loadCompletedBatchesForProduct(
+        txn,
+        line.productId,
+      );
+      if (batches.isEmpty) {
+        throw StateError(
+          'No hay tandas terminadas disponibles para el producto ${line.productId}.',
         );
-        if (batches.isEmpty) {
-          throw StateError(
-            'No hay tandas terminadas disponibles para el producto ${line.productId}.',
-          );
-        }
+      }
 
-        final allocations = <(SaleBatchOptionDto batch, int units)>[];
-        var remaining = line.units;
-        for (final batch in batches) {
-          if (remaining <= 0) break;
-          if (batch.availableAtHome <= 0) continue;
-          final take = remaining < batch.availableAtHome
-              ? remaining
-              : batch.availableAtHome;
-          allocations.add((batch, take));
-          remaining -= take;
-        }
+      final allocations = <(SaleBatchOptionDto batch, int units)>[];
+      var remaining = line.units;
+      for (final batch in batches) {
+        if (remaining <= 0) break;
+        if (batch.availableAtHome <= 0) continue;
+        final take = remaining < batch.availableAtHome
+            ? remaining
+            : batch.availableAtHome;
+        allocations.add((batch, take));
+        remaining -= take;
+      }
 
-        if (remaining > 0) {
-          final fallback = batches.last;
-          final existingIdx = allocations.indexWhere(
-            (a) => a.$1.batchId == fallback.batchId,
-          );
-          if (existingIdx >= 0) {
-            final cur = allocations[existingIdx];
-            allocations[existingIdx] = (cur.$1, cur.$2 + remaining);
-          } else {
-            allocations.add((fallback, remaining));
-          }
-        }
-
-        var lineAmountRem = line.amountCup;
-        for (var i = 0; i < allocations.length; i++) {
-          final (batch, units) = allocations[i];
-          final isLast = i == allocations.length - 1;
-          final partAmount = isLast
-              ? lineAmountRem
-              : (line.amountCup * units / line.units).round();
-          lineAmountRem -= partAmount;
-          totalCost += BatchCostMath.proportionalCostCup(
-            units: units,
-            totalCostCup: batch.totalCostCup,
-            goodUnits: batch.goodUnits,
-          );
-          totalUnits += units;
-          totalAmount += partAmount;
-
-          final saleId = 'sale_mix_${nowMs}_$seq';
-          seq++;
-          saleIds.add(saleId);
-          await txn.insert('sales', {
-            'id': saleId,
-            'sale_group_id': saleGroupId,
-            'batch_id': batch.batchId,
-            'product_id': line.productId,
-            'units_sold': units,
-            'total_amount_cup': partAmount,
-            'payment_method': draft.paymentMethodRaw,
-            'sold_at': nowMs,
-          });
+      if (remaining > 0) {
+        final fallback = batches.last;
+        final existingIdx = allocations.indexWhere(
+          (a) => a.$1.batchId == fallback.batchId,
+        );
+        if (existingIdx >= 0) {
+          final cur = allocations[existingIdx];
+          allocations[existingIdx] = (cur.$1, cur.$2 + remaining);
+        } else {
+          allocations.add((fallback, remaining));
         }
       }
 
-      return RecordedMixedSaleDto(
-        saleGroupId: saleGroupId,
-        saleIds: saleIds,
-        totalUnits: totalUnits,
-        totalAmountCup: totalAmount,
-        profitCup: totalAmount - totalCost,
-        productCount: activeLines.length,
-      );
-    });
+      var lineAmountRem = line.amountCup;
+      for (var i = 0; i < allocations.length; i++) {
+        final (batch, units) = allocations[i];
+        final isLast = i == allocations.length - 1;
+        final partAmount = isLast
+            ? lineAmountRem
+            : (line.amountCup * units / line.units).round();
+        lineAmountRem -= partAmount;
+        totalCost += BatchCostMath.proportionalCostCup(
+          units: units,
+          totalCostCup: batch.totalCostCup,
+          goodUnits: batch.goodUnits,
+        );
+        totalUnits += units;
+        totalAmount += partAmount;
+
+        final saleId = '${saleGroupId}_${soldAtMs}_$seq';
+        seq++;
+        saleIds.add(saleId);
+        await txn.insert('sales', {
+          'id': saleId,
+          'sale_group_id': saleGroupId,
+          'batch_id': batch.batchId,
+          'product_id': line.productId,
+          'units_sold': units,
+          'total_amount_cup': partAmount,
+          'payment_method': draft.paymentMethodRaw,
+          'sold_at': soldAtMs,
+        });
+      }
+    }
+
+    return RecordedMixedSaleDto(
+      saleGroupId: saleGroupId,
+      saleIds: saleIds,
+      totalUnits: totalUnits,
+      totalAmountCup: totalAmount,
+      profitCup: totalAmount - totalCost,
+      productCount: activeLines.length,
+    );
   }
 
   @override
@@ -1696,6 +1800,7 @@ class CommerceImplDt implements CommerceDt {
   Future<SaleDetailDto?> updateSingleProductSale(
     UpdateSaleDraftDto draft,
   ) async {
+    _rejectOrderSale(draft.saleGroupId);
     final nowMs = DateTime.now().millisecondsSinceEpoch;
     final updatedGroupId = await _database.transaction((txn) async {
       final existing = await txn.query(
@@ -1784,6 +1889,7 @@ class CommerceImplDt implements CommerceDt {
       for (final row in rows) {
         await txn.delete('sales', where: 'id = ?', whereArgs: [row['id']]);
       }
+      await _reopenOrderOf(txn, saleGroupId);
       return backups;
     });
   }
@@ -1791,6 +1897,8 @@ class CommerceImplDt implements CommerceDt {
   @override
   Future<void> restoreSaleRows(List<SaleRowBackupDto> rows) async {
     if (rows.isEmpty) return;
+    // Su encargo ya volvió a estar por entregar: se entrega otra vez.
+    rows.map((r) => r.saleGroupId).forEach(_rejectOrderSale);
     await _database.transaction((txn) async {
       for (final row in rows) {
         await txn.insert('sales', {

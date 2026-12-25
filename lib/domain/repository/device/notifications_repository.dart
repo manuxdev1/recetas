@@ -72,6 +72,17 @@ abstract class NotificationsRepository {
   /// Cancela el aviso N3 de un lugar.
   Future<void> cancelAgingStockAlert(String sellingPointId);
 
+  /// N5: Programa el recordatorio de un encargo.
+  Future<void> scheduleOrderReminder({
+    required String orderId,
+    required String title,
+    required String body,
+    required DateTime fireAt,
+  });
+
+  /// Cancela el recordatorio N5 de un encargo.
+  Future<void> cancelOrderReminder(String orderId);
+
   /// N4: Muestra una única notificación agrupada cuando hay insumos bajo mínimo.
   Future<void> showLowStockAlert({required String title, required String body});
 

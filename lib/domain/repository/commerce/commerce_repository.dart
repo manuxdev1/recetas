@@ -5,6 +5,9 @@ abstract class CommerceRepository {
   /// Emite una señal cuando se registra o revierte una venta, entrega o cuadre.
   Stream<void> get watchChanges;
 
+  /// Avisa que otro repositorio cambió ventas o dinero (los encargos).
+  void notifyChanged();
+
   Future<List<SaleBatchOption>> getSaleBatchesForProduct(String productId);
 
   Future<RecordedSale> recordQuickSale(QuickSaleDraft draft);

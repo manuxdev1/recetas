@@ -103,6 +103,12 @@ class AlertsAdviceViewModel extends BaseViewModel with NavigatorMixin {
         );
       case DashboardAlertAction.openShoppingList:
         navigationService.navigateToShoppingListView();
+      case DashboardAlertAction.openOrder:
+        if (alert.targetOrderId != null) {
+          navigationService.navigateToOrderDetailView(
+            orderId: alert.targetOrderId!,
+          );
+        }
     }
   }
 

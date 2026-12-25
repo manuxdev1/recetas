@@ -32,12 +32,14 @@ class QuickSaleViewModel extends BaseViewModel with NavigatorMixin {
     this._commerceRepository,
     this._batchRepository,
     this._notificationsRepository,
+    this._orderRepository,
   );
 
   final CatalogRepository _catalogRepository;
   final CommerceRepository _commerceRepository;
   final BatchRepository _batchRepository;
   final NotificationsRepository _notificationsRepository;
+  final OrderRepository _orderRepository;
 
   List<QuickSaleProductOption> _products = const [];
   String? _selectedProductId;
@@ -50,6 +52,7 @@ class QuickSaleViewModel extends BaseViewModel with NavigatorMixin {
   bool _oversellConfirmed = false;
   int _usdRate = 980;
   RecordedSale? _lastRecorded;
+  OrderNeeds? _orderNeeds;
 
   List<QuickSaleProductOption> get products => _products;
   String? get selectedProductId => _selectedProductId;
@@ -72,6 +75,14 @@ class QuickSaleViewModel extends BaseViewModel with NavigatorMixin {
   int get availableAtHome => selectedOption?.availableAtHome ?? 0;
 
   bool get isOverselling => _units > availableAtHome;
+
+  /// Unidades en casa que ya son de encargos, solo si esta venta las toca.
+  int get promisedUnitsTouched {
+    final productId = selectedOption?.product.id;
+    if (productId == null) return 0;
+    final promised = _orderNeeds?.promisedAtHome(productId) ?? 0;
+    return _units > availableAtHome - promised ? promised : 0;
+  }
 
   bool get shouldShowOversellBanner => isOverselling && !_oversellConfirmed;
 
@@ -194,6 +205,7 @@ class QuickSaleViewModel extends BaseViewModel with NavigatorMixin {
     }
 
     _products = list;
+    _orderNeeds = await _orderRepository.getNeeds();
     if (list.isNotEmpty) {
       final candidateId = initialProductId ?? _selectedProductId;
       final match = list.where((p) => p.product.id == candidateId).toList();

@@ -105,6 +105,7 @@ class AppChip extends StatelessWidget {
               label,
               maxLines: 1,
               softWrap: false,
+              overflow: TextOverflow.ellipsis,
               style: labelStyle,
             );
 
@@ -119,6 +120,9 @@ class AppChip extends StatelessWidget {
                   Flexible(
                     child: FittedBox(fit: BoxFit.scaleDown, child: labelText),
                   )
+                else if (constraints.hasBoundedWidth)
+                  // Un nombre largo se recorta en vez de salirse de la pantalla.
+                  Flexible(child: labelText)
                 else
                   labelText,
               ],

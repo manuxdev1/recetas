@@ -2705,5 +2705,198 @@
       "count": { "type": "int" }
     }
   },
-  "purchaseEnterPaidCta": "Pon cuánto pagaste"
+  "purchaseEnterPaidCta": "Pon cuánto pagaste",
+  "ordersTitle": "Encargos",
+  "ordersPending": "{count, plural, =0{Anota lo que te piden} =1{1 por entregar} other{{count} por entregar}}",
+  "@ordersPending": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "ordersNew": "Nuevo encargo",
+  "ordersEmptyTitle": "Todavía no hay encargos",
+  "ordersEmptyBody": "Anota quién te pidió, cuánto y para cuándo. Te lo recordamos y te decimos si hay que hornear.",
+  "ordersGroupOverdue": "Atrasados",
+  "ordersGroupLater": "Más adelante",
+  "ordersGroupFinished": "Terminados",
+  "orderDayTomorrow": "Mañana",
+  "orderDueWithTime": "{day} · {time}",
+  "@orderDueWithTime": {
+    "placeholders": {
+      "day": { "type": "String" },
+      "time": { "type": "String" }
+    }
+  },
+  "orderDelivered": "Entregado",
+  "orderCancelled": "Cancelado",
+  "orderProductUnits": "{units} {product}",
+  "@orderProductUnits": {
+    "placeholders": {
+      "units": { "type": "int" },
+      "product": { "type": "String" }
+    }
+  },
+  "orderAtHome": "En casa: {count}",
+  "@orderAtHome": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "orderPromisedBefore": "{count} ya son de encargos anteriores",
+  "@orderPromisedBefore": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "orderToBake": "Falta hornear {count}",
+  "@orderToBake": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "orderCovered": "Listo",
+  "orderEditTitle": "Cambiar encargo",
+  "orderWhatLabel": "¿Qué te pidió?",
+  "orderNoProductsTitle": "Primero crea una receta",
+  "orderNoProductsBody": "Los encargos se hacen con tus productos.",
+  "orderNoProductsCta": "Crear receta",
+  "orderUnitPrice": "{price} CUP cada uno",
+  "@orderUnitPrice": {
+    "placeholders": {
+      "price": { "type": "String" }
+    }
+  },
+  "orderSetPrice": "Ponle precio",
+  "orderUnitPriceKeypad": "Precio de cada uno",
+  "orderWhoLabel": "¿Quién?",
+  "orderWhoHint": "Nombre del cliente",
+  "orderWhenLabel": "¿Para cuándo?",
+  "orderOtherDay": "Otro día",
+  "orderAddTime": "Poner hora",
+  "orderRemoveTime": "Quitar la hora",
+  "orderMoreCta": "Adelanto, teléfono o nota",
+  "orderAdvance": "Adelanto",
+  "orderAdvanceHelp": "Entra al bolsillo hoy. Será ganancia cuando entregues.",
+  "orderAdvanceEditHelp": "Si lo cambias, corrige lo que ya habías anotado ese día.",
+  "orderAdvanceTooHigh": "El adelanto no puede pasar de {total} CUP, que es el total.",
+  "@orderAdvanceTooHigh": {
+    "placeholders": {
+      "total": { "type": "String" }
+    }
+  },
+  "orderContactLabel": "Teléfono o dirección",
+  "orderContactCopied": "Copiado",
+  "orderNoteLabel": "Nota",
+  "orderNoteHint": "Sin nueces, para un cumpleaños…",
+  "orderTotal": "Total",
+  "orderToCollect": "Al entregar cobras {amount} CUP",
+  "@orderToCollect": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "orderSaveCta": "Guardar encargo",
+  "orderNeedProduct": "Elige qué te pidió",
+  "orderNeedPrice": "Ponle precio a cada producto",
+  "orderNeedName": "Escribe quién te lo pidió",
+  "orderNeedDay": "Elige para qué día",
+  "orderNeedAdvance": "Revisa el adelanto",
+  "orderSaved": "Encargo guardado",
+  "orderSaveError": "No se pudo guardar. Inténtalo otra vez.",
+  "orderDiscardTitle": "¿Salir sin guardar?",
+  "orderDiscardBody": "Lo que escribiste de este encargo se pierde.",
+  "orderDiscardCta": "Salir",
+  "orderDiscardKeep": "Seguir aquí",
+  "orderDetailTitle": "Encargo de {name}",
+  "@orderDetailTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "orderNotFoundTitle": "Este encargo ya no está",
+  "orderNotFoundBody": "Puede que hayas borrado tus datos o recuperado una copia.",
+  "orderPaidBefore": "Ya te dio (adelanto)",
+  "orderRemaining": "Cobras al entregar",
+  "orderCollected": "Cobraste al entregar",
+  "orderDeliverCta": "Entregar",
+  "orderEditCta": "Cambiar",
+  "orderCancelCta": "Cancelar encargo",
+  "orderDeliverTitle": "¿Entregar a {name}?",
+  "@orderDeliverTitle": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "orderDeliverBody": "Se anota como una venta y bajan las unidades que hay en casa.",
+  "orderDeliverUsesOthers": "Vas a usar unidades que eran para un encargo anterior.",
+  "orderDeliverConfirm": "Entregar y cobrar {amount} CUP",
+  "@orderDeliverConfirm": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "orderDeliverConfirmPaid": "Entregar, ya está pagado",
+  "orderDeliveredSnack": "Entregado. Entraron {amount} CUP.",
+  "@orderDeliveredSnack": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "orderShortTitle": "Todavía no te alcanza",
+  "orderShortLine": "{count, plural, =1{Falta 1 de {product}} other{Faltan {count} de {product}}}",
+  "@orderShortLine": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "product": { "type": "String" }
+    }
+  },
+  "orderShortBody": "Hornea lo que falta, o anota la tanda si ya la hiciste.",
+  "orderCancelTitle": "¿Cancelar este encargo?",
+  "orderCancelBody": "Deja de estar por entregar y no te avisamos más.",
+  "orderCancelAdvanceTitle": "¿Le devolviste los {amount} CUP del adelanto?",
+  "@orderCancelAdvanceTitle": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "orderCancelReturned": "Sí, se los devolví",
+  "orderCancelReturnedHelp": "Hoy salen {amount} CUP de tu bolsillo.",
+  "@orderCancelReturnedHelp": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "orderCancelKept": "No, me quedé con ellos",
+  "orderCancelKeptHelp": "Se quedan en tu bolsillo y hoy cuentan como ganancia.",
+  "orderCancelKeep": "No cancelar",
+  "orderWasReturned": "Devolviste el adelanto de {amount} CUP.",
+  "@orderWasReturned": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "orderWasKept": "Te quedaste con el adelanto de {amount} CUP: ya es ganancia.",
+  "@orderWasKept": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "orderUndoDelivery": "Deshacer la entrega",
+  "orderUndoDeliveryBody": "Se borra la venta, las unidades vuelven a casa y el encargo queda por entregar. El adelanto sigue anotado.",
+  "orderReopen": "Volver a ponerlo por entregar",
+  "orderReopenBody": "El encargo vuelve a tu lista y el adelanto queda como antes de cancelar.",
+  "orderReopenCta": "Sí, volver",
+  "orderActionError": "No se pudo hacer. Inténtalo otra vez.",
+  "salePromisedNotice": "De lo que hay en casa, {count} son para encargos.",
+  "@salePromisedNotice": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "alertsActionOrder": "Ver encargo",
+  "permOrderTitle": "Te recordamos tus encargos",
+  "permOrderBody": "Tu encargo ya está guardado. Si quieres, te avisamos la tarde antes de cada entrega.",
+  "permOrderStepBody": "Así te llega el recordatorio aunque la app esté cerrada.",
+  "permOrderGrantedBody": "Te avisaremos la tarde antes de cada encargo.",
+  "permOrderDeniedBody": "Los verás en Inicio cuando abras la app. Puedes activar los avisos luego en Ajustes."
 }

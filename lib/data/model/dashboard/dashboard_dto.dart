@@ -14,6 +14,7 @@ class DashboardAlertDto {
     this.targetSellingPointId,
     this.targetProductId,
     this.targetSupplyId,
+    this.targetOrderId,
     this.suggestedUnits,
   });
 
@@ -28,6 +29,7 @@ class DashboardAlertDto {
   final String? targetSellingPointId;
   final String? targetProductId;
   final String? targetSupplyId;
+  final String? targetOrderId;
   final int? suggestedUnits;
 
   DashboardAlert toDomain() {
@@ -43,6 +45,7 @@ class DashboardAlertDto {
       targetSellingPointId: targetSellingPointId,
       targetProductId: targetProductId,
       targetSupplyId: targetSupplyId,
+      targetOrderId: targetOrderId,
       suggestedUnits: suggestedUnits,
     );
   }
@@ -52,7 +55,7 @@ class DashboardAlertDto {
 class DashboardSnapshotDto {
   const DashboardSnapshotDto({
     required this.period,
-    required this.hasAnyBatches,
+    required this.hasAnyActivity,
     required this.hasSupplies,
     required this.hasProducts,
     required this.realProfitCup,
@@ -68,7 +71,7 @@ class DashboardSnapshotDto {
   });
 
   final DashboardPeriod period;
-  final bool hasAnyBatches;
+  final bool hasAnyActivity;
   final bool hasSupplies;
   final bool hasProducts;
   final int realProfitCup;
@@ -85,7 +88,7 @@ class DashboardSnapshotDto {
   DashboardSnapshot toDomain() {
     return DashboardSnapshot(
       period: period,
-      hasAnyBatches: hasAnyBatches,
+      hasAnyActivity: hasAnyActivity,
       hasSupplies: hasSupplies,
       hasProducts: hasProducts,
       realProfitCup: realProfitCup,

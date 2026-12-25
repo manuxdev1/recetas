@@ -4520,4 +4520,355 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchaseEnterPaidCta => 'Enter what you paid';
+
+  @override
+  String get ordersTitle => 'Orders';
+
+  @override
+  String ordersPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count to deliver',
+      one: '1 to deliver',
+      zero: 'Write down what people ask for',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ordersNew => 'New order';
+
+  @override
+  String get ordersEmptyTitle => 'No orders yet';
+
+  @override
+  String get ordersEmptyBody =>
+      'Write down who asked, how many and for when. We\'ll remind you and tell you if you need to bake.';
+
+  @override
+  String get ordersGroupOverdue => 'Overdue';
+
+  @override
+  String get ordersGroupLater => 'Later';
+
+  @override
+  String get ordersGroupFinished => 'Finished';
+
+  @override
+  String get orderDayTomorrow => 'Tomorrow';
+
+  @override
+  String orderDueWithTime(String day, String time) {
+    return '$day · $time';
+  }
+
+  @override
+  String get orderDelivered => 'Delivered';
+
+  @override
+  String get orderCancelled => 'Cancelled';
+
+  @override
+  String orderProductUnits(int units, String product) {
+    return '$units $product';
+  }
+
+  @override
+  String orderAtHome(int count) {
+    return 'At home: $count';
+  }
+
+  @override
+  String orderPromisedBefore(int count) {
+    return '$count already belong to earlier orders';
+  }
+
+  @override
+  String orderToBake(int count) {
+    return '$count still to bake';
+  }
+
+  @override
+  String get orderCovered => 'Ready';
+
+  @override
+  String get orderEditTitle => 'Edit order';
+
+  @override
+  String get orderWhatLabel => 'What did they order?';
+
+  @override
+  String get orderNoProductsTitle => 'Create a recipe first';
+
+  @override
+  String get orderNoProductsBody => 'Orders are made with your products.';
+
+  @override
+  String get orderNoProductsCta => 'Create recipe';
+
+  @override
+  String orderUnitPrice(String price) {
+    return '$price CUP each';
+  }
+
+  @override
+  String get orderSetPrice => 'Set a price';
+
+  @override
+  String get orderUnitPriceKeypad => 'Price of each one';
+
+  @override
+  String get orderWhoLabel => 'Who?';
+
+  @override
+  String get orderWhoHint => 'Customer name';
+
+  @override
+  String get orderWhenLabel => 'For when?';
+
+  @override
+  String get orderOtherDay => 'Another day';
+
+  @override
+  String get orderAddTime => 'Set a time';
+
+  @override
+  String get orderRemoveTime => 'Remove the time';
+
+  @override
+  String get orderMoreCta => 'Advance, phone or note';
+
+  @override
+  String get orderAdvance => 'Advance';
+
+  @override
+  String get orderAdvanceHelp =>
+      'It goes into your pocket today. It becomes profit when you deliver.';
+
+  @override
+  String get orderAdvanceEditHelp =>
+      'Changing it corrects what you had already written down that day.';
+
+  @override
+  String orderAdvanceTooHigh(String total) {
+    return 'The advance can\'t be more than $total CUP, the total.';
+  }
+
+  @override
+  String get orderContactLabel => 'Phone or address';
+
+  @override
+  String get orderContactCopied => 'Copied';
+
+  @override
+  String get orderNoteLabel => 'Note';
+
+  @override
+  String get orderNoteHint => 'No nuts, for a birthday…';
+
+  @override
+  String get orderTotal => 'Total';
+
+  @override
+  String orderToCollect(String amount) {
+    return 'You collect $amount CUP on delivery';
+  }
+
+  @override
+  String get orderSaveCta => 'Save order';
+
+  @override
+  String get orderNeedProduct => 'Choose what they ordered';
+
+  @override
+  String get orderNeedPrice => 'Set a price for each product';
+
+  @override
+  String get orderNeedName => 'Write who ordered it';
+
+  @override
+  String get orderNeedDay => 'Choose the day';
+
+  @override
+  String get orderNeedAdvance => 'Check the advance';
+
+  @override
+  String get orderSaved => 'Order saved';
+
+  @override
+  String get orderSaveError => 'Could not save. Try again.';
+
+  @override
+  String get orderDiscardTitle => 'Leave without saving?';
+
+  @override
+  String get orderDiscardBody => 'What you wrote for this order will be lost.';
+
+  @override
+  String get orderDiscardCta => 'Leave';
+
+  @override
+  String get orderDiscardKeep => 'Stay here';
+
+  @override
+  String orderDetailTitle(String name) {
+    return '$name\'s order';
+  }
+
+  @override
+  String get orderNotFoundTitle => 'This order is gone';
+
+  @override
+  String get orderNotFoundBody =>
+      'You may have cleared your data or restored a copy.';
+
+  @override
+  String get orderPaidBefore => 'Already paid (advance)';
+
+  @override
+  String get orderRemaining => 'You collect on delivery';
+
+  @override
+  String get orderCollected => 'You collected on delivery';
+
+  @override
+  String get orderDeliverCta => 'Deliver';
+
+  @override
+  String get orderEditCta => 'Edit';
+
+  @override
+  String get orderCancelCta => 'Cancel order';
+
+  @override
+  String orderDeliverTitle(String name) {
+    return 'Deliver to $name?';
+  }
+
+  @override
+  String get orderDeliverBody =>
+      'It is saved as a sale and the units at home go down.';
+
+  @override
+  String get orderDeliverUsesOthers =>
+      'You\'ll use units meant for an earlier order.';
+
+  @override
+  String orderDeliverConfirm(String amount) {
+    return 'Deliver and collect $amount CUP';
+  }
+
+  @override
+  String get orderDeliverConfirmPaid => 'Deliver, already paid';
+
+  @override
+  String orderDeliveredSnack(String amount) {
+    return 'Delivered. $amount CUP came in.';
+  }
+
+  @override
+  String get orderShortTitle => 'Not enough yet';
+
+  @override
+  String orderShortLine(int count, String product) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count $product missing',
+      one: '1 $product missing',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderShortBody =>
+      'Bake what\'s missing, or save the batch if you already made it.';
+
+  @override
+  String get orderCancelTitle => 'Cancel this order?';
+
+  @override
+  String get orderCancelBody =>
+      'It stops being pending and we won\'t remind you.';
+
+  @override
+  String orderCancelAdvanceTitle(String amount) {
+    return 'Did you give back the $amount CUP advance?';
+  }
+
+  @override
+  String get orderCancelReturned => 'Yes, I gave it back';
+
+  @override
+  String orderCancelReturnedHelp(String amount) {
+    return '$amount CUP leave your pocket today.';
+  }
+
+  @override
+  String get orderCancelKept => 'No, I kept it';
+
+  @override
+  String get orderCancelKeptHelp =>
+      'It stays in your pocket and counts as profit today.';
+
+  @override
+  String get orderCancelKeep => 'Don\'t cancel';
+
+  @override
+  String orderWasReturned(String amount) {
+    return 'You gave back the $amount CUP advance.';
+  }
+
+  @override
+  String orderWasKept(String amount) {
+    return 'You kept the $amount CUP advance: it\'s profit now.';
+  }
+
+  @override
+  String get orderUndoDelivery => 'Undo the delivery';
+
+  @override
+  String get orderUndoDeliveryBody =>
+      'The sale is removed, the units go back home and the order is pending again. The advance stays recorded.';
+
+  @override
+  String get orderReopen => 'Make it pending again';
+
+  @override
+  String get orderReopenBody =>
+      'The order goes back to your list and the advance is as it was before cancelling.';
+
+  @override
+  String get orderReopenCta => 'Yes, reopen';
+
+  @override
+  String get orderActionError => 'That didn\'t work. Try again.';
+
+  @override
+  String salePromisedNotice(int count) {
+    return 'Of what\'s at home, $count are for orders.';
+  }
+
+  @override
+  String get alertsActionOrder => 'View order';
+
+  @override
+  String get permOrderTitle => 'We\'ll remind you of your orders';
+
+  @override
+  String get permOrderBody =>
+      'Your order is saved. If you like, we\'ll remind you the evening before each delivery.';
+
+  @override
+  String get permOrderStepBody =>
+      'That way the reminder arrives even with the app closed.';
+
+  @override
+  String get permOrderGrantedBody =>
+      'We\'ll remind you the evening before each order.';
+
+  @override
+  String get permOrderDeniedBody =>
+      'You\'ll see them on Home when you open the app. You can turn alerts on later in Settings.';
 }

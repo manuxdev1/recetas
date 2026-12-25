@@ -18,6 +18,9 @@ enum NotificationTapKind {
   /// N4: stock bajo en almacén -> abrir lista "Para comprar" (S54).
   openShoppingList,
 
+  /// N5: se acerca un encargo -> abrir su detalle.
+  openOrder,
+
   /// Fallback general -> abrir Avisos y consejos (S11).
   openAlerts,
 }

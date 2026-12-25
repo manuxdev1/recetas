@@ -29,7 +29,7 @@ class NotificationsImplDt implements NotificationsDt {
   static const String businessChannelId = 'recetas_business_alerts_v2';
   static const String businessChannelName = 'Avisos de panadería';
   static const String businessChannelDesc =
-      'Recordatorios de cobros, frescura e insumos por debajo del mínimo.';
+      'Recordatorios de encargos, cobros, frescura e insumos por debajo del mínimo.';
 
   static const String ovenLiveChannelId = 'recetas_oven_live_v1';
   static const String ovenLiveChannelName = 'Horno en marcha';

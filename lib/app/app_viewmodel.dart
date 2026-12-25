@@ -2,11 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:recetas/app/app.router.dart';
+import 'package:recetas/core/core.dart';
 import 'package:recetas/domain/model/batch/models.dart';
+import 'package:recetas/domain/model/commerce/models.dart';
 import 'package:recetas/domain/model/device/models.dart';
 import 'package:recetas/domain/model/onboarding/models.dart';
 import 'package:recetas/domain/model/settings/models.dart';
 import 'package:recetas/domain/repository/batch/repositories.dart';
+import 'package:recetas/domain/repository/commerce/repositories.dart';
 import 'package:recetas/domain/repository/device/repositories.dart';
 import 'package:recetas/domain/repository/onboarding/repositories.dart';
 import 'package:recetas/domain/repository/settings/repositories.dart';
@@ -14,36 +17,49 @@ import 'package:recetas/ui/base/base.dart';
 import 'package:stacked/stacked.dart';
 
 /// ViewModel raíz que escucha configuración, bienvenida, toques en notificaciones
-/// y el monitor en vivo de etapas de horneado.
+/// el monitor en vivo de etapas de horneado y los recordatorios de encargos.
 class AppViewModel extends BaseViewModel with NavigatorMixin {
   AppViewModel(
     this._settingsRepository,
     this._onboardingRepository,
     this._notificationsRepository,
     this._batchRepository,
+    this._orderRepository,
   ) {
-    _settingsSub = _settingsRepository.watch.listen((_) => notifyListeners());
+    _settingsSub = _settingsRepository.watch.listen((_) {
+      notifyListeners();
+      _syncOrderReminders();
+    });
     _onboardingSub = _onboardingRepository.watch.listen((_) {
       notifyListeners();
       unawaited(_syncActiveOvenMonitor());
+      _syncOrderReminders();
     });
     _notifTapSub = _notificationsRepository.onTap.listen(_handleNotifTap);
     _batchSub = _batchRepository.watchChanges.listen(
       (_) => unawaited(_syncActiveOvenMonitor()),
     );
+    _ordersSub = _orderRepository.watchChanges.listen(
+      (_) => _syncOrderReminders(),
+    );
     unawaited(_syncActiveOvenMonitor());
     unawaited(_syncSystemPermissions());
+    _syncOrderReminders();
   }
 
   final SettingsRepository _settingsRepository;
   final OnboardingRepository _onboardingRepository;
   final NotificationsRepository _notificationsRepository;
   final BatchRepository _batchRepository;
+  final OrderRepository _orderRepository;
 
   StreamSubscription<AppSettings>? _settingsSub;
   StreamSubscription<OnboardingState>? _onboardingSub;
   StreamSubscription<NotificationTapEvent>? _notifTapSub;
   StreamSubscription<void>? _batchSub;
+  StreamSubscription<void>? _ordersSub;
+  Future<void> _orderReminders = Future.value();
+  Set<String> _pendingOrderIds = const {};
   Timer? _ovenTimer;
   bool _completingStage = false;
   bool _disposed = false;
@@ -77,6 +93,10 @@ class AppViewModel extends BaseViewModel with NavigatorMixin {
         }
       case NotificationTapKind.openShoppingList:
         navigationService.navigateToShoppingListView();
+      case NotificationTapKind.openOrder:
+        if (event.targetId != null) {
+          navigationService.navigateToOrderDetailView(orderId: event.targetId!);
+        }
       case NotificationTapKind.openAlerts:
         navigationService.navigateToAlertsAdviceView();
     }
@@ -151,6 +171,70 @@ class AppViewModel extends BaseViewModel with NavigatorMixin {
     } catch (_) {
       // Evita fallos si la base se reinicia durante pruebas.
     }
+  }
+
+  /// Deja programado un recordatorio por encargo por entregar. Al abrir la app y
+  /// con cada cambio se repasan todos: así vuelven tras recuperar una copia, y
+  /// al cambiar, entregar o cancelar uno no queda ninguno viejo.
+  void _syncOrderReminders() {
+    // En fila: dos repasos a la vez podrían reponer uno recién quitado.
+    _orderReminders = _orderReminders.then((_) => _updateOrderReminders());
+  }
+
+  Future<void> _updateOrderReminders() async {
+    if (_disposed || !hasCompletedWelcome) return;
+    try {
+      final orders = await _orderRepository.getPendingOrders();
+      if (_disposed) return;
+      final ids = {for (final order in orders) order.id};
+      for (final id in _pendingOrderIds.difference(ids)) {
+        await _notificationsRepository.cancelOrderReminder(id);
+      }
+      _pendingOrderIds = ids;
+
+      final settings = _settingsRepository.current;
+      if (settings.notificationPermission !=
+          AppNotificationPermissionState.granted) {
+        return;
+      }
+      for (final order in orders) {
+        final fireAt = order.reminderAt;
+        if (fireAt == null) {
+          await _notificationsRepository.cancelOrderReminder(order.id);
+        } else if (fireAt.isAfter(DateTime.now())) {
+          // Uno pasado ya sonó: programarlo otra vez lo haría sonar enseguida.
+          await _scheduleOrderReminder(
+            order,
+            fireAt,
+            isEn: settings.languageCode == 'en',
+          );
+        }
+      }
+    } catch (_) {
+      // Un recordatorio que falla no puede impedir guardar ni abrir la app.
+    }
+  }
+
+  Future<void> _scheduleOrderReminder(
+    CustomerOrder order,
+    DateTime fireAt, {
+    required bool isEn,
+  }) {
+    final isToday = fireAt.day == order.dueDay.day;
+    final what = [
+      for (final line in order.lines)
+        '${line.units} ${line.productName.toLowerCase()}',
+      if (order.dueMinutes != null)
+        '${isEn ? 'at' : 'a las'} ${QuantityFormat.clock(order.dueMinutes!)}',
+    ].join(' · ');
+    return _notificationsRepository.scheduleOrderReminder(
+      orderId: order.id,
+      title: isEn
+          ? '${order.customerName}\'s order is ${isToday ? 'today' : 'tomorrow'}'
+          : 'El encargo de ${order.customerName} es ${isToday ? 'hoy' : 'mañana'}',
+      body: what,
+      fireAt: fireAt,
+    );
   }
 
   /// Alarma de fin de etapa + horno en marcha (Live Activity o notificación fija).
@@ -292,6 +376,7 @@ class AppViewModel extends BaseViewModel with NavigatorMixin {
     _onboardingSub?.cancel();
     _notifTapSub?.cancel();
     _batchSub?.cancel();
+    _ordersSub?.cancel();
     super.dispose();
   }
 }

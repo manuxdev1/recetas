@@ -5,7 +5,8 @@ import 'package:recetas/domain/model/commerce/sale_models.dart';
 enum SalesFeedPeriod { today, week }
 
 /// Tipo de movimiento en el historial de Ventas (S30).
-enum SalesActivityKind { homeSale, settlement, loss }
+/// [orderAdvance]: un adelanto de un encargo que entró, se devolvió o se quedó.
+enum SalesActivityKind { homeSale, settlement, loss, orderAdvance }
 
 /// Fila del historial diario de Ventas, cuadres y pérdidas (S30).
 class SalesActivityItem {

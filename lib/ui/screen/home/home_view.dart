@@ -46,7 +46,7 @@ class HomeView extends StackedView<HomeViewModel> {
                 skeleton: const AppScreenSkeleton(padding: EdgeInsets.zero),
                 child: snap == null
                     ? const SizedBox.shrink()
-                    : (!snap.hasAnyBatches
+                    : (!snap.hasAnyActivity
                           ? _buildFirstTimeBody(context, viewModel)
                           : _buildActiveDashboard(
                               context,
@@ -224,12 +224,14 @@ class HomeView extends StackedView<HomeViewModel> {
       final kind = switch (a.kind) {
         DashboardAlertKind.freshness ||
         DashboardAlertKind.lowStock => AlertKind.freshness,
+        DashboardAlertKind.order ||
         DashboardAlertKind.collection => AlertKind.collection,
         DashboardAlertKind.priceTip ||
         DashboardAlertKind.pendingQc => AlertKind.tip,
       };
       final icon = switch (a.kind) {
         DashboardAlertKind.freshness => Symbols.schedule_rounded,
+        DashboardAlertKind.order => Symbols.shopping_bag_rounded,
         DashboardAlertKind.collection => Symbols.payments_rounded,
         DashboardAlertKind.priceTip => Symbols.lightbulb_rounded,
         DashboardAlertKind.pendingQc => Symbols.rate_review_rounded,

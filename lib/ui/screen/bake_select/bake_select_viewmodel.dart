@@ -33,8 +33,13 @@ class BakeSelectViewModel extends BaseViewModel with NavigatorMixin {
   RecipeVersionSummary? get selectedVersion =>
       _versions.isEmpty ? null : _versions[_selectedVersionIndex];
 
-  Future<void> init() async {
+  Future<void> init({String? initialProductId}) async {
     await runBusyFuture(_loadProducts());
+    if (initialProductId != null) {
+      await selectProduct(
+        _products.indexWhere((p) => p.product.id == initialProductId),
+      );
+    }
     // Sin recetas: abrir de una el editor para crear la primera.
     if (_products.isEmpty && !_offeredCreateRecipe) {
       _offeredCreateRecipe = true;

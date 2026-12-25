@@ -14,10 +14,14 @@ class NotificationPermissionView
   const NotificationPermissionView({
     super.key,
     this.fromBakeFlow = false,
+    this.fromOrder = false,
     this.autoContinue = false,
   });
 
   final bool fromBakeFlow;
+
+  /// Se pide tras guardar un encargo: habla del recordatorio, no del horno.
+  final bool fromOrder;
 
   /// Si es true, cierra sola tras activar o saltar (onboarding / hornear).
   final bool autoContinue;
@@ -107,6 +111,8 @@ class NotificationPermissionView
                                   : perm ==
                                         AppNotificationPermissionState.denied
                                   ? Symbols.notifications_off_rounded
+                                  : fromOrder
+                                  ? Symbols.notifications_rounded
                                   : Symbols.oven_gen_rounded,
                               size: 40,
                               color:
@@ -126,7 +132,9 @@ class NotificationPermissionView
                         ),
                         verticalSpaceS,
                         Text(
-                          l10n.permGrantedBody,
+                          fromOrder
+                              ? l10n.permOrderGrantedBody
+                              : l10n.permGrantedBody,
                           style: context.text.body.copyWith(
                             color: colors.onSurfaceVariant,
                           ),
@@ -141,7 +149,9 @@ class NotificationPermissionView
                         ),
                         verticalSpaceS,
                         Text(
-                          l10n.permDeniedBody,
+                          fromOrder
+                              ? l10n.permOrderDeniedBody
+                              : l10n.permDeniedBody,
                           style: context.text.body.copyWith(
                             color: colors.onSurfaceVariant,
                           ),
@@ -149,13 +159,13 @@ class NotificationPermissionView
                         ),
                       ] else ...[
                         Text(
-                          l10n.permTitle,
+                          fromOrder ? l10n.permOrderTitle : l10n.permTitle,
                           style: context.text.title,
                           textAlign: TextAlign.center,
                         ),
                         verticalSpaceS,
                         Text(
-                          l10n.permBody,
+                          fromOrder ? l10n.permOrderBody : l10n.permBody,
                           style: context.text.body.copyWith(
                             color: colors.onSurfaceVariant,
                           ),
@@ -170,7 +180,9 @@ class NotificationPermissionView
                               _PermBullet(
                                 icon: Symbols.touch_app_rounded,
                                 title: l10n.permStep1Title,
-                                body: l10n.permStep1Body,
+                                body: fromOrder
+                                    ? l10n.permOrderStepBody
+                                    : l10n.permStep1Body,
                               ),
                               verticalSpaceM,
                               const AppDivider(),

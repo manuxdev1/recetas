@@ -40,6 +40,10 @@ abstract final class QuantityFormat {
     return '${decimal(value, locale: locale)} $unit';
   }
 
+  /// Formatea una hora del día en minutos desde medianoche, p. ej. `15:05`.
+  static String clock(int minutes) =>
+      '${minutes ~/ 60}:${(minutes % 60).toString().padLeft(2, '0')}';
+
   /// Formatea mm:ss para temporizadores de horno, p. ej. `12:40`.
   static String mmss(Duration duration) {
     final totalSeconds = duration.isNegative ? 0 : duration.inSeconds;

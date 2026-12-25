@@ -48,9 +48,10 @@ void main() {
         'oz': {'lb', 'g', 'kg', 'taza', 'cda'},
         'kg': {'lb', 'oz', 'g', 'taza', 'cda'},
         'g': {'lb', 'oz', 'kg', 'taza', 'cda'},
-        'L': {'taza', 'cda', 'ml', 'botella'},
-        'ml': {'L', 'taza', 'cda', 'botella'},
-        'botella': {'cda', 'taza', 'ml', 'L'},
+        'L': {'taza', 'cda', 'ml'},
+        'ml': {'L', 'taza', 'cda'},
+        // Cada botella trae lo suyo: sin equivalencia propia no se adivina.
+        'botella': <String>{},
         'u': <String>{},
         'paquete': <String>{},
       };
@@ -75,6 +76,33 @@ void main() {
       expect(convertible({'kg': 1}), isTrue);
       expect(convertible({'kg': 0}), isFalse);
       expect(convertible({'g': 900}), isFalse);
+    });
+
+    test('una botella se pregunta, salvo que el insumo ya la tenga', () {
+      final vanilla = _supply('Vainilla', buyUnit: 'botella', price: 800);
+      final lines = [_ing('Vainilla', 1, 'cda')];
+      final review = _review(lines, [vanilla]);
+      final line = review.lines.single;
+      expect(review.stateOf(line), ImportLineState.needsEquivalence);
+      // 400 ml, no los 750 de la tabla: 26,67 cucharadas.
+      review.setEquivalence(line.id, 400 / 15);
+      expect(review.neededInBuyUnit(vanilla.id), closeTo(15 / 400, 1e-9));
+
+      final known = _review(
+        lines,
+        [vanilla],
+        {
+          vanilla.id: {'cda': 20},
+        },
+      );
+      expect(known.neededInBuyUnit(vanilla.id), closeTo(1 / 20, 1e-9));
+
+      final rum = _supply('Ron', buyUnit: 'L');
+      final byBottle = _review([_ing('Ron', 1, 'botella')], [rum]);
+      expect(
+        byBottle.stateOf(byBottle.lines.single),
+        ImportLineState.needsEquivalence,
+      );
     });
   });
 

@@ -12,7 +12,7 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
       _customPath = databasePath;
 
   static const String _dbName = 'recetas.db';
-  static const int _dbVersion = 7;
+  static const int _dbVersion = 8;
   static const String _backupSuffix = '.pre_sample';
 
   /// Archivos que acompañan a la base y se mueven con ella al reemplazarla.
@@ -90,6 +90,9 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
     }
     if (oldVersion < 7) {
       await _createV7Changes(database);
+    }
+    if (oldVersion < 8) {
+      await _createV8Changes(database);
     }
   }
 
@@ -319,6 +322,42 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
     await _createV5Changes(database);
     await _createV6Changes(database);
     await _createV7Changes(database);
+    await _createV8Changes(database);
+  }
+
+  /// Incorpora los encargos de clientes. Un producto con encargos no se puede
+  /// borrar. El día va como texto `AAAA-MM-DD` para no depender de la zona
+  /// horaria; `advance_received_at` y `closed_at` dicen en qué día cuenta cada
+  /// movimiento de dinero.
+  Future<void> _createV8Changes(Database database) async {
+    await database.execute('''
+      CREATE TABLE IF NOT EXISTS orders (
+        id TEXT PRIMARY KEY,
+        customer_name TEXT NOT NULL,
+        contact TEXT,
+        note TEXT,
+        due_day TEXT NOT NULL,
+        due_minutes INTEGER,
+        status TEXT NOT NULL,
+        advance_cup INTEGER NOT NULL DEFAULT 0,
+        advance_method TEXT,
+        advance_received_at INTEGER,
+        advance_kept INTEGER NOT NULL DEFAULT 0,
+        closed_at INTEGER,
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL
+      )
+    ''');
+    await database.execute('''
+      CREATE TABLE IF NOT EXISTS order_lines (
+        id TEXT PRIMARY KEY,
+        order_id TEXT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+        product_id TEXT NOT NULL REFERENCES products(id),
+        units INTEGER NOT NULL,
+        unit_price_cup INTEGER NOT NULL,
+        sort_order INTEGER NOT NULL DEFAULT 0
+      )
+    ''');
   }
 
   /// Incorpora cómo se hace cada receta y la página de donde salió (S42/S43).
@@ -446,6 +485,8 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
     await db.transaction((txn) async {
       const tables = [
         'dismissed_alerts',
+        'order_lines',
+        'orders',
         'losses',
         'sales',
         'settlements',
@@ -485,6 +526,7 @@ class LocalDatabaseImplDt implements LocalDatabaseDt {
       'deliveries',
       'selling_points',
       'supply_purchases',
+      'orders',
     ];
     for (final table in probes) {
       final rows = await database.rawQuery('SELECT 1 FROM $table LIMIT 1');

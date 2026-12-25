@@ -15,7 +15,7 @@ Aplicación móvil Android e iOS (Flutter) para un panadero artesanal que vende 
 - **Arquitectura:** Clean Architecture + MVVM modularizada por capas (`domain`, `data`, `di`, `ui`).
 - **State management:** Stacked (`BaseViewModel`, `IndexTrackingViewModel`, `StackedView`, `StackedRouter`).
 - **DI:** GetIt (`lib/di/`, instancia global `getIt`) con registros separados por capa (`appLocator`, `dataLocator`, `domainLocator`, `viewLocator`).
-- **Persistencia local:** `sqflite` (`LocalDatabaseDt` / `LocalDatabaseImplDt`, base `recetas.db` versión 7 con 22 tablas) + `shared_preferences` (`LocalPreferencesDt`).
+- **Persistencia local:** `sqflite` (`LocalDatabaseDt` / `LocalDatabaseImplDt`, base `recetas.db` versión 8 con 24 tablas) + `shared_preferences` (`LocalPreferencesDt`).
 - **UI reactiva local:** `flutter_hooks` (`HookWidget`) para widgets puramente visuales.
 - **Localización:** `flutter_localizations` + `gen-l10n` (`es` plantilla + `en`).
 - **Dirección visual:** `1b Papel de panadería` + barra inferior `2c Etiqueta colgante` (`handoff/CLAUDE.md`).
@@ -27,11 +27,11 @@ View → ViewModel → Repository → DataSource → (LocalDatabaseDt | LocalPre
 
 ---
 
-## Esquema SQLite (`recetas.db`, versión 7)
+## Esquema SQLite (`recetas.db`, versión 8)
 Tablas creadas en `LocalDatabaseImplDt._onCreate` / `_onUpgrade`:
 - **Configuración de catálogo, insumos y almacén:** `exchange_rates`, `supplies` (con `stock_quantity` y `min_stock`), `supply_purchases`, `supply_conversions`, `supply_movements`, `products`, `recipe_versions` (con `preparation_notes` y `source_url`), `recipe_ingredients`, `recipe_stages`.
 - **Producción y calidad:** `batches`, `batch_ingredients`, `batch_extra_costs`, `batch_stages`, `batch_events`, `quality_checks` (con `photo_path` y `voice_note_path`).
-- **Ventas, lugares y avisos:** `selling_points`, `selling_point_prices`, `deliveries`, `settlements`, `sales` (con `sale_group_id`), `losses`, `dismissed_alerts`.
+- **Ventas, lugares y avisos:** `selling_points`, `selling_point_prices`, `deliveries`, `settlements`, `sales` (con `sale_group_id`), `losses`, `dismissed_alerts`, `orders`, `order_lines`.
 
 ---
 
@@ -46,6 +46,7 @@ Tablas creadas en `LocalDatabaseImplDt._onCreate` / `_onUpgrade`:
   - `CatalogDt` / `CatalogRepository` (`registerLazySingleton`).
   - `BatchDt` / `BatchRepository` (`registerLazySingleton`).
   - `CommerceDt` / `CommerceRepository` (`registerLazySingleton`).
+  - `OrderDt` / `OrderRepository` (`registerLazySingleton`; escribe la venta de cada entrega con `CommerceDt.insertMixedSaleRows`).
   - `DashboardDt` / `DashboardRepository` (`registerLazySingleton`).
   - `NotificationsDt` / `NotificationsRepository` (`registerLazySingleton`, inicializado en bootstrap; `flutter_local_notifications` + `timezone` con degradación segura en tests).
   - `MediaDt` / `MediaRepository` (`registerLazySingleton`; `image_picker`, `record`, `audioplayers` y `path_provider` con degradación segura en tests).
@@ -98,6 +99,9 @@ Tablas creadas en `LocalDatabaseImplDt._onCreate` / `_onUpgrade`:
     MaterialRoute(page: MixedSaleView),
     MaterialRoute(page: SaleDetailView),
     MaterialRoute(page: LossView),
+    MaterialRoute(page: OrdersView),
+    MaterialRoute(page: OrderDetailView),
+    MaterialRoute(page: OrderEditorView),
     MaterialRoute(page: ComponentGalleryView),
   ],
 )
@@ -129,6 +133,7 @@ Las 5 pestañas (`HomeView`, `BatchesView`, `SalesView`, `RecipesView`, `Supplie
 - [x] **Precio por envase y comparador de ofertas:** `PackageOffer` / `OfferComparison` (dominio puro) y hoja compartida `showPackagePriceSheet` en **S52**, **S53** y el alta rápida: con cuántos envases son, cuánto trae cada uno y el total, saca el precio por unidad. Los insumos nuevos se guardan por `L`, `kg`, `lb` o `u` (nunca `ml`, `g` ni `oz`, porque el precio es un entero en CUP); los existentes conservan su unidad y se avisa si el redondeo supera 1 %. `OfferCompareView` (desde **S50**) compara dos ofertas por la misma unidad, sin guardar nada.
 - [x] **Compartir y abrir recetas (sin backend):** **S42** «Compartir receta» crea un `.zip` (`receta.json` + `foto.png`, sin precios, costos, ventas ni ids) y abre la hoja del sistema; **S40** «Traer receta» → «De un archivo» lo valida y abre `RecipeImportView`, que compara cada ingrediente con los insumos guardados (`SupplyMatcher`, `RecipeImportReview`) y deja cambiarlo, agregarlo, anotarlo para comprar o quitarlo. Todo se guarda en una sola transacción. Cualquier otra fuente (como un buscador) solo tiene que armar un `ImportedRecipe` y abrir esa pantalla. `UnitConverter.toBuyUnitFactor` devuelve 1.0 si no conoce el par de unidades: antes de confiar en él, usar `SupplyCostMath.isConvertible`.
 - [x] **Traer una receta de un enlace o de un texto (único uso de internet):** **S40** «Traer receta» → «De una página o un texto» abre `RecipePasteView`: un solo campo y `RecipeSourceRepository.read` decide si es enlace (`WebLink`) o texto (`RecipeTextParser`). `RecipeWebDt` baja la página (solo https, 15 s, 5 MB, 5 redirecciones) y `RecipePageDto` busca la receta en JSON-LD, microdatos y por último en lo que se ve; `IngredientLineParser` lee cada renglón y deja en `null` lo que no está claro. La foto de la página no se baja. «Cómo se hace» y el enlace se guardan en la versión (S42, S43) y viajan al clonarla y en el archivo compartido.
+- [x] **Encargos de clientes:** desde **S30** «Encargos» (`OrdersView` → `OrderEditorView` / `OrderDetailView`), con aviso en Inicio y recordatorio **N5** (lo programa `AppViewModel` al abrir la app y con cada cambio, así vuelve tras recuperar una copia). **Dinero:** no hay libro aparte. Entregar crea ventas normales por el precio completo (grupo `sg_order_<id>`) y `queryOrderMoneyMoves` saca de las columnas del encargo lo que falta para cuadrar: +adelanto el día que entró, −adelanto al entregar o devolver, y ganancia al quedárselo. Todo cálculo nuevo de `Bolsillo` o `Ganancia real` debe sumar esos movimientos. Borrar la venta reabre el encargo; esas ventas no se editan ni se restauran sueltas. `OrderNeeds.calculate` (dominio puro) reparte lo de casa del encargo más próximo al más lejano y da lo que falta hornear.
 
 ### Sonido iOS — causa raíz (2026-12-10)
 

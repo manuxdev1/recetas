@@ -16,7 +16,8 @@ class CommerceRepositoryImpl implements CommerceRepository {
   @override
   Stream<void> get watchChanges => _changesController.stream;
 
-  void _notifyChanged() {
+  @override
+  void notifyChanged() {
     if (!_changesController.isClosed) {
       _changesController.add(null);
     }
@@ -35,14 +36,14 @@ class CommerceRepositoryImpl implements CommerceRepository {
     final dto = await _datasource.insertQuickSale(
       QuickSaleDraftDto.fromDomain(draft),
     );
-    _notifyChanged();
+    notifyChanged();
     return dto.toDomain();
   }
 
   @override
   Future<void> undoQuickSale(RecordedSale sale) async {
     await _datasource.deleteSalesByIds(sale.saleIds);
-    _notifyChanged();
+    notifyChanged();
   }
 
   @override
@@ -68,7 +69,7 @@ class CommerceRepositoryImpl implements CommerceRepository {
       sellingPointId: sellingPointId,
       lines: lines.map(DeliveryLineDraftDto.fromDomain).toList(),
     );
-    _notifyChanged();
+    notifyChanged();
     return dto.toDomain();
   }
 
@@ -85,7 +86,7 @@ class CommerceRepositoryImpl implements CommerceRepository {
     final dto = await _datasource.insertSettlement(
       CloseSettlementDraftDto.fromDomain(draft),
     );
-    _notifyChanged();
+    notifyChanged();
     return dto.toDomain();
   }
 
@@ -114,7 +115,7 @@ class CommerceRepositoryImpl implements CommerceRepository {
     final dto = await _datasource.upsertSellingPoint(
       SellingPointDraftDto.fromDomain(draft),
     );
-    _notifyChanged();
+    notifyChanged();
     return dto.toDomain();
   }
 
@@ -123,7 +124,7 @@ class CommerceRepositoryImpl implements CommerceRepository {
     final dto = await _datasource.insertPlaceReturn(
       PlaceReturnDraftDto.fromDomain(draft),
     );
-    _notifyChanged();
+    notifyChanged();
     return dto.toDomain();
   }
 
@@ -132,14 +133,14 @@ class CommerceRepositoryImpl implements CommerceRepository {
     final dto = await _datasource.insertMixedSale(
       MixedSaleDraftDto.fromDomain(draft),
     );
-    _notifyChanged();
+    notifyChanged();
     return dto.toDomain();
   }
 
   @override
   Future<void> undoMixedSale(RecordedMixedSale sale) async {
     await _datasource.deleteSalesByIds(sale.saleIds);
-    _notifyChanged();
+    notifyChanged();
   }
 
   @override
@@ -153,14 +154,14 @@ class CommerceRepositoryImpl implements CommerceRepository {
     final dto = await _datasource.updateSingleProductSale(
       UpdateSaleDraftDto.fromDomain(draft),
     );
-    _notifyChanged();
+    notifyChanged();
     return dto?.toDomain();
   }
 
   @override
   Future<List<SaleRowBackup>> deleteSaleGroup(String saleGroupId) async {
     final rows = await _datasource.deleteSaleGroup(saleGroupId);
-    _notifyChanged();
+    notifyChanged();
     return rows.map((e) => e.toDomain()).toList();
   }
 
@@ -169,7 +170,7 @@ class CommerceRepositoryImpl implements CommerceRepository {
     await _datasource.restoreSaleRows(
       rows.map(SaleRowBackupDto.fromDomain).toList(),
     );
-    _notifyChanged();
+    notifyChanged();
   }
 
   @override
@@ -181,14 +182,14 @@ class CommerceRepositoryImpl implements CommerceRepository {
   @override
   Future<RecordedLoss> recordLoss(LossDraft draft) async {
     final dto = await _datasource.insertLoss(LossDraftDto.fromDomain(draft));
-    _notifyChanged();
+    notifyChanged();
     return dto.toDomain();
   }
 
   @override
   Future<void> undoLoss(RecordedLoss loss) async {
     await _datasource.undoLoss(RecordedLossDto.fromDomain(loss));
-    _notifyChanged();
+    notifyChanged();
   }
 
   @override

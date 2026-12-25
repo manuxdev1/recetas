@@ -4,7 +4,14 @@ enum DashboardPeriod { week, month }
 
 enum PocketTone { stockInvestment, marginLoss, healthy }
 
-enum DashboardAlertKind { freshness, collection, priceTip, pendingQc, lowStock }
+enum DashboardAlertKind {
+  order,
+  freshness,
+  collection,
+  priceTip,
+  pendingQc,
+  lowStock,
+}
 
 enum DashboardAlertGroup { today, tips, prices, shopping }
 
@@ -15,6 +22,7 @@ enum DashboardAlertAction {
   deliverPlace,
   openPurchase,
   openShoppingList,
+  openOrder,
 }
 
 /// Aviso o consejo accionable mostrado en Inicio (S10) y Avisos y consejos (S11).
@@ -31,6 +39,7 @@ class DashboardAlert {
     this.targetSellingPointId,
     this.targetProductId,
     this.targetSupplyId,
+    this.targetOrderId,
     this.suggestedUnits,
   });
 
@@ -45,6 +54,7 @@ class DashboardAlert {
   final String? targetSellingPointId;
   final String? targetProductId;
   final String? targetSupplyId;
+  final String? targetOrderId;
   final int? suggestedUnits;
 }
 
@@ -52,7 +62,7 @@ class DashboardAlert {
 class DashboardSnapshot {
   const DashboardSnapshot({
     required this.period,
-    required this.hasAnyBatches,
+    required this.hasAnyActivity,
     required this.hasSupplies,
     required this.hasProducts,
     required this.realProfitCup,
@@ -68,7 +78,9 @@ class DashboardSnapshot {
   });
 
   final DashboardPeriod period;
-  final bool hasAnyBatches;
+
+  /// Hay alguna tanda o algún encargo: ya hay algo que mostrar en Inicio.
+  final bool hasAnyActivity;
   final bool hasSupplies;
   final bool hasProducts;
   final int realProfitCup;

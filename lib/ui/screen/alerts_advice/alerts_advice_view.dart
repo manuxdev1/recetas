@@ -163,6 +163,7 @@ class _DetailedAlertCard extends StatelessWidget {
     final bg = switch (alert.kind) {
       DashboardAlertKind.freshness ||
       DashboardAlertKind.lowStock => colors.tertiary,
+      DashboardAlertKind.order ||
       DashboardAlertKind.collection ||
       DashboardAlertKind.pendingQc => colors.secondaryContainer,
       DashboardAlertKind.priceTip => colors.surface,
@@ -170,12 +171,14 @@ class _DetailedAlertCard extends StatelessWidget {
     final fg = switch (alert.kind) {
       DashboardAlertKind.freshness ||
       DashboardAlertKind.lowStock => colors.onTertiary,
+      DashboardAlertKind.order ||
       DashboardAlertKind.collection ||
       DashboardAlertKind.pendingQc => colors.onSecondaryContainer,
       DashboardAlertKind.priceTip => colors.onSurface,
     };
     final icon = switch (alert.kind) {
       DashboardAlertKind.freshness => Symbols.schedule_rounded,
+      DashboardAlertKind.order => Symbols.shopping_bag_rounded,
       DashboardAlertKind.collection => Symbols.storefront_rounded,
       DashboardAlertKind.pendingQc => Symbols.fact_check_rounded,
       DashboardAlertKind.priceTip => Symbols.trending_up_rounded,
@@ -188,6 +191,7 @@ class _DetailedAlertCard extends StatelessWidget {
       DashboardAlertAction.deliverPlace => l10n.alertsActionDeliver,
       DashboardAlertAction.openPurchase => l10n.alertsActionSupply,
       DashboardAlertAction.openShoppingList => l10n.alertsActionShoppingList,
+      DashboardAlertAction.openOrder => l10n.alertsActionOrder,
     };
 
     return AppCard(

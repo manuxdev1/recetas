@@ -153,9 +153,7 @@ class BatchDetailViewModel extends BaseViewModel with NavigatorMixin {
   void openMovement(BatchMovement movement) {
     if (movement.kind == BatchMovementKind.homeSale &&
         movement.saleGroupId != null) {
-      navigationService.navigateToSaleDetailView(
-        saleOrGroupId: movement.saleGroupId!,
-      );
+      openSale(movement.saleGroupId!);
     }
   }
 

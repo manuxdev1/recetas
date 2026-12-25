@@ -194,7 +194,7 @@ void main() {
     );
   });
 
-  test('de la versión 6 a la 7 no se pierde nada', () async {
+  test('desde la versión 6 no se pierde nada', () async {
     final (productId, supplyId) = await seed();
     final saved = await save(productId: productId, supplyId: supplyId);
     for (final column in ['preparation_notes', 'source_url']) {
@@ -208,7 +208,7 @@ void main() {
     await db.close();
 
     await db.init();
-    expect(await db.db.getVersion(), 7);
+    expect(await db.db.getVersion(), 8);
     for (final MapEntry(:key, :value) in before.entries) {
       expect(await db.db.query(key), value);
     }

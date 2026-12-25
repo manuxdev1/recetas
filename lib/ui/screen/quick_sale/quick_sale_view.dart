@@ -142,6 +142,18 @@ class QuickSaleView extends StackedView<QuickSaleViewModel> {
                               )
                             : const SizedBox.shrink(),
                       ),
+                      if (viewModel.promisedUnitsTouched > 0) ...[
+                        verticalSpaceS,
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          child: Text(
+                            l10n.salePromisedNotice(
+                              viewModel.promisedUnitsTouched,
+                            ),
+                            style: context.text.help,
+                          ),
+                        ),
+                      ],
                       verticalSpaceM,
                       _BatchAllocationRow(
                         allocations: viewModel.batchAllocations,

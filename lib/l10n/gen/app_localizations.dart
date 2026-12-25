@@ -7399,6 +7399,576 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Pon cuánto pagaste'**
   String get purchaseEnterPaidCta;
+
+  /// No description provided for @ordersTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Encargos'**
+  String get ordersTitle;
+
+  /// No description provided for @ordersPending.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{Anota lo que te piden} =1{1 por entregar} other{{count} por entregar}}'**
+  String ordersPending(int count);
+
+  /// No description provided for @ordersNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo encargo'**
+  String get ordersNew;
+
+  /// No description provided for @ordersEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no hay encargos'**
+  String get ordersEmptyTitle;
+
+  /// No description provided for @ordersEmptyBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Anota quién te pidió, cuánto y para cuándo. Te lo recordamos y te decimos si hay que hornear.'**
+  String get ordersEmptyBody;
+
+  /// No description provided for @ordersGroupOverdue.
+  ///
+  /// In es, this message translates to:
+  /// **'Atrasados'**
+  String get ordersGroupOverdue;
+
+  /// No description provided for @ordersGroupLater.
+  ///
+  /// In es, this message translates to:
+  /// **'Más adelante'**
+  String get ordersGroupLater;
+
+  /// No description provided for @ordersGroupFinished.
+  ///
+  /// In es, this message translates to:
+  /// **'Terminados'**
+  String get ordersGroupFinished;
+
+  /// No description provided for @orderDayTomorrow.
+  ///
+  /// In es, this message translates to:
+  /// **'Mañana'**
+  String get orderDayTomorrow;
+
+  /// No description provided for @orderDueWithTime.
+  ///
+  /// In es, this message translates to:
+  /// **'{day} · {time}'**
+  String orderDueWithTime(String day, String time);
+
+  /// No description provided for @orderDelivered.
+  ///
+  /// In es, this message translates to:
+  /// **'Entregado'**
+  String get orderDelivered;
+
+  /// No description provided for @orderCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelado'**
+  String get orderCancelled;
+
+  /// No description provided for @orderProductUnits.
+  ///
+  /// In es, this message translates to:
+  /// **'{units} {product}'**
+  String orderProductUnits(int units, String product);
+
+  /// No description provided for @orderAtHome.
+  ///
+  /// In es, this message translates to:
+  /// **'En casa: {count}'**
+  String orderAtHome(int count);
+
+  /// No description provided for @orderPromisedBefore.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} ya son de encargos anteriores'**
+  String orderPromisedBefore(int count);
+
+  /// No description provided for @orderToBake.
+  ///
+  /// In es, this message translates to:
+  /// **'Falta hornear {count}'**
+  String orderToBake(int count);
+
+  /// No description provided for @orderCovered.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo'**
+  String get orderCovered;
+
+  /// No description provided for @orderEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar encargo'**
+  String get orderEditTitle;
+
+  /// No description provided for @orderWhatLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué te pidió?'**
+  String get orderWhatLabel;
+
+  /// No description provided for @orderNoProductsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Primero crea una receta'**
+  String get orderNoProductsTitle;
+
+  /// No description provided for @orderNoProductsBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Los encargos se hacen con tus productos.'**
+  String get orderNoProductsBody;
+
+  /// No description provided for @orderNoProductsCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear receta'**
+  String get orderNoProductsCta;
+
+  /// No description provided for @orderUnitPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'{price} CUP cada uno'**
+  String orderUnitPrice(String price);
+
+  /// No description provided for @orderSetPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Ponle precio'**
+  String get orderSetPrice;
+
+  /// No description provided for @orderUnitPriceKeypad.
+  ///
+  /// In es, this message translates to:
+  /// **'Precio de cada uno'**
+  String get orderUnitPriceKeypad;
+
+  /// No description provided for @orderWhoLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Quién?'**
+  String get orderWhoLabel;
+
+  /// No description provided for @orderWhoHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del cliente'**
+  String get orderWhoHint;
+
+  /// No description provided for @orderWhenLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Para cuándo?'**
+  String get orderWhenLabel;
+
+  /// No description provided for @orderOtherDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Otro día'**
+  String get orderOtherDay;
+
+  /// No description provided for @orderAddTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Poner hora'**
+  String get orderAddTime;
+
+  /// No description provided for @orderRemoveTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar la hora'**
+  String get orderRemoveTime;
+
+  /// No description provided for @orderMoreCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Adelanto, teléfono o nota'**
+  String get orderMoreCta;
+
+  /// No description provided for @orderAdvance.
+  ///
+  /// In es, this message translates to:
+  /// **'Adelanto'**
+  String get orderAdvance;
+
+  /// No description provided for @orderAdvanceHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Entra al bolsillo hoy. Será ganancia cuando entregues.'**
+  String get orderAdvanceHelp;
+
+  /// No description provided for @orderAdvanceEditHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Si lo cambias, corrige lo que ya habías anotado ese día.'**
+  String get orderAdvanceEditHelp;
+
+  /// No description provided for @orderAdvanceTooHigh.
+  ///
+  /// In es, this message translates to:
+  /// **'El adelanto no puede pasar de {total} CUP, que es el total.'**
+  String orderAdvanceTooHigh(String total);
+
+  /// No description provided for @orderContactLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Teléfono o dirección'**
+  String get orderContactLabel;
+
+  /// No description provided for @orderContactCopied.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiado'**
+  String get orderContactCopied;
+
+  /// No description provided for @orderNoteLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nota'**
+  String get orderNoteLabel;
+
+  /// No description provided for @orderNoteHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin nueces, para un cumpleaños…'**
+  String get orderNoteHint;
+
+  /// No description provided for @orderTotal.
+  ///
+  /// In es, this message translates to:
+  /// **'Total'**
+  String get orderTotal;
+
+  /// No description provided for @orderToCollect.
+  ///
+  /// In es, this message translates to:
+  /// **'Al entregar cobras {amount} CUP'**
+  String orderToCollect(String amount);
+
+  /// No description provided for @orderSaveCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar encargo'**
+  String get orderSaveCta;
+
+  /// No description provided for @orderNeedProduct.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige qué te pidió'**
+  String get orderNeedProduct;
+
+  /// No description provided for @orderNeedPrice.
+  ///
+  /// In es, this message translates to:
+  /// **'Ponle precio a cada producto'**
+  String get orderNeedPrice;
+
+  /// No description provided for @orderNeedName.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe quién te lo pidió'**
+  String get orderNeedName;
+
+  /// No description provided for @orderNeedDay.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige para qué día'**
+  String get orderNeedDay;
+
+  /// No description provided for @orderNeedAdvance.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisa el adelanto'**
+  String get orderNeedAdvance;
+
+  /// No description provided for @orderSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Encargo guardado'**
+  String get orderSaved;
+
+  /// No description provided for @orderSaveError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo guardar. Inténtalo otra vez.'**
+  String get orderSaveError;
+
+  /// No description provided for @orderDiscardTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Salir sin guardar?'**
+  String get orderDiscardTitle;
+
+  /// No description provided for @orderDiscardBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que escribiste de este encargo se pierde.'**
+  String get orderDiscardBody;
+
+  /// No description provided for @orderDiscardCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Salir'**
+  String get orderDiscardCta;
+
+  /// No description provided for @orderDiscardKeep.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguir aquí'**
+  String get orderDiscardKeep;
+
+  /// No description provided for @orderDetailTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Encargo de {name}'**
+  String orderDetailTitle(String name);
+
+  /// No description provided for @orderNotFoundTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Este encargo ya no está'**
+  String get orderNotFoundTitle;
+
+  /// No description provided for @orderNotFoundBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Puede que hayas borrado tus datos o recuperado una copia.'**
+  String get orderNotFoundBody;
+
+  /// No description provided for @orderPaidBefore.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya te dio (adelanto)'**
+  String get orderPaidBefore;
+
+  /// No description provided for @orderRemaining.
+  ///
+  /// In es, this message translates to:
+  /// **'Cobras al entregar'**
+  String get orderRemaining;
+
+  /// No description provided for @orderCollected.
+  ///
+  /// In es, this message translates to:
+  /// **'Cobraste al entregar'**
+  String get orderCollected;
+
+  /// No description provided for @orderDeliverCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Entregar'**
+  String get orderDeliverCta;
+
+  /// No description provided for @orderEditCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar'**
+  String get orderEditCta;
+
+  /// No description provided for @orderCancelCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar encargo'**
+  String get orderCancelCta;
+
+  /// No description provided for @orderDeliverTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Entregar a {name}?'**
+  String orderDeliverTitle(String name);
+
+  /// No description provided for @orderDeliverBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Se anota como una venta y bajan las unidades que hay en casa.'**
+  String get orderDeliverBody;
+
+  /// No description provided for @orderDeliverUsesOthers.
+  ///
+  /// In es, this message translates to:
+  /// **'Vas a usar unidades que eran para un encargo anterior.'**
+  String get orderDeliverUsesOthers;
+
+  /// No description provided for @orderDeliverConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Entregar y cobrar {amount} CUP'**
+  String orderDeliverConfirm(String amount);
+
+  /// No description provided for @orderDeliverConfirmPaid.
+  ///
+  /// In es, this message translates to:
+  /// **'Entregar, ya está pagado'**
+  String get orderDeliverConfirmPaid;
+
+  /// No description provided for @orderDeliveredSnack.
+  ///
+  /// In es, this message translates to:
+  /// **'Entregado. Entraron {amount} CUP.'**
+  String orderDeliveredSnack(String amount);
+
+  /// No description provided for @orderShortTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no te alcanza'**
+  String get orderShortTitle;
+
+  /// No description provided for @orderShortLine.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Falta 1 de {product}} other{Faltan {count} de {product}}}'**
+  String orderShortLine(int count, String product);
+
+  /// No description provided for @orderShortBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Hornea lo que falta, o anota la tanda si ya la hiciste.'**
+  String get orderShortBody;
+
+  /// No description provided for @orderCancelTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cancelar este encargo?'**
+  String get orderCancelTitle;
+
+  /// No description provided for @orderCancelBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Deja de estar por entregar y no te avisamos más.'**
+  String get orderCancelBody;
+
+  /// No description provided for @orderCancelAdvanceTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Le devolviste los {amount} CUP del adelanto?'**
+  String orderCancelAdvanceTitle(String amount);
+
+  /// No description provided for @orderCancelReturned.
+  ///
+  /// In es, this message translates to:
+  /// **'Sí, se los devolví'**
+  String get orderCancelReturned;
+
+  /// No description provided for @orderCancelReturnedHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Hoy salen {amount} CUP de tu bolsillo.'**
+  String orderCancelReturnedHelp(String amount);
+
+  /// No description provided for @orderCancelKept.
+  ///
+  /// In es, this message translates to:
+  /// **'No, me quedé con ellos'**
+  String get orderCancelKept;
+
+  /// No description provided for @orderCancelKeptHelp.
+  ///
+  /// In es, this message translates to:
+  /// **'Se quedan en tu bolsillo y hoy cuentan como ganancia.'**
+  String get orderCancelKeptHelp;
+
+  /// No description provided for @orderCancelKeep.
+  ///
+  /// In es, this message translates to:
+  /// **'No cancelar'**
+  String get orderCancelKeep;
+
+  /// No description provided for @orderWasReturned.
+  ///
+  /// In es, this message translates to:
+  /// **'Devolviste el adelanto de {amount} CUP.'**
+  String orderWasReturned(String amount);
+
+  /// No description provided for @orderWasKept.
+  ///
+  /// In es, this message translates to:
+  /// **'Te quedaste con el adelanto de {amount} CUP: ya es ganancia.'**
+  String orderWasKept(String amount);
+
+  /// No description provided for @orderUndoDelivery.
+  ///
+  /// In es, this message translates to:
+  /// **'Deshacer la entrega'**
+  String get orderUndoDelivery;
+
+  /// No description provided for @orderUndoDeliveryBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Se borra la venta, las unidades vuelven a casa y el encargo queda por entregar. El adelanto sigue anotado.'**
+  String get orderUndoDeliveryBody;
+
+  /// No description provided for @orderReopen.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver a ponerlo por entregar'**
+  String get orderReopen;
+
+  /// No description provided for @orderReopenBody.
+  ///
+  /// In es, this message translates to:
+  /// **'El encargo vuelve a tu lista y el adelanto queda como antes de cancelar.'**
+  String get orderReopenBody;
+
+  /// No description provided for @orderReopenCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Sí, volver'**
+  String get orderReopenCta;
+
+  /// No description provided for @orderActionError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo hacer. Inténtalo otra vez.'**
+  String get orderActionError;
+
+  /// No description provided for @salePromisedNotice.
+  ///
+  /// In es, this message translates to:
+  /// **'De lo que hay en casa, {count} son para encargos.'**
+  String salePromisedNotice(int count);
+
+  /// No description provided for @alertsActionOrder.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver encargo'**
+  String get alertsActionOrder;
+
+  /// No description provided for @permOrderTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Te recordamos tus encargos'**
+  String get permOrderTitle;
+
+  /// No description provided for @permOrderBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu encargo ya está guardado. Si quieres, te avisamos la tarde antes de cada entrega.'**
+  String get permOrderBody;
+
+  /// No description provided for @permOrderStepBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Así te llega el recordatorio aunque la app esté cerrada.'**
+  String get permOrderStepBody;
+
+  /// No description provided for @permOrderGrantedBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Te avisaremos la tarde antes de cada encargo.'**
+  String get permOrderGrantedBody;
+
+  /// No description provided for @permOrderDeniedBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Los verás en Inicio cuando abras la app. Puedes activar los avisos luego en Ajustes.'**
+  String get permOrderDeniedBody;
 }
 
 class _AppLocalizationsDelegate

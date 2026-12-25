@@ -16,6 +16,7 @@ class SalesViewModel extends BaseViewModel with NavigatorMixin {
     this._commerceRepository,
     this._batchRepository,
     this._onboardingRepository,
+    this._orderRepository,
   ) {
     _commerceSub = _commerceRepository.watchChanges.listen((_) => load());
     _batchSub = _batchRepository.watchChanges.listen((_) => load());
@@ -25,6 +26,7 @@ class SalesViewModel extends BaseViewModel with NavigatorMixin {
   final CommerceRepository _commerceRepository;
   final BatchRepository _batchRepository;
   final OnboardingRepository _onboardingRepository;
+  final OrderRepository _orderRepository;
 
   StreamSubscription<void>? _commerceSub;
   StreamSubscription<void>? _batchSub;
@@ -32,9 +34,11 @@ class SalesViewModel extends BaseViewModel with NavigatorMixin {
 
   SalesFeedPeriod _period = SalesFeedPeriod.today;
   SalesOverview? _overview;
+  int _pendingOrders = 0;
 
   SalesFeedPeriod get period => _period;
   SalesOverview? get overview => _overview;
+  int get pendingOrders => _pendingOrders;
 
   Future<void> init() => load();
 
@@ -43,6 +47,7 @@ class SalesViewModel extends BaseViewModel with NavigatorMixin {
       _commerceRepository.getSalesOverview(_period),
       busyObject: 'sales_load',
     );
+    _pendingOrders = (await _orderRepository.getPendingOrders()).length;
     notifyListeners();
     notifyGuideSegmentReady('sales_tab');
   }
@@ -80,9 +85,15 @@ class SalesViewModel extends BaseViewModel with NavigatorMixin {
     navigationService.navigateToLossView();
   }
 
+  void openOrders() {
+    navigationService.navigateToOrdersView();
+  }
+
   void openSaleDetail(SalesActivityItem item) {
-    if (item.kind != SalesActivityKind.homeSale) return;
-    navigationService.navigateToSaleDetailView(saleOrGroupId: item.id);
+    if (item.kind == SalesActivityKind.homeSale) openSale(item.id);
+    if (item.kind == SalesActivityKind.orderAdvance) {
+      navigationService.navigateToOrderDetailView(orderId: item.id);
+    }
   }
 
   @override

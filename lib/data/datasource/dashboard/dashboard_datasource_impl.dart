@@ -1,17 +1,21 @@
 import 'package:recetas/core/core.dart';
 import 'package:recetas/data/datasource/batch/datasources.dart';
+import 'package:recetas/data/datasource/commerce/datasources.dart';
+import 'package:recetas/data/datasource/commerce/order_sql.dart';
 import 'package:recetas/data/datasource/dashboard/dashboard_datasource.dart';
 import 'package:recetas/data/datasource/local/datasources.dart';
 import 'package:recetas/data/model/dashboard/models.dart';
 import 'package:recetas/domain/model/catalog/models.dart';
+import 'package:recetas/domain/model/commerce/models.dart';
 import 'package:recetas/domain/model/dashboard/models.dart';
 
 /// Implementación SQLite de [DashboardDt] que consolida métricas reales.
 class DashboardImplDt implements DashboardDt {
-  DashboardImplDt(this._database, this._batchDatasource);
+  DashboardImplDt(this._database, this._batchDatasource, this._orderDatasource);
 
   final LocalDatabaseDt _database;
   final BatchDt _batchDatasource;
+  final OrderDt _orderDatasource;
 
   @override
   Future<DashboardSnapshotDto> fetchSnapshot(DashboardPeriod period) async {
@@ -20,10 +24,11 @@ class DashboardImplDt implements DashboardDt {
     final days = period == DashboardPeriod.week ? 7 : 30;
     final sinceMs = now.subtract(Duration(days: days)).millisecondsSinceEpoch;
 
-    final batchCountRow = await db.rawQuery(
-      'SELECT COUNT(*) AS cnt FROM batches',
+    // Se puede cobrar el adelanto de un encargo antes de la primera tanda.
+    final activityRow = await db.rawQuery(
+      'SELECT EXISTS(SELECT 1 FROM batches) OR EXISTS(SELECT 1 FROM orders) AS found',
     );
-    final hasAnyBatches = (batchCountRow.first['cnt']! as num).toInt() > 0;
+    final hasAnyActivity = activityRow.first['found'] == 1;
 
     final supCountRow = await db.rawQuery(
       'SELECT COUNT(*) AS cnt FROM supplies',
@@ -47,10 +52,10 @@ class DashboardImplDt implements DashboardDt {
 
     final activeOven = await _batchDatasource.fetchActiveOvenBatch();
 
-    if (!hasAnyBatches) {
+    if (!hasAnyActivity) {
       return DashboardSnapshotDto(
         period: period,
-        hasAnyBatches: false,
+        hasAnyActivity: false,
         hasSupplies: hasSupplies,
         hasProducts: hasProducts,
         realProfitCup: 0,
@@ -171,13 +176,18 @@ class DashboardImplDt implements DashboardDt {
     );
     final purchasesInPeriod = (purchaseAgg.first['total']! as num).toInt();
 
+    final orderMoves = await queryOrderMoneyMoves(db, fromMs: sinceMs);
+    final orderCash = orderMoves.fold(0, (sum, m) => sum + m.cashCup);
+    final orderEarned = orderMoves.fold(0, (sum, m) => sum + m.earnedCup);
+
     final realProfitCup =
-        (directRevenue + settledExpected) -
+        (directRevenue + settledExpected + orderEarned) -
         directSoldCost -
         settledCost -
         lossesCost -
         warehouseLossCost;
-    final pocketCup = (directRevenue + settledReceived) - purchasesInPeriod;
+    final pocketCup =
+        (directRevenue + settledReceived + orderCash) - purchasesInPeriod;
 
     final PocketTone pocketTone;
     if (realProfitCup >= 0 && pocketCup < 0) {
@@ -210,7 +220,7 @@ class DashboardImplDt implements DashboardDt {
 
     return DashboardSnapshotDto(
       period: period,
-      hasAnyBatches: true,
+      hasAnyActivity: true,
       hasSupplies: hasSupplies,
       hasProducts: hasProducts,
       realProfitCup: realProfitCup,
@@ -236,7 +246,10 @@ class DashboardImplDt implements DashboardDt {
         .map((e) => e['alert_key']! as String)
         .toSet();
 
-    final alerts = <DashboardAlertDto>[];
+    final alerts = <DashboardAlertDto>[
+      for (final alert in await _orderAlerts(now))
+        if (!dismissed.contains(alert.key)) alert,
+    ];
 
     // 1) Tandas pendientes de control de calidad
     final pendingRows = await db.rawQuery('''
@@ -527,6 +540,61 @@ class DashboardImplDt implements DashboardDt {
     return alerts;
   }
 
+  /// Encargos atrasados, de hoy y de mañana, con lo que falta para entregarlos.
+  Future<List<DashboardAlertDto>> _orderAlerts(DateTime now) async {
+    final orders = [
+      for (final dto in await _orderDatasource.fetchPendingOrders())
+        dto.toDomain(),
+    ];
+    if (orders.isEmpty) return const [];
+    final needs = OrderNeeds.calculate(
+      orders: orders,
+      stockAtHome: await _orderDatasource.fetchHomeStock(),
+    );
+    return [
+      for (final order in orders)
+        if (order.dueGroup(now) != OrderDueGroup.later)
+          _orderAlert(order, needs.forOrder(order.id), now),
+    ];
+  }
+
+  DashboardAlertDto _orderAlert(
+    CustomerOrder order,
+    List<OrderLineCoverage> coverage,
+    DateTime now,
+  ) {
+    final group = order.dueGroup(now);
+    final daysLeft = order.daysLeft(now);
+    final minutes = order.dueMinutes;
+    final time = minutes == null
+        ? ''
+        : ' a las ${QuantityFormat.clock(minutes)}';
+    final when = switch (daysLeft) {
+      1 => 'es para mañana$time.',
+      0 when group == OrderDueGroup.today => 'es para hoy$time.',
+      0 => 'era para hoy$time.',
+      -1 => 'era para ayer$time.',
+      _ => 'tiene ${-daysLeft} días de atraso.',
+    };
+    final missing = [
+      for (final line in coverage)
+        if (line.toBake > 0) '${line.toBake} ${line.productName.toLowerCase()}',
+    ];
+    return DashboardAlertDto(
+      // Con la fecha y el grupo: descartar «mañana» no esconde «hoy».
+      key:
+          'order_${order.id}_${order.dueDay.millisecondsSinceEpoch}_${group.name}',
+      kind: DashboardAlertKind.order,
+      actionKind: DashboardAlertAction.openOrder,
+      lead: 'Encargo de ${order.customerName}',
+      body: ': $when',
+      why: missing.isEmpty
+          ? 'Ya tienes todo en casa para entregarlo.'
+          : 'Te falta hornear ${missing.join(', ')}.',
+      targetOrderId: order.id,
+    );
+  }
+
   @override
   Future<void> insertDismissedAlert(String alertKey) async {
     await _database.db.rawInsert(
@@ -734,6 +802,22 @@ class DashboardImplDt implements DashboardDt {
       placeProfit['_warehouse'] = -warehouseLossCost;
     }
 
+    final orderMoves = await queryOrderMoneyMoves(
+      db,
+      fromMs: fromMs,
+      toMs: toMs,
+    );
+    totalCashIn += orderMoves.fold(0, (sum, m) => sum + m.cashCup);
+    final keptAdvances = orderMoves.fold(0, (sum, m) => sum + m.earnedCup);
+    totalExpectedRev += keptAdvances;
+    // Mismo renglón en los dos desgloses, para que sumen el total.
+    final keptAdvancesRow = ReportBreakdownRowDto(
+      title: 'Encargos cancelados',
+      subtitle: 'Adelantos que no devolviste',
+      profitCup: keptAdvances,
+      ratio: 0,
+    );
+
     final realProfitCup = totalExpectedRev - totalCostOfSoldAndLost;
     final pocketCup = totalCashIn - purchasesCup;
 
@@ -786,6 +870,7 @@ class DashboardImplDt implements DashboardDt {
           ratio: 0,
           isLossSummary: true,
         ),
+      if (keptAdvances > 0) keptAdvancesRow,
     ];
 
     final rawBatch = <ReportBreakdownRowDto>[];
@@ -815,6 +900,7 @@ class DashboardImplDt implements DashboardDt {
           profitCup: placeProfit[spId] ?? 0,
           ratio: 0,
         ),
+      if (keptAdvances > 0) keptAdvancesRow,
     ];
 
     return ReportsSnapshotDto(

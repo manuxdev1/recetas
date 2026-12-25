@@ -1,5 +1,6 @@
 import 'package:recetas/data/model/commerce/models.dart';
 import 'package:recetas/domain/model/commerce/models.dart';
+import 'package:sqflite/sqflite.dart';
 
 /// Contrato de acceso a datos SQLite para ventas, entregas y cuadres.
 abstract class CommerceDt {
@@ -39,6 +40,15 @@ abstract class CommerceDt {
   Future<RecordedPlaceReturnDto> insertPlaceReturn(PlaceReturnDraftDto draft);
 
   Future<RecordedMixedSaleDto> insertMixedSale(MixedSaleDraftDto draft);
+
+  /// Escribe las filas de una venta dentro de [txn], repartidas entre las tandas
+  /// en casa. Permite cerrar un encargo en la misma transacción.
+  Future<RecordedMixedSaleDto> insertMixedSaleRows(
+    Transaction txn,
+    MixedSaleDraftDto draft, {
+    required String saleGroupId,
+    required int soldAtMs,
+  });
 
   Future<SaleDetailDto?> fetchSaleDetail(String saleOrGroupId);
 

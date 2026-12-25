@@ -338,9 +338,12 @@ class VersionEditorView extends StackedView<VersionEditorViewModel> {
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.end,
+                          // Con letra grande o costos de seis cifras no caben en
+                          // una línea: el costo de la tanda baja a la siguiente.
+                          Wrap(
+                            alignment: WrapAlignment.spaceBetween,
+                            crossAxisAlignment: WrapCrossAlignment.end,
+                            spacing: AppSpacing.s8,
                             children: [
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -349,35 +352,31 @@ class VersionEditorView extends StackedView<VersionEditorViewModel> {
                                     l10n.verEditLiveCostPrefix,
                                     style: context.text.help,
                                   ),
-                                  Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.baseline,
-                                    textBaseline: TextBaseline.alphabetic,
-                                    children: [
-                                      Text(
-                                        MoneyFormat.groupInt(
-                                          viewModel.liveUnitCostCup,
-                                          locale: locale,
-                                        ),
-                                        style: AppTextStyles.style(
-                                          size: 28,
-                                          weight: FontWeight.w800,
-                                          height: 1.05,
-                                          letterSpacing: -0.6,
-                                          color: colors.onSurface,
-                                          tabular: true,
-                                        ),
+                                  Text.rich(
+                                    TextSpan(
+                                      text: MoneyFormat.groupInt(
+                                        viewModel.liveUnitCostCup,
+                                        locale: locale,
                                       ),
-                                      horizontalSpace(6),
-                                      Text(
-                                        'CUP c/u',
-                                        style: AppTextStyles.style(
-                                          size: 14,
-                                          weight: FontWeight.w700,
-                                          color: colors.onSurface,
-                                        ),
+                                      style: AppTextStyles.style(
+                                        size: 28,
+                                        weight: FontWeight.w800,
+                                        height: 1.05,
+                                        letterSpacing: -0.6,
+                                        color: colors.onSurface,
+                                        tabular: true,
                                       ),
-                                    ],
+                                      children: [
+                                        TextSpan(
+                                          text: ' CUP c/u',
+                                          style: AppTextStyles.style(
+                                            size: 14,
+                                            weight: FontWeight.w700,
+                                            color: colors.onSurface,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ],
                               ),

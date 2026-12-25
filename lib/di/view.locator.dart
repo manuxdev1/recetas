@@ -26,6 +26,9 @@ import 'package:recetas/ui/screen/loss/screens.dart';
 import 'package:recetas/ui/screen/mixed_sale/screens.dart';
 import 'package:recetas/ui/screen/notification_permission/screens.dart';
 import 'package:recetas/ui/screen/offer_compare/screens.dart';
+import 'package:recetas/ui/screen/order_detail/screens.dart';
+import 'package:recetas/ui/screen/order_editor/screens.dart';
+import 'package:recetas/ui/screen/orders/screens.dart';
 import 'package:recetas/ui/screen/oven_timer/screens.dart';
 import 'package:recetas/ui/screen/place_detail/screens.dart';
 import 'package:recetas/ui/screen/place_editor/screens.dart';
@@ -77,6 +80,7 @@ void viewLocator() {
       getIt<OnboardingRepository>(),
       getIt<NotificationsRepository>(),
       getIt<BatchRepository>(),
+      getIt<OrderRepository>(),
     ),
   );
   getIt.registerFactory<WelcomeViewModel>(
@@ -157,6 +161,7 @@ void viewLocator() {
       getIt<CommerceRepository>(),
       getIt<BatchRepository>(),
       getIt<OnboardingRepository>(),
+      getIt<OrderRepository>(),
     ),
   );
   getIt.registerFactory<RecipesViewModel>(
@@ -188,6 +193,7 @@ void viewLocator() {
       getIt<CommerceRepository>(),
       getIt<BatchRepository>(),
       getIt<NotificationsRepository>(),
+      getIt<OrderRepository>(),
     ),
   );
   getIt.registerFactory<DeliverViewModel>(
@@ -339,6 +345,25 @@ void viewLocator() {
   );
   getIt.registerFactory<SaleDetailViewModel>(
     () => SaleDetailViewModel(getIt<CommerceRepository>()),
+  );
+  getIt.registerFactory<OrdersViewModel>(
+    () => OrdersViewModel(getIt<OrderRepository>(), getIt<BatchRepository>()),
+  );
+  getIt.registerFactory<OrderDetailViewModel>(
+    () => OrderDetailViewModel(
+      getIt<OrderRepository>(),
+      getIt<BatchRepository>(),
+      getIt<CatalogRepository>(),
+      getIt<NotificationsRepository>(),
+    ),
+  );
+  getIt.registerFactory<OrderEditorViewModel>(
+    () => OrderEditorViewModel(
+      getIt<OrderRepository>(),
+      getIt<CatalogRepository>(),
+      getIt<SettingsRepository>(),
+      getIt<GuideCoordinator>(),
+    ),
   );
   getIt.registerFactory<LossViewModel>(
     () => LossViewModel(

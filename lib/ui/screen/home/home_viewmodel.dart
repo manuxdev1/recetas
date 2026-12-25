@@ -65,7 +65,7 @@ class HomeViewModel extends BaseViewModel with NavigatorMixin {
     // Dashboard pintado: avisa a la guía (kickoff onboarding o reintento de keys).
     if (_snapshot == null) return;
     final sampleActive = _onboardingRepository.current.isSampleDataActive;
-    if (!_snapshot!.hasAnyBatches && !sampleActive) return;
+    if (!_snapshot!.hasAnyActivity && !sampleActive) return;
     SchedulerBinding.instance.addPostFrameCallback((_) {
       SchedulerBinding.instance.addPostFrameCallback((_) {
         final guide = getIt<GuideCoordinator>();
@@ -116,6 +116,12 @@ class HomeViewModel extends BaseViewModel with NavigatorMixin {
         );
       case DashboardAlertAction.openShoppingList:
         navigationService.navigateToShoppingListView();
+      case DashboardAlertAction.openOrder:
+        if (alert.targetOrderId != null) {
+          navigationService.navigateToOrderDetailView(
+            orderId: alert.targetOrderId!,
+          );
+        }
     }
   }
 

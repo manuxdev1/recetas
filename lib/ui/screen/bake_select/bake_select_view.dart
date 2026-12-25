@@ -12,11 +12,13 @@ import 'package:stacked/stacked.dart';
 
 /// S21: Paso 1 de 3 del flujo Hornear — elegir producto y versión de receta.
 class BakeSelectView extends StackedView<BakeSelectViewModel> {
-  const BakeSelectView({super.key});
+  const BakeSelectView({super.key, this.initialProductId});
+
+  final String? initialProductId;
 
   @override
   void onViewModelReady(BakeSelectViewModel viewModel) {
-    viewModel.init();
+    viewModel.init(initialProductId: initialProductId);
   }
 
   @override

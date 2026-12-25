@@ -40,7 +40,7 @@ void main() {
       await onboarding.startWithSampleData();
 
       final week = await dashboard.loadSnapshot(DashboardPeriod.week);
-      expect(week.hasAnyBatches, isTrue);
+      expect(week.hasAnyActivity, isTrue);
       expect(week.realProfitCup, greaterThan(0));
       expect(week.pocketCup, lessThan(0));
       expect(week.pocketTone, PocketTone.stockInvestment);

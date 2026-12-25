@@ -41,6 +41,8 @@ abstract final class SupplyCostMath {
 
   /// Indica si [toBuyUnitFactor] sabe pasar [recipeUnit] a [buyUnit]. Cuando no
   /// sabe devuelve 1, y 400 g de algo que se compra por L contarían como 400 L.
+  /// Una botella solo vale con equivalencia propia: la tabla supone 750 ml y la
+  /// de vainilla puede traer 400.
   static bool isConvertible({
     required String recipeUnit,
     required String buyUnit,
@@ -50,8 +52,11 @@ abstract final class SupplyCostMath {
     final buy = buyUnit.trim();
     return recipe == buy ||
         _customUnitsPerBuyUnit(recipe, customConversions) != null ||
-        // Ningún par distinto de la tabla vale 1.
-        UnitConverter.toBuyUnitFactor(recipeUnit: recipe, buyUnit: buy) != 1.0;
+        (recipe != 'botella' &&
+            buy != 'botella' &&
+            // Ningún par distinto de la tabla vale 1.
+            UnitConverter.toBuyUnitFactor(recipeUnit: recipe, buyUnit: buy) !=
+                1.0);
   }
 
   /// Convierte [quantity] en [recipeUnit] a cantidad equivalente en [buyUnit].

@@ -185,6 +185,35 @@ class NotificationsRepositoryImpl implements NotificationsRepository {
   }
 
   @override
+  Future<void> scheduleOrderReminder({
+    required String orderId,
+    required String title,
+    required String body,
+    required DateTime fireAt,
+  }) {
+    return _datasource.schedule(
+      id: _stableId('n5_order_$orderId'),
+      channelId: NotificationsImplDt.businessChannelId,
+      channelName: NotificationsImplDt.businessChannelName,
+      channelDescription: NotificationsImplDt.businessChannelDesc,
+      title: title,
+      body: body,
+      fireAt: fireAt,
+      payload: NotificationTapEvent(
+        kind: NotificationTapKind.openOrder,
+        targetId: orderId,
+      ),
+      highPriorityAlarm: false,
+      soundName: _chimeSound,
+    );
+  }
+
+  @override
+  Future<void> cancelOrderReminder(String orderId) {
+    return _datasource.cancel(_stableId('n5_order_$orderId'));
+  }
+
+  @override
   Future<void> showLowStockAlert({
     required String title,
     required String body,
