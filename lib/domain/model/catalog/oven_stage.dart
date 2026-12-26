@@ -7,7 +7,7 @@ abstract final class OvenStage {
   static const int _maxSentence = 1000;
 
   static final RegExp _bake = RegExp(
-    r'\bhorne(?!ad)\w*|\b(?:al|en el|dentro del) horno\b',
+    r'\bhorne(?!ad)\w*|\b(?:al|en(?: el| un)?|dentro del) horno\b',
   );
 
   /// Desde aquí el tiempo ya no es de horno.

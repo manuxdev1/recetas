@@ -8,7 +8,7 @@ import 'package:recetas/ui/widgets/widgets.dart';
 enum ImportLineAction { useOther, addNew, remove }
 
 /// De dónde se trae una receta.
-enum RecipeSource { web, file }
+enum RecipeSource { search, web, file }
 
 Future<T?> _showSheet<T>(
   BuildContext context, {
@@ -78,6 +78,12 @@ Future<RecipeSource?> showRecipeSourceSheet(BuildContext context) {
     title: l10n.recipeSourceTitle,
     children: (sheet) => [
       for (final (source, icon, label, hint) in [
+        (
+          RecipeSource.search,
+          Symbols.travel_explore_rounded,
+          l10n.recipeSourceSearch,
+          l10n.recipeSourceSearchHint,
+        ),
         (
           RecipeSource.web,
           Symbols.content_paste_rounded,

@@ -15,6 +15,8 @@ abstract final class WebLink {
   static Uri? parse(String raw) {
     var text = raw.trim();
     if (text.isEmpty || text.length > _maxLength) return null;
+    // `Uri` acepta espacios y renglones: juntaría un enlace con lo que lo siga.
+    if (text.contains(RegExp(r'\s'))) return null;
     if (_withoutScheme.hasMatch(text)) text = 'https://$text';
     final uri = Uri.tryParse(text);
     return uri == null ? null : secure(uri);
@@ -28,6 +30,12 @@ abstract final class WebLink {
         ? uri
         : uri.replace(scheme: 'https', port: uri.port == 80 ? 443 : uri.port);
     return secured.userInfo.isEmpty ? secured : secured.replace(userInfo: '');
+  }
+
+  /// Página de Wikilibros: su licencia obliga a nombrarla.
+  static bool isWikibooks(String url) {
+    final host = Uri.tryParse(url)?.host.toLowerCase() ?? '';
+    return host == 'wikibooks.org' || host.endsWith('.wikibooks.org');
   }
 
   /// Primer enlace dentro de un mensaje.

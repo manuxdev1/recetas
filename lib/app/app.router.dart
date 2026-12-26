@@ -7,35 +7,35 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'package:flutter/material.dart' as _i48;
+import 'package:flutter/material.dart' as _i49;
 import 'package:flutter/material.dart';
-import 'package:recetas/domain/model/batch/models.dart' as _i50;
-import 'package:recetas/domain/model/catalog/models.dart' as _i51;
-import 'package:recetas/domain/model/commerce/models.dart' as _i52;
+import 'package:recetas/domain/model/batch/models.dart' as _i51;
+import 'package:recetas/domain/model/catalog/models.dart' as _i52;
+import 'package:recetas/domain/model/commerce/models.dart' as _i53;
 import 'package:recetas/ui/screen/alerts_advice/screens.dart' as _i19;
 import 'package:recetas/ui/screen/bake_advice/screens.dart' as _i4;
 import 'package:recetas/ui/screen/bake_ingredients/screens.dart' as _i7;
 import 'package:recetas/ui/screen/bake_oven/screens.dart' as _i8;
 import 'package:recetas/ui/screen/bake_plan/screens.dart' as _i5;
 import 'package:recetas/ui/screen/bake_select/screens.dart' as _i6;
-import 'package:recetas/ui/screen/batch_detail/screens.dart' as _i39;
-import 'package:recetas/ui/screen/batch_events/screens.dart' as _i40;
+import 'package:recetas/ui/screen/batch_detail/screens.dart' as _i40;
+import 'package:recetas/ui/screen/batch_events/screens.dart' as _i41;
 import 'package:recetas/ui/screen/compare_versions/screens.dart' as _i25;
-import 'package:recetas/ui/screen/component_gallery/screens.dart' as _i47;
+import 'package:recetas/ui/screen/component_gallery/screens.dart' as _i48;
 import 'package:recetas/ui/screen/deliver/screens.dart' as _i13;
 import 'package:recetas/ui/screen/guide_hub/screens.dart' as _i17;
-import 'package:recetas/ui/screen/loss/screens.dart' as _i43;
-import 'package:recetas/ui/screen/mixed_sale/screens.dart' as _i41;
+import 'package:recetas/ui/screen/loss/screens.dart' as _i44;
+import 'package:recetas/ui/screen/mixed_sale/screens.dart' as _i42;
 import 'package:recetas/ui/screen/notification_permission/screens.dart' as _i18;
-import 'package:recetas/ui/screen/offer_compare/screens.dart' as _i33;
-import 'package:recetas/ui/screen/order_detail/screens.dart' as _i45;
-import 'package:recetas/ui/screen/order_editor/screens.dart' as _i46;
-import 'package:recetas/ui/screen/orders/screens.dart' as _i44;
+import 'package:recetas/ui/screen/offer_compare/screens.dart' as _i34;
+import 'package:recetas/ui/screen/order_detail/screens.dart' as _i46;
+import 'package:recetas/ui/screen/order_editor/screens.dart' as _i47;
+import 'package:recetas/ui/screen/orders/screens.dart' as _i45;
 import 'package:recetas/ui/screen/oven_timer/screens.dart' as _i10;
-import 'package:recetas/ui/screen/place_detail/screens.dart' as _i37;
-import 'package:recetas/ui/screen/place_editor/screens.dart' as _i36;
-import 'package:recetas/ui/screen/place_return/screens.dart' as _i38;
-import 'package:recetas/ui/screen/places/screens.dart' as _i35;
+import 'package:recetas/ui/screen/place_detail/screens.dart' as _i38;
+import 'package:recetas/ui/screen/place_editor/screens.dart' as _i37;
+import 'package:recetas/ui/screen/place_return/screens.dart' as _i39;
+import 'package:recetas/ui/screen/places/screens.dart' as _i36;
 import 'package:recetas/ui/screen/price_calculator/screens.dart' as _i21;
 import 'package:recetas/ui/screen/product_detail/screens.dart' as _i22;
 import 'package:recetas/ui/screen/product_editor/screens.dart' as _i26;
@@ -45,22 +45,23 @@ import 'package:recetas/ui/screen/quick_sale/screens.dart' as _i12;
 import 'package:recetas/ui/screen/recipe_import/screens.dart' as _i28;
 import 'package:recetas/ui/screen/recipe_paste/screens.dart' as _i29;
 import 'package:recetas/ui/screen/recipe_ready/screens.dart' as _i27;
+import 'package:recetas/ui/screen/recipe_search/screens.dart' as _i30;
 import 'package:recetas/ui/screen/record_batch/screens.dart' as _i9;
 import 'package:recetas/ui/screen/reports/screens.dart' as _i20;
-import 'package:recetas/ui/screen/sale_detail/screens.dart' as _i42;
+import 'package:recetas/ui/screen/sale_detail/screens.dart' as _i43;
 import 'package:recetas/ui/screen/settings/screens.dart' as _i16;
 import 'package:recetas/ui/screen/settlement/screens.dart' as _i14;
 import 'package:recetas/ui/screen/shell/screens.dart' as _i3;
-import 'package:recetas/ui/screen/shopping_list/screens.dart' as _i32;
-import 'package:recetas/ui/screen/stock_count/screens.dart' as _i34;
-import 'package:recetas/ui/screen/supply_detail/screens.dart' as _i30;
-import 'package:recetas/ui/screen/supply_editor/screens.dart' as _i31;
+import 'package:recetas/ui/screen/shopping_list/screens.dart' as _i33;
+import 'package:recetas/ui/screen/stock_count/screens.dart' as _i35;
+import 'package:recetas/ui/screen/supply_detail/screens.dart' as _i31;
+import 'package:recetas/ui/screen/supply_editor/screens.dart' as _i32;
 import 'package:recetas/ui/screen/version_detail/screens.dart' as _i23;
 import 'package:recetas/ui/screen/version_editor/screens.dart' as _i24;
 import 'package:recetas/ui/screen/welcome/screens.dart' as _i2;
-import 'package:recetas/ui/theme/theme.dart' as _i49;
+import 'package:recetas/ui/theme/theme.dart' as _i50;
 import 'package:stacked/stacked.dart' as _i1;
-import 'package:stacked_services/stacked_services.dart' as _i53;
+import 'package:stacked_services/stacked_services.dart' as _i54;
 
 class Routes {
   static const welcomeView = '/';
@@ -118,6 +119,8 @@ class Routes {
   static const recipeImportView = '/recipe-import-view';
 
   static const recipePasteView = '/recipe-paste-view';
+
+  static const recipeSearchView = '/recipe-search-view';
 
   static const supplyDetailView = '/supply-detail-view';
 
@@ -184,6 +187,7 @@ class Routes {
     recipeReadyView,
     recipeImportView,
     recipePasteView,
+    recipeSearchView,
     supplyDetailView,
     supplyEditorView,
     shoppingListView,
@@ -238,24 +242,25 @@ class StackedRouter extends _i1.RouterBase {
     _i1.RouteDef(Routes.recipeReadyView, page: _i27.RecipeReadyView),
     _i1.RouteDef(Routes.recipeImportView, page: _i28.RecipeImportView),
     _i1.RouteDef(Routes.recipePasteView, page: _i29.RecipePasteView),
-    _i1.RouteDef(Routes.supplyDetailView, page: _i30.SupplyDetailView),
-    _i1.RouteDef(Routes.supplyEditorView, page: _i31.SupplyEditorView),
-    _i1.RouteDef(Routes.shoppingListView, page: _i32.ShoppingListView),
-    _i1.RouteDef(Routes.offerCompareView, page: _i33.OfferCompareView),
-    _i1.RouteDef(Routes.stockCountView, page: _i34.StockCountView),
-    _i1.RouteDef(Routes.placesView, page: _i35.PlacesView),
-    _i1.RouteDef(Routes.placeEditorView, page: _i36.PlaceEditorView),
-    _i1.RouteDef(Routes.placeDetailView, page: _i37.PlaceDetailView),
-    _i1.RouteDef(Routes.placeReturnView, page: _i38.PlaceReturnView),
-    _i1.RouteDef(Routes.batchDetailView, page: _i39.BatchDetailView),
-    _i1.RouteDef(Routes.batchEventsView, page: _i40.BatchEventsView),
-    _i1.RouteDef(Routes.mixedSaleView, page: _i41.MixedSaleView),
-    _i1.RouteDef(Routes.saleDetailView, page: _i42.SaleDetailView),
-    _i1.RouteDef(Routes.lossView, page: _i43.LossView),
-    _i1.RouteDef(Routes.ordersView, page: _i44.OrdersView),
-    _i1.RouteDef(Routes.orderDetailView, page: _i45.OrderDetailView),
-    _i1.RouteDef(Routes.orderEditorView, page: _i46.OrderEditorView),
-    _i1.RouteDef(Routes.componentGalleryView, page: _i47.ComponentGalleryView),
+    _i1.RouteDef(Routes.recipeSearchView, page: _i30.RecipeSearchView),
+    _i1.RouteDef(Routes.supplyDetailView, page: _i31.SupplyDetailView),
+    _i1.RouteDef(Routes.supplyEditorView, page: _i32.SupplyEditorView),
+    _i1.RouteDef(Routes.shoppingListView, page: _i33.ShoppingListView),
+    _i1.RouteDef(Routes.offerCompareView, page: _i34.OfferCompareView),
+    _i1.RouteDef(Routes.stockCountView, page: _i35.StockCountView),
+    _i1.RouteDef(Routes.placesView, page: _i36.PlacesView),
+    _i1.RouteDef(Routes.placeEditorView, page: _i37.PlaceEditorView),
+    _i1.RouteDef(Routes.placeDetailView, page: _i38.PlaceDetailView),
+    _i1.RouteDef(Routes.placeReturnView, page: _i39.PlaceReturnView),
+    _i1.RouteDef(Routes.batchDetailView, page: _i40.BatchDetailView),
+    _i1.RouteDef(Routes.batchEventsView, page: _i41.BatchEventsView),
+    _i1.RouteDef(Routes.mixedSaleView, page: _i42.MixedSaleView),
+    _i1.RouteDef(Routes.saleDetailView, page: _i43.SaleDetailView),
+    _i1.RouteDef(Routes.lossView, page: _i44.LossView),
+    _i1.RouteDef(Routes.ordersView, page: _i45.OrdersView),
+    _i1.RouteDef(Routes.orderDetailView, page: _i46.OrderDetailView),
+    _i1.RouteDef(Routes.orderEditorView, page: _i47.OrderEditorView),
+    _i1.RouteDef(Routes.componentGalleryView, page: _i48.ComponentGalleryView),
   ];
 
   final _pagesMap = <Type, _i1.StackedRouteFactory>{
@@ -263,7 +268,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<WelcomeViewArguments>(
         orElse: () => const WelcomeViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) =>
             _i2.WelcomeView(key: args.key, afterGuide: args.afterGuide),
         settings: data,
@@ -273,7 +278,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<ShellViewArguments>(
         orElse: () => const ShellViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) => _i3.ShellView(key: args.key),
         settings: data,
       );
@@ -282,7 +287,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<BakeAdviceViewArguments>(
         orElse: () => const BakeAdviceViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) => _i4.BakeAdviceView(key: args.key),
         settings: data,
       );
@@ -291,7 +296,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<BakePlanViewArguments>(
         orElse: () => const BakePlanViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) => _i5.BakePlanView(key: args.key),
         settings: data,
       );
@@ -300,7 +305,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<BakeSelectViewArguments>(
         orElse: () => const BakeSelectViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) => _i6.BakeSelectView(
           key: args.key,
           initialProductId: args.initialProductId,
@@ -310,7 +315,7 @@ class StackedRouter extends _i1.RouterBase {
     },
     _i7.BakeIngredientsView: (data) {
       final args = data.getArgs<BakeIngredientsViewArguments>(nullOk: false);
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) => _i7.BakeIngredientsView(
           key: args.key,
           draft: args.draft,
@@ -322,7 +327,7 @@ class StackedRouter extends _i1.RouterBase {
     },
     _i8.BakeOvenView: (data) {
       final args = data.getArgs<BakeOvenViewArguments>(nullOk: false);
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) => _i8.BakeOvenView(
           key: args.key,
           draft: args.draft,
@@ -334,7 +339,7 @@ class StackedRouter extends _i1.RouterBase {
     },
     _i9.RecordBatchView: (data) {
       final args = data.getArgs<RecordBatchViewArguments>(nullOk: false);
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) =>
             _i9.RecordBatchView(key: args.key, draft: args.draft),
         settings: data,
@@ -342,18 +347,18 @@ class StackedRouter extends _i1.RouterBase {
     },
     _i10.OvenTimerView: (data) {
       final args = data.getArgs<OvenTimerViewArguments>(nullOk: false);
-      return _i48.PageRouteBuilder<dynamic>(
+      return _i49.PageRouteBuilder<dynamic>(
         pageBuilder: (context, animation, secondaryAnimation) =>
             _i10.OvenTimerView(key: args.key, batchId: args.batchId),
         settings: data,
-        transitionsBuilder: data.transition ?? _i49.AppRouteTransitions.slideUp,
+        transitionsBuilder: data.transition ?? _i50.AppRouteTransitions.slideUp,
         transitionDuration: const Duration(milliseconds: 380),
         reverseTransitionDuration: const Duration(milliseconds: 280),
       );
     },
     _i11.QualityCheckView: (data) {
       final args = data.getArgs<QualityCheckViewArguments>(nullOk: false);
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) =>
             _i11.QualityCheckView(key: args.key, batchId: args.batchId),
         settings: data,
@@ -363,7 +368,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<QuickSaleViewArguments>(
         orElse: () => const QuickSaleViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) => _i12.QuickSaleView(
           key: args.key,
           initialProductId: args.initialProductId,
@@ -375,7 +380,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<DeliverViewArguments>(
         orElse: () => const DeliverViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) => _i13.DeliverView(
           key: args.key,
           initialSellingPointId: args.initialSellingPointId,
@@ -389,7 +394,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<SettlementViewArguments>(
         orElse: () => const SettlementViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) => _i14.SettlementView(
           key: args.key,
           initialSellingPointId: args.initialSellingPointId,
@@ -401,7 +406,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<QuickPurchaseViewArguments>(
         orElse: () => const QuickPurchaseViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) => _i15.QuickPurchaseView(
           key: args.key,
           initialSupplyId: args.initialSupplyId,
@@ -417,7 +422,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<SettingsViewArguments>(
         orElse: () => const SettingsViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) => _i16.SettingsView(key: args.key),
         settings: data,
       );
@@ -426,7 +431,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<GuideHubViewArguments>(
         orElse: () => const GuideHubViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) => _i17.GuideHubView(key: args.key),
         settings: data,
       );
@@ -435,7 +440,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<NotificationPermissionViewArguments>(
         orElse: () => const NotificationPermissionViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) => _i18.NotificationPermissionView(
           key: args.key,
           fromBakeFlow: args.fromBakeFlow,
@@ -449,7 +454,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<AlertsAdviceViewArguments>(
         orElse: () => const AlertsAdviceViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) => _i19.AlertsAdviceView(key: args.key),
         settings: data,
       );
@@ -458,7 +463,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<ReportsViewArguments>(
         orElse: () => const ReportsViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) => _i20.ReportsView(key: args.key),
         settings: data,
       );
@@ -467,7 +472,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<PriceCalculatorViewArguments>(
         orElse: () => const PriceCalculatorViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) => _i21.PriceCalculatorView(
           key: args.key,
           initialProductId: args.initialProductId,
@@ -478,7 +483,7 @@ class StackedRouter extends _i1.RouterBase {
     },
     _i22.ProductDetailView: (data) {
       final args = data.getArgs<ProductDetailViewArguments>(nullOk: false);
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) =>
             _i22.ProductDetailView(key: args.key, productId: args.productId),
         settings: data,
@@ -486,7 +491,7 @@ class StackedRouter extends _i1.RouterBase {
     },
     _i23.VersionDetailView: (data) {
       final args = data.getArgs<VersionDetailViewArguments>(nullOk: false);
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) =>
             _i23.VersionDetailView(key: args.key, versionId: args.versionId),
         settings: data,
@@ -494,7 +499,7 @@ class StackedRouter extends _i1.RouterBase {
     },
     _i24.VersionEditorView: (data) {
       final args = data.getArgs<VersionEditorViewArguments>(nullOk: false);
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) => _i24.VersionEditorView(
           key: args.key,
           productId: args.productId,
@@ -506,7 +511,7 @@ class StackedRouter extends _i1.RouterBase {
     },
     _i25.CompareVersionsView: (data) {
       final args = data.getArgs<CompareVersionsViewArguments>(nullOk: false);
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) => _i25.CompareVersionsView(
           key: args.key,
           productId: args.productId,
@@ -519,7 +524,7 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<ProductEditorViewArguments>(
         orElse: () => const ProductEditorViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) =>
             _i26.ProductEditorView(key: args.key, productId: args.productId),
         settings: data,
@@ -527,7 +532,7 @@ class StackedRouter extends _i1.RouterBase {
     },
     _i27.RecipeReadyView: (data) {
       final args = data.getArgs<RecipeReadyViewArguments>(nullOk: false);
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) =>
             _i27.RecipeReadyView(key: args.key, versionId: args.versionId),
         settings: data,
@@ -535,7 +540,7 @@ class StackedRouter extends _i1.RouterBase {
     },
     _i28.RecipeImportView: (data) {
       final args = data.getArgs<RecipeImportViewArguments>(nullOk: false);
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) =>
             _i28.RecipeImportView(key: args.key, recipe: args.recipe),
         settings: data,
@@ -545,138 +550,148 @@ class StackedRouter extends _i1.RouterBase {
       final args = data.getArgs<RecipePasteViewArguments>(
         orElse: () => const RecipePasteViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
-        builder: (context) => _i29.RecipePasteView(key: args.key),
-        settings: data,
-      );
-    },
-    _i30.SupplyDetailView: (data) {
-      final args = data.getArgs<SupplyDetailViewArguments>(nullOk: false);
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) =>
-            _i30.SupplyDetailView(key: args.key, supplyId: args.supplyId),
+            _i29.RecipePasteView(key: args.key, initialText: args.initialText),
         settings: data,
       );
     },
-    _i31.SupplyEditorView: (data) {
+    _i30.RecipeSearchView: (data) {
+      final args = data.getArgs<RecipeSearchViewArguments>(
+        orElse: () => const RecipeSearchViewArguments(),
+      );
+      return _i49.MaterialPageRoute<dynamic>(
+        builder: (context) => _i30.RecipeSearchView(key: args.key),
+        settings: data,
+      );
+    },
+    _i31.SupplyDetailView: (data) {
+      final args = data.getArgs<SupplyDetailViewArguments>(nullOk: false);
+      return _i49.MaterialPageRoute<dynamic>(
+        builder: (context) =>
+            _i31.SupplyDetailView(key: args.key, supplyId: args.supplyId),
+        settings: data,
+      );
+    },
+    _i32.SupplyEditorView: (data) {
       final args = data.getArgs<SupplyEditorViewArguments>(
         orElse: () => const SupplyEditorViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) =>
-            _i31.SupplyEditorView(key: args.key, supplyId: args.supplyId),
+            _i32.SupplyEditorView(key: args.key, supplyId: args.supplyId),
         settings: data,
       );
     },
-    _i32.ShoppingListView: (data) {
+    _i33.ShoppingListView: (data) {
       final args = data.getArgs<ShoppingListViewArguments>(
         orElse: () => const ShoppingListViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) =>
-            _i32.ShoppingListView(key: args.key, forPlan: args.forPlan),
+            _i33.ShoppingListView(key: args.key, forPlan: args.forPlan),
         settings: data,
       );
     },
-    _i33.OfferCompareView: (data) {
+    _i34.OfferCompareView: (data) {
       final args = data.getArgs<OfferCompareViewArguments>(
         orElse: () => const OfferCompareViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
-        builder: (context) => _i33.OfferCompareView(key: args.key),
+      return _i49.MaterialPageRoute<dynamic>(
+        builder: (context) => _i34.OfferCompareView(key: args.key),
         settings: data,
       );
     },
-    _i34.StockCountView: (data) {
+    _i35.StockCountView: (data) {
       final args = data.getArgs<StockCountViewArguments>(nullOk: false);
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) =>
-            _i34.StockCountView(key: args.key, supplyId: args.supplyId),
+            _i35.StockCountView(key: args.key, supplyId: args.supplyId),
         settings: data,
       );
     },
-    _i35.PlacesView: (data) {
+    _i36.PlacesView: (data) {
       final args = data.getArgs<PlacesViewArguments>(
         orElse: () => const PlacesViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
-        builder: (context) => _i35.PlacesView(key: args.key),
+      return _i49.MaterialPageRoute<dynamic>(
+        builder: (context) => _i36.PlacesView(key: args.key),
         settings: data,
       );
     },
-    _i36.PlaceEditorView: (data) {
+    _i37.PlaceEditorView: (data) {
       final args = data.getArgs<PlaceEditorViewArguments>(
         orElse: () => const PlaceEditorViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
-        builder: (context) => _i36.PlaceEditorView(
+      return _i49.MaterialPageRoute<dynamic>(
+        builder: (context) => _i37.PlaceEditorView(
           key: args.key,
           sellingPointId: args.sellingPointId,
         ),
         settings: data,
       );
     },
-    _i37.PlaceDetailView: (data) {
+    _i38.PlaceDetailView: (data) {
       final args = data.getArgs<PlaceDetailViewArguments>(nullOk: false);
-      return _i48.MaterialPageRoute<dynamic>(
-        builder: (context) => _i37.PlaceDetailView(
+      return _i49.MaterialPageRoute<dynamic>(
+        builder: (context) => _i38.PlaceDetailView(
           key: args.key,
           sellingPointId: args.sellingPointId,
         ),
         settings: data,
       );
     },
-    _i38.PlaceReturnView: (data) {
+    _i39.PlaceReturnView: (data) {
       final args = data.getArgs<PlaceReturnViewArguments>(nullOk: false);
-      return _i48.MaterialPageRoute<dynamic>(
-        builder: (context) => _i38.PlaceReturnView(
+      return _i49.MaterialPageRoute<dynamic>(
+        builder: (context) => _i39.PlaceReturnView(
           key: args.key,
           sellingPointId: args.sellingPointId,
         ),
         settings: data,
       );
     },
-    _i39.BatchDetailView: (data) {
+    _i40.BatchDetailView: (data) {
       final args = data.getArgs<BatchDetailViewArguments>(nullOk: false);
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) =>
-            _i39.BatchDetailView(key: args.key, batchId: args.batchId),
+            _i40.BatchDetailView(key: args.key, batchId: args.batchId),
         settings: data,
       );
     },
-    _i40.BatchEventsView: (data) {
+    _i41.BatchEventsView: (data) {
       final args = data.getArgs<BatchEventsViewArguments>(nullOk: false);
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) =>
-            _i40.BatchEventsView(key: args.key, batchId: args.batchId),
+            _i41.BatchEventsView(key: args.key, batchId: args.batchId),
         settings: data,
       );
     },
-    _i41.MixedSaleView: (data) {
+    _i42.MixedSaleView: (data) {
       final args = data.getArgs<MixedSaleViewArguments>(
         orElse: () => const MixedSaleViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
-        builder: (context) => _i41.MixedSaleView(key: args.key),
+      return _i49.MaterialPageRoute<dynamic>(
+        builder: (context) => _i42.MixedSaleView(key: args.key),
         settings: data,
       );
     },
-    _i42.SaleDetailView: (data) {
+    _i43.SaleDetailView: (data) {
       final args = data.getArgs<SaleDetailViewArguments>(nullOk: false);
-      return _i48.MaterialPageRoute<dynamic>(
-        builder: (context) => _i42.SaleDetailView(
+      return _i49.MaterialPageRoute<dynamic>(
+        builder: (context) => _i43.SaleDetailView(
           key: args.key,
           saleOrGroupId: args.saleOrGroupId,
         ),
         settings: data,
       );
     },
-    _i43.LossView: (data) {
+    _i44.LossView: (data) {
       final args = data.getArgs<LossViewArguments>(
         orElse: () => const LossViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
-        builder: (context) => _i43.LossView(
+      return _i49.MaterialPageRoute<dynamic>(
+        builder: (context) => _i44.LossView(
           key: args.key,
           initialSellingPointId: args.initialSellingPointId,
           initialProductId: args.initialProductId,
@@ -685,39 +700,39 @@ class StackedRouter extends _i1.RouterBase {
         settings: data,
       );
     },
-    _i44.OrdersView: (data) {
+    _i45.OrdersView: (data) {
       final args = data.getArgs<OrdersViewArguments>(
         orElse: () => const OrdersViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
-        builder: (context) => _i44.OrdersView(key: args.key),
+      return _i49.MaterialPageRoute<dynamic>(
+        builder: (context) => _i45.OrdersView(key: args.key),
         settings: data,
       );
     },
-    _i45.OrderDetailView: (data) {
+    _i46.OrderDetailView: (data) {
       final args = data.getArgs<OrderDetailViewArguments>(nullOk: false);
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) =>
-            _i45.OrderDetailView(key: args.key, orderId: args.orderId),
+            _i46.OrderDetailView(key: args.key, orderId: args.orderId),
         settings: data,
       );
     },
-    _i46.OrderEditorView: (data) {
+    _i47.OrderEditorView: (data) {
       final args = data.getArgs<OrderEditorViewArguments>(
         orElse: () => const OrderEditorViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
+      return _i49.MaterialPageRoute<dynamic>(
         builder: (context) =>
-            _i46.OrderEditorView(key: args.key, orderId: args.orderId),
+            _i47.OrderEditorView(key: args.key, orderId: args.orderId),
         settings: data,
       );
     },
-    _i47.ComponentGalleryView: (data) {
+    _i48.ComponentGalleryView: (data) {
       final args = data.getArgs<ComponentGalleryViewArguments>(
         orElse: () => const ComponentGalleryViewArguments(),
       );
-      return _i48.MaterialPageRoute<dynamic>(
-        builder: (context) => _i47.ComponentGalleryView(key: args.key),
+      return _i49.MaterialPageRoute<dynamic>(
+        builder: (context) => _i48.ComponentGalleryView(key: args.key),
         settings: data,
       );
     },
@@ -733,7 +748,7 @@ class StackedRouter extends _i1.RouterBase {
 class WelcomeViewArguments {
   const WelcomeViewArguments({this.key, this.afterGuide = false});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final bool afterGuide;
 
@@ -757,7 +772,7 @@ class WelcomeViewArguments {
 class ShellViewArguments {
   const ShellViewArguments({this.key});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   @override
   String toString() {
@@ -779,7 +794,7 @@ class ShellViewArguments {
 class BakeAdviceViewArguments {
   const BakeAdviceViewArguments({this.key});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   @override
   String toString() {
@@ -801,7 +816,7 @@ class BakeAdviceViewArguments {
 class BakePlanViewArguments {
   const BakePlanViewArguments({this.key});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   @override
   String toString() {
@@ -823,7 +838,7 @@ class BakePlanViewArguments {
 class BakeSelectViewArguments {
   const BakeSelectViewArguments({this.key, this.initialProductId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String? initialProductId;
 
@@ -852,9 +867,9 @@ class BakeIngredientsViewArguments {
     this.inheritedStages = false,
   });
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
-  final _i50.NewBatchDraft draft;
+  final _i51.NewBatchDraft draft;
 
   final int? previousBatchNumber;
 
@@ -891,9 +906,9 @@ class BakeOvenViewArguments {
     this.inheritedStages = false,
   });
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
-  final _i50.NewBatchDraft draft;
+  final _i51.NewBatchDraft draft;
 
   final int? previousBatchNumber;
 
@@ -925,9 +940,9 @@ class BakeOvenViewArguments {
 class RecordBatchViewArguments {
   const RecordBatchViewArguments({this.key, required this.draft});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
-  final _i50.NewBatchDraft draft;
+  final _i51.NewBatchDraft draft;
 
   @override
   String toString() {
@@ -949,7 +964,7 @@ class RecordBatchViewArguments {
 class OvenTimerViewArguments {
   const OvenTimerViewArguments({this.key, required this.batchId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String batchId;
 
@@ -973,7 +988,7 @@ class OvenTimerViewArguments {
 class QualityCheckViewArguments {
   const QualityCheckViewArguments({this.key, required this.batchId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String batchId;
 
@@ -997,7 +1012,7 @@ class QualityCheckViewArguments {
 class QuickSaleViewArguments {
   const QuickSaleViewArguments({this.key, this.initialProductId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String? initialProductId;
 
@@ -1026,7 +1041,7 @@ class DeliverViewArguments {
     this.prefillUnits,
   });
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String? initialSellingPointId;
 
@@ -1060,7 +1075,7 @@ class DeliverViewArguments {
 class SettlementViewArguments {
   const SettlementViewArguments({this.key, this.initialSellingPointId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String? initialSellingPointId;
 
@@ -1092,7 +1107,7 @@ class QuickPurchaseViewArguments {
     this.initialTotalCup,
   });
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String? initialSupplyId;
 
@@ -1134,7 +1149,7 @@ class QuickPurchaseViewArguments {
 class SettingsViewArguments {
   const SettingsViewArguments({this.key});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   @override
   String toString() {
@@ -1156,7 +1171,7 @@ class SettingsViewArguments {
 class GuideHubViewArguments {
   const GuideHubViewArguments({this.key});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   @override
   String toString() {
@@ -1183,7 +1198,7 @@ class NotificationPermissionViewArguments {
     this.autoContinue = false,
   });
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final bool fromBakeFlow;
 
@@ -1217,7 +1232,7 @@ class NotificationPermissionViewArguments {
 class AlertsAdviceViewArguments {
   const AlertsAdviceViewArguments({this.key});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   @override
   String toString() {
@@ -1239,7 +1254,7 @@ class AlertsAdviceViewArguments {
 class ReportsViewArguments {
   const ReportsViewArguments({this.key});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   @override
   String toString() {
@@ -1265,7 +1280,7 @@ class PriceCalculatorViewArguments {
     this.initialVersionId,
   });
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String? initialProductId;
 
@@ -1293,7 +1308,7 @@ class PriceCalculatorViewArguments {
 class ProductDetailViewArguments {
   const ProductDetailViewArguments({this.key, required this.productId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String productId;
 
@@ -1317,7 +1332,7 @@ class ProductDetailViewArguments {
 class VersionDetailViewArguments {
   const VersionDetailViewArguments({this.key, required this.versionId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String versionId;
 
@@ -1346,7 +1361,7 @@ class VersionEditorViewArguments {
     this.isInitialVersion = false,
   });
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String productId;
 
@@ -1384,7 +1399,7 @@ class CompareVersionsViewArguments {
     this.initialVersionIds = const [],
   });
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String productId;
 
@@ -1412,7 +1427,7 @@ class CompareVersionsViewArguments {
 class ProductEditorViewArguments {
   const ProductEditorViewArguments({this.key, this.productId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String? productId;
 
@@ -1436,7 +1451,7 @@ class ProductEditorViewArguments {
 class RecipeReadyViewArguments {
   const RecipeReadyViewArguments({this.key, required this.versionId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String versionId;
 
@@ -1460,9 +1475,9 @@ class RecipeReadyViewArguments {
 class RecipeImportViewArguments {
   const RecipeImportViewArguments({this.key, required this.recipe});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
-  final _i51.ImportedRecipe recipe;
+  final _i52.ImportedRecipe recipe;
 
   @override
   String toString() {
@@ -1482,9 +1497,33 @@ class RecipeImportViewArguments {
 }
 
 class RecipePasteViewArguments {
-  const RecipePasteViewArguments({this.key});
+  const RecipePasteViewArguments({this.key, this.initialText});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
+
+  final String? initialText;
+
+  @override
+  String toString() {
+    return '{"key": "$key", "initialText": "$initialText"}';
+  }
+
+  @override
+  bool operator ==(covariant RecipePasteViewArguments other) {
+    if (identical(this, other)) return true;
+    return other.key == key && other.initialText == initialText;
+  }
+
+  @override
+  int get hashCode {
+    return key.hashCode ^ initialText.hashCode;
+  }
+}
+
+class RecipeSearchViewArguments {
+  const RecipeSearchViewArguments({this.key});
+
+  final _i49.Key? key;
 
   @override
   String toString() {
@@ -1492,7 +1531,7 @@ class RecipePasteViewArguments {
   }
 
   @override
-  bool operator ==(covariant RecipePasteViewArguments other) {
+  bool operator ==(covariant RecipeSearchViewArguments other) {
     if (identical(this, other)) return true;
     return other.key == key;
   }
@@ -1506,7 +1545,7 @@ class RecipePasteViewArguments {
 class SupplyDetailViewArguments {
   const SupplyDetailViewArguments({this.key, required this.supplyId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String supplyId;
 
@@ -1530,7 +1569,7 @@ class SupplyDetailViewArguments {
 class SupplyEditorViewArguments {
   const SupplyEditorViewArguments({this.key, this.supplyId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String? supplyId;
 
@@ -1554,7 +1593,7 @@ class SupplyEditorViewArguments {
 class ShoppingListViewArguments {
   const ShoppingListViewArguments({this.key, this.forPlan = false});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final bool forPlan;
 
@@ -1578,7 +1617,7 @@ class ShoppingListViewArguments {
 class OfferCompareViewArguments {
   const OfferCompareViewArguments({this.key});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   @override
   String toString() {
@@ -1600,7 +1639,7 @@ class OfferCompareViewArguments {
 class StockCountViewArguments {
   const StockCountViewArguments({this.key, required this.supplyId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String supplyId;
 
@@ -1624,7 +1663,7 @@ class StockCountViewArguments {
 class PlacesViewArguments {
   const PlacesViewArguments({this.key});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   @override
   String toString() {
@@ -1646,7 +1685,7 @@ class PlacesViewArguments {
 class PlaceEditorViewArguments {
   const PlaceEditorViewArguments({this.key, this.sellingPointId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String? sellingPointId;
 
@@ -1670,7 +1709,7 @@ class PlaceEditorViewArguments {
 class PlaceDetailViewArguments {
   const PlaceDetailViewArguments({this.key, required this.sellingPointId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String sellingPointId;
 
@@ -1694,7 +1733,7 @@ class PlaceDetailViewArguments {
 class PlaceReturnViewArguments {
   const PlaceReturnViewArguments({this.key, required this.sellingPointId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String sellingPointId;
 
@@ -1718,7 +1757,7 @@ class PlaceReturnViewArguments {
 class BatchDetailViewArguments {
   const BatchDetailViewArguments({this.key, required this.batchId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String batchId;
 
@@ -1742,7 +1781,7 @@ class BatchDetailViewArguments {
 class BatchEventsViewArguments {
   const BatchEventsViewArguments({this.key, required this.batchId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String batchId;
 
@@ -1766,7 +1805,7 @@ class BatchEventsViewArguments {
 class MixedSaleViewArguments {
   const MixedSaleViewArguments({this.key});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   @override
   String toString() {
@@ -1788,7 +1827,7 @@ class MixedSaleViewArguments {
 class SaleDetailViewArguments {
   const SaleDetailViewArguments({this.key, required this.saleOrGroupId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String saleOrGroupId;
 
@@ -1817,13 +1856,13 @@ class LossViewArguments {
     this.initialReason,
   });
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String? initialSellingPointId;
 
   final String? initialProductId;
 
-  final _i52.LossReason? initialReason;
+  final _i53.LossReason? initialReason;
 
   @override
   String toString() {
@@ -1851,7 +1890,7 @@ class LossViewArguments {
 class OrdersViewArguments {
   const OrdersViewArguments({this.key});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   @override
   String toString() {
@@ -1873,7 +1912,7 @@ class OrdersViewArguments {
 class OrderDetailViewArguments {
   const OrderDetailViewArguments({this.key, required this.orderId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String orderId;
 
@@ -1897,7 +1936,7 @@ class OrderDetailViewArguments {
 class OrderEditorViewArguments {
   const OrderEditorViewArguments({this.key, this.orderId});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   final String? orderId;
 
@@ -1921,7 +1960,7 @@ class OrderEditorViewArguments {
 class ComponentGalleryViewArguments {
   const ComponentGalleryViewArguments({this.key});
 
-  final _i48.Key? key;
+  final _i49.Key? key;
 
   @override
   String toString() {
@@ -1940,9 +1979,9 @@ class ComponentGalleryViewArguments {
   }
 }
 
-extension NavigatorStateExtension on _i53.NavigationService {
+extension NavigatorStateExtension on _i54.NavigationService {
   Future<dynamic> navigateToWelcomeView({
-    _i48.Key? key,
+    _i49.Key? key,
     bool afterGuide = false,
     int? routerId,
     bool preventDuplicates = true,
@@ -1961,7 +2000,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToShellView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1979,7 +2018,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToBakeAdviceView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1997,7 +2036,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToBakePlanView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -2015,7 +2054,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToBakeSelectView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? initialProductId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2037,8 +2076,8 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToBakeIngredientsView({
-    _i48.Key? key,
-    required _i50.NewBatchDraft draft,
+    _i49.Key? key,
+    required _i51.NewBatchDraft draft,
     int? previousBatchNumber,
     bool inheritedStages = false,
     int? routerId,
@@ -2063,8 +2102,8 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToBakeOvenView({
-    _i48.Key? key,
-    required _i50.NewBatchDraft draft,
+    _i49.Key? key,
+    required _i51.NewBatchDraft draft,
     int? previousBatchNumber,
     bool inheritedStages = false,
     int? routerId,
@@ -2089,8 +2128,8 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToRecordBatchView({
-    _i48.Key? key,
-    required _i50.NewBatchDraft draft,
+    _i49.Key? key,
+    required _i51.NewBatchDraft draft,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -2108,7 +2147,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToOvenTimerView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String batchId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2127,7 +2166,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToQualityCheckView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String batchId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2146,7 +2185,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToQuickSaleView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? initialProductId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2168,7 +2207,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToDeliverView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? initialSellingPointId,
     String? prefillProductId,
     int? prefillUnits,
@@ -2194,7 +2233,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToSettlementView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? initialSellingPointId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2216,7 +2255,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToQuickPurchaseView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? initialSupplyId,
     List<String>? queuedSupplyIds,
     Map<String, double>? plannedQuantities,
@@ -2246,7 +2285,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToSettingsView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -2264,7 +2303,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToGuideHubView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -2282,7 +2321,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToNotificationPermissionView({
-    _i48.Key? key,
+    _i49.Key? key,
     bool fromBakeFlow = false,
     bool fromOrder = false,
     bool autoContinue = false,
@@ -2308,7 +2347,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToAlertsAdviceView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -2326,7 +2365,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToReportsView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -2344,7 +2383,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToPriceCalculatorView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? initialProductId,
     String? initialVersionId,
     int? routerId,
@@ -2368,7 +2407,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToProductDetailView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String productId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2387,7 +2426,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToVersionDetailView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String versionId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2406,7 +2445,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToVersionEditorView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String productId,
     String? baseVersionId,
     bool isInitialVersion = false,
@@ -2432,7 +2471,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToCompareVersionsView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String productId,
     List<String> initialVersionIds = const [],
     int? routerId,
@@ -2456,7 +2495,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToProductEditorView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? productId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2475,7 +2514,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToRecipeReadyView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String versionId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2494,8 +2533,8 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToRecipeImportView({
-    _i48.Key? key,
-    required _i51.ImportedRecipe recipe,
+    _i49.Key? key,
+    required _i52.ImportedRecipe recipe,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -2513,7 +2552,8 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToRecipePasteView({
-    _i48.Key? key,
+    _i49.Key? key,
+    String? initialText,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -2522,7 +2562,25 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }) async {
     return navigateTo<dynamic>(
       Routes.recipePasteView,
-      arguments: RecipePasteViewArguments(key: key),
+      arguments: RecipePasteViewArguments(key: key, initialText: initialText),
+      id: routerId,
+      preventDuplicates: preventDuplicates,
+      parameters: parameters,
+      transition: transition,
+    );
+  }
+
+  Future<dynamic> navigateToRecipeSearchView({
+    _i49.Key? key,
+    int? routerId,
+    bool preventDuplicates = true,
+    Map<String, String>? parameters,
+    Widget Function(BuildContext, Animation<double>, Animation<double>, Widget)?
+    transition,
+  }) async {
+    return navigateTo<dynamic>(
+      Routes.recipeSearchView,
+      arguments: RecipeSearchViewArguments(key: key),
       id: routerId,
       preventDuplicates: preventDuplicates,
       parameters: parameters,
@@ -2531,7 +2589,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToSupplyDetailView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String supplyId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2550,7 +2608,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToSupplyEditorView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? supplyId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2569,7 +2627,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToShoppingListView({
-    _i48.Key? key,
+    _i49.Key? key,
     bool forPlan = false,
     int? routerId,
     bool preventDuplicates = true,
@@ -2588,7 +2646,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToOfferCompareView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -2606,7 +2664,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToStockCountView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String supplyId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2625,7 +2683,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToPlacesView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -2643,7 +2701,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToPlaceEditorView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? sellingPointId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2665,7 +2723,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToPlaceDetailView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String sellingPointId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2687,7 +2745,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToPlaceReturnView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String sellingPointId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2709,7 +2767,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToBatchDetailView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String batchId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2728,7 +2786,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToBatchEventsView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String batchId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2747,7 +2805,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToMixedSaleView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -2765,7 +2823,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToSaleDetailView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String saleOrGroupId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2787,10 +2845,10 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToLossView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? initialSellingPointId,
     String? initialProductId,
-    _i52.LossReason? initialReason,
+    _i53.LossReason? initialReason,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -2813,7 +2871,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToOrdersView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -2831,7 +2889,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToOrderDetailView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String orderId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2850,7 +2908,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToOrderEditorView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? orderId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2869,7 +2927,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> navigateToComponentGalleryView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -2887,7 +2945,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithWelcomeView({
-    _i48.Key? key,
+    _i49.Key? key,
     bool afterGuide = false,
     int? routerId,
     bool preventDuplicates = true,
@@ -2906,7 +2964,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithShellView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -2924,7 +2982,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithBakeAdviceView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -2942,7 +3000,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithBakePlanView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -2960,7 +3018,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithBakeSelectView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? initialProductId,
     int? routerId,
     bool preventDuplicates = true,
@@ -2982,8 +3040,8 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithBakeIngredientsView({
-    _i48.Key? key,
-    required _i50.NewBatchDraft draft,
+    _i49.Key? key,
+    required _i51.NewBatchDraft draft,
     int? previousBatchNumber,
     bool inheritedStages = false,
     int? routerId,
@@ -3008,8 +3066,8 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithBakeOvenView({
-    _i48.Key? key,
-    required _i50.NewBatchDraft draft,
+    _i49.Key? key,
+    required _i51.NewBatchDraft draft,
     int? previousBatchNumber,
     bool inheritedStages = false,
     int? routerId,
@@ -3034,8 +3092,8 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithRecordBatchView({
-    _i48.Key? key,
-    required _i50.NewBatchDraft draft,
+    _i49.Key? key,
+    required _i51.NewBatchDraft draft,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -3053,7 +3111,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithOvenTimerView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String batchId,
     int? routerId,
     bool preventDuplicates = true,
@@ -3072,7 +3130,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithQualityCheckView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String batchId,
     int? routerId,
     bool preventDuplicates = true,
@@ -3091,7 +3149,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithQuickSaleView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? initialProductId,
     int? routerId,
     bool preventDuplicates = true,
@@ -3113,7 +3171,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithDeliverView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? initialSellingPointId,
     String? prefillProductId,
     int? prefillUnits,
@@ -3139,7 +3197,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithSettlementView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? initialSellingPointId,
     int? routerId,
     bool preventDuplicates = true,
@@ -3161,7 +3219,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithQuickPurchaseView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? initialSupplyId,
     List<String>? queuedSupplyIds,
     Map<String, double>? plannedQuantities,
@@ -3191,7 +3249,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithSettingsView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -3209,7 +3267,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithGuideHubView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -3227,7 +3285,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithNotificationPermissionView({
-    _i48.Key? key,
+    _i49.Key? key,
     bool fromBakeFlow = false,
     bool fromOrder = false,
     bool autoContinue = false,
@@ -3253,7 +3311,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithAlertsAdviceView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -3271,7 +3329,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithReportsView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -3289,7 +3347,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithPriceCalculatorView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? initialProductId,
     String? initialVersionId,
     int? routerId,
@@ -3313,7 +3371,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithProductDetailView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String productId,
     int? routerId,
     bool preventDuplicates = true,
@@ -3332,7 +3390,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithVersionDetailView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String versionId,
     int? routerId,
     bool preventDuplicates = true,
@@ -3351,7 +3409,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithVersionEditorView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String productId,
     String? baseVersionId,
     bool isInitialVersion = false,
@@ -3377,7 +3435,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithCompareVersionsView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String productId,
     List<String> initialVersionIds = const [],
     int? routerId,
@@ -3401,7 +3459,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithProductEditorView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? productId,
     int? routerId,
     bool preventDuplicates = true,
@@ -3420,7 +3478,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithRecipeReadyView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String versionId,
     int? routerId,
     bool preventDuplicates = true,
@@ -3439,8 +3497,8 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithRecipeImportView({
-    _i48.Key? key,
-    required _i51.ImportedRecipe recipe,
+    _i49.Key? key,
+    required _i52.ImportedRecipe recipe,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -3458,7 +3516,8 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithRecipePasteView({
-    _i48.Key? key,
+    _i49.Key? key,
+    String? initialText,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -3467,7 +3526,25 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }) async {
     return replaceWith<dynamic>(
       Routes.recipePasteView,
-      arguments: RecipePasteViewArguments(key: key),
+      arguments: RecipePasteViewArguments(key: key, initialText: initialText),
+      id: routerId,
+      preventDuplicates: preventDuplicates,
+      parameters: parameters,
+      transition: transition,
+    );
+  }
+
+  Future<dynamic> replaceWithRecipeSearchView({
+    _i49.Key? key,
+    int? routerId,
+    bool preventDuplicates = true,
+    Map<String, String>? parameters,
+    Widget Function(BuildContext, Animation<double>, Animation<double>, Widget)?
+    transition,
+  }) async {
+    return replaceWith<dynamic>(
+      Routes.recipeSearchView,
+      arguments: RecipeSearchViewArguments(key: key),
       id: routerId,
       preventDuplicates: preventDuplicates,
       parameters: parameters,
@@ -3476,7 +3553,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithSupplyDetailView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String supplyId,
     int? routerId,
     bool preventDuplicates = true,
@@ -3495,7 +3572,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithSupplyEditorView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? supplyId,
     int? routerId,
     bool preventDuplicates = true,
@@ -3514,7 +3591,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithShoppingListView({
-    _i48.Key? key,
+    _i49.Key? key,
     bool forPlan = false,
     int? routerId,
     bool preventDuplicates = true,
@@ -3533,7 +3610,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithOfferCompareView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -3551,7 +3628,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithStockCountView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String supplyId,
     int? routerId,
     bool preventDuplicates = true,
@@ -3570,7 +3647,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithPlacesView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -3588,7 +3665,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithPlaceEditorView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? sellingPointId,
     int? routerId,
     bool preventDuplicates = true,
@@ -3610,7 +3687,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithPlaceDetailView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String sellingPointId,
     int? routerId,
     bool preventDuplicates = true,
@@ -3632,7 +3709,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithPlaceReturnView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String sellingPointId,
     int? routerId,
     bool preventDuplicates = true,
@@ -3654,7 +3731,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithBatchDetailView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String batchId,
     int? routerId,
     bool preventDuplicates = true,
@@ -3673,7 +3750,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithBatchEventsView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String batchId,
     int? routerId,
     bool preventDuplicates = true,
@@ -3692,7 +3769,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithMixedSaleView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -3710,7 +3787,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithSaleDetailView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String saleOrGroupId,
     int? routerId,
     bool preventDuplicates = true,
@@ -3732,10 +3809,10 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithLossView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? initialSellingPointId,
     String? initialProductId,
-    _i52.LossReason? initialReason,
+    _i53.LossReason? initialReason,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -3758,7 +3835,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithOrdersView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -3776,7 +3853,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithOrderDetailView({
-    _i48.Key? key,
+    _i49.Key? key,
     required String orderId,
     int? routerId,
     bool preventDuplicates = true,
@@ -3795,7 +3872,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithOrderEditorView({
-    _i48.Key? key,
+    _i49.Key? key,
     String? orderId,
     int? routerId,
     bool preventDuplicates = true,
@@ -3814,7 +3891,7 @@ extension NavigatorStateExtension on _i53.NavigationService {
   }
 
   Future<dynamic> replaceWithComponentGalleryView({
-    _i48.Key? key,
+    _i49.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,

@@ -40,6 +40,10 @@ class RecipesView extends StackedView<RecipesViewModel> {
       final messenger = ScaffoldMessenger.of(context);
       final source = await showRecipeSourceSheet(context);
       if (source == null) return;
+      if (source == RecipeSource.search) {
+        viewModel.openRecipeSearch();
+        return;
+      }
       if (source == RecipeSource.web) {
         viewModel.openRecipePaste();
         return;

@@ -309,9 +309,7 @@ class RecipePageDto {
         }
       }
       for (final lines in [items, plain]) {
-        final parsed = _parsed(lines);
-        final measured = parsed.where((i) => i.quantity != null).length;
-        if (measured >= 2 && measured * 3 >= parsed.length) {
+        if (RecipeTextParser.areMeasured(_parsed(lines))) {
           return (lines: lines, heading: block.text, end: end);
         }
       }

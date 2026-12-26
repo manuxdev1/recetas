@@ -71,6 +71,31 @@ void main() {
     expect(headers.value('user-agent'), isNot(contains('recetas')));
   });
 
+  test(
+    'a Wikilibros le dice qué programa es, sin imitar un navegador',
+    () async {
+      handler = (r) => html(r, _page);
+      const link =
+          'https://es.wikibooks.org/wiki/Artes_culinarias/Recetas/Panqu%C3%A9';
+      final recipe = await repo().read(link);
+      expect(
+        requests.single.headers.value('user-agent'),
+        'RecipeBookApp/0.1.0',
+      );
+      // El mismo que da la búsqueda: con él se reconoce la licencia.
+      expect(recipe.sourceUrl, link);
+      expect(WebLink.isWikibooks(link), isTrue);
+      for (final other in [
+        'https://ejemplo.com/es.wikibooks.org',
+        'https://es.wikibooks.org.ejemplo.com/',
+        'https://falsowikibooks.org/',
+        '???',
+      ]) {
+        expect(WebLink.isWikibooks(other), isFalse, reason: other);
+      }
+    },
+  );
+
   test('sigue el enlace de un mensaje sin receta', () async {
     handler = (r) => html(r, _page);
     final recipe = await repo().read('Mira: https://ejemplo.com/pan. ¡Rica!');

@@ -120,6 +120,7 @@ void main() {
         'Nuez',
         'Sal',
         'Leche en polvo',
+        'Agua',
       ])
         _supply(name),
     ];
@@ -140,6 +141,7 @@ void main() {
       'aceites': 'Aceite',
       'leche': 'Leche',
       'leche entera': 'Leche',
+      'Agua tibia': 'Agua',
       'Sal (al gusto)': 'Sal',
       'leche  en   polvo': 'Leche en polvo',
     };

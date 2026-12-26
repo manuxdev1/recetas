@@ -240,6 +240,12 @@ abstract final class RecipeTextParser {
     return IngredientLineParser.parse(line).any((i) => i.quantity != null);
   }
 
+  /// Bastantes traen cantidad: es la lista de una receta y no otra cosa.
+  static bool areMeasured(List<ImportedIngredient> ingredients) {
+    final measured = ingredients.where((i) => i.quantity != null).length;
+    return measured >= 2 && measured * 3 >= ingredients.length;
+  }
+
   /// Un renglón que explica qué hacer.
   static bool isStep(String line) => _isStep(
     IngredientLineParser.tidy(line).replaceFirst(RegExp(r'^\d{1,2}\s+'), ''),

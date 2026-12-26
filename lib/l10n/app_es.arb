@@ -2659,6 +2659,8 @@
   },
   "verDetailNoSalePriceNote": "Todavía no tiene precio de venta.",
   "recipeSourceTitle": "¿De dónde viene la receta?",
+  "recipeSourceSearch": "Buscar en internet",
+  "recipeSourceSearchHint": "Escribe «flan» o «pan» y elige una receta.",
   "recipeSourceWeb": "De una página o un texto",
   "recipeSourceWebHint": "Pega el enlace, o la receta que te mandaron escrita.",
   "recipeSourceFile": "De un archivo",
@@ -2698,6 +2700,39 @@
     }
   },
   "recipeSourceLinkHint": "Toca para copiar el enlace",
+  "recipeSourceWikibooks": "Wikilibros, licencia CC BY-SA",
+  "recipePasteErrorBusy": "La página pide esperar un momento. Prueba otra vez en un minuto.",
+  "recipeSearchTitle": "Buscar recetas",
+  "recipeSearchLabel": "¿Qué quieres hacer?",
+  "recipeSearchHint": "Flan, pan, galletas…",
+  "recipeSearchCta": "Buscar",
+  "recipeSearchTry": "Prueba con",
+  "recipeSearchSuggestions": "Pan,Flan,Galletas,Bizcocho,Panqué,Magdalenas,Rosquillas,Empanadas",
+  "recipeSearchNote": "Las recetas son de Wikilibros (licencia CC BY-SA), que las comparte gratis. Buscar gasta pocos datos.",
+  "recipeSearchLoading": "Buscando «{term}»…",
+  "@recipeSearchLoading": {
+    "placeholders": {
+      "term": { "type": "String" }
+    }
+  },
+  "recipeSearchMore": "Ver más",
+  "recipeSearchLoadingMore": "Buscando más…",
+  "recipeSearchEmptyTitle": "No hay recetas de «{term}»",
+  "@recipeSearchEmptyTitle": {
+    "placeholders": {
+      "term": { "type": "String" }
+    }
+  },
+  "recipeSearchEmptyBody": "Prueba con otra palabra, o con una sola.",
+  "recipeSearchNoAmounts": "No dice bien las cantidades",
+  "recipeSearchErrorTitle": "No se pudo buscar.",
+  "recipeSearchErrorOffline": "No hay internet. Lo demás de la app funciona igual.",
+  "recipeSearchErrorTimeout": "La conexión está muy lenta. Prueba otra vez.",
+  "recipeSearchErrorBusy": "El sitio pide esperar un momento. Prueba otra vez en un minuto.",
+  "recipeSearchErrorSite": "El sitio de las recetas no respondió bien. Prueba más tarde.",
+  "recipeSearchUnreadableTitle": "Esta receta no se puede traer así",
+  "recipeSearchUnreadableBody": "No dice bien cuánto lleva de cada cosa. Puedes abrirla en «Pegar receta» y poner tú las cantidades.",
+  "recipeSearchUnreadableOpen": "Abrirla",
   "recipeSourceLinkCopied": "Enlace copiado",
   "shoppingListUnpricedNote": "{count, plural, =1{Falta el precio de 1: vas a gastar más.} other{Falta el precio de {count}: vas a gastar más.}}",
   "@shoppingListUnpricedNote": {

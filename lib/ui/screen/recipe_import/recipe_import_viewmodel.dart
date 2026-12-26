@@ -182,13 +182,14 @@ class RecipeImportViewModel extends BaseViewModel with NavigatorMixin {
     }
     _saveStatus = AppSaveStatus.done;
     notifyListeners();
-    // Al volver no debe quedar esta revisión ni el texto que se pegó.
+    // Al volver no debe quedar esta revisión ni de dónde se trajo.
     unawaited(
       navigationService.pushNamedAndRemoveUntil<void>(
         Routes.versionDetailView,
         predicate: (route) => !const {
           Routes.recipeImportView,
           Routes.recipePasteView,
+          Routes.recipeSearchView,
         }.contains(route.settings.name),
         arguments: VersionDetailViewArguments(versionId: versionId),
       ),

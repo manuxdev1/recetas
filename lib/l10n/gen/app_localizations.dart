@@ -7208,6 +7208,18 @@ abstract class AppLocalizations {
   /// **'¿De dónde viene la receta?'**
   String get recipeSourceTitle;
 
+  /// No description provided for @recipeSourceSearch.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar en internet'**
+  String get recipeSourceSearch;
+
+  /// No description provided for @recipeSourceSearchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe «flan» o «pan» y elige una receta.'**
+  String get recipeSourceSearchHint;
+
   /// No description provided for @recipeSourceWeb.
   ///
   /// In es, this message translates to:
@@ -7381,6 +7393,144 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Toca para copiar el enlace'**
   String get recipeSourceLinkHint;
+
+  /// No description provided for @recipeSourceWikibooks.
+  ///
+  /// In es, this message translates to:
+  /// **'Wikilibros, licencia CC BY-SA'**
+  String get recipeSourceWikibooks;
+
+  /// No description provided for @recipePasteErrorBusy.
+  ///
+  /// In es, this message translates to:
+  /// **'La página pide esperar un momento. Prueba otra vez en un minuto.'**
+  String get recipePasteErrorBusy;
+
+  /// No description provided for @recipeSearchTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar recetas'**
+  String get recipeSearchTitle;
+
+  /// No description provided for @recipeSearchLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué quieres hacer?'**
+  String get recipeSearchLabel;
+
+  /// No description provided for @recipeSearchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Flan, pan, galletas…'**
+  String get recipeSearchHint;
+
+  /// No description provided for @recipeSearchCta.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar'**
+  String get recipeSearchCta;
+
+  /// No description provided for @recipeSearchTry.
+  ///
+  /// In es, this message translates to:
+  /// **'Prueba con'**
+  String get recipeSearchTry;
+
+  /// No description provided for @recipeSearchSuggestions.
+  ///
+  /// In es, this message translates to:
+  /// **'Pan,Flan,Galletas,Bizcocho,Panqué,Magdalenas,Rosquillas,Empanadas'**
+  String get recipeSearchSuggestions;
+
+  /// No description provided for @recipeSearchNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Las recetas son de Wikilibros (licencia CC BY-SA), que las comparte gratis. Buscar gasta pocos datos.'**
+  String get recipeSearchNote;
+
+  /// No description provided for @recipeSearchLoading.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscando «{term}»…'**
+  String recipeSearchLoading(String term);
+
+  /// No description provided for @recipeSearchMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver más'**
+  String get recipeSearchMore;
+
+  /// No description provided for @recipeSearchLoadingMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscando más…'**
+  String get recipeSearchLoadingMore;
+
+  /// No description provided for @recipeSearchEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay recetas de «{term}»'**
+  String recipeSearchEmptyTitle(String term);
+
+  /// No description provided for @recipeSearchEmptyBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Prueba con otra palabra, o con una sola.'**
+  String get recipeSearchEmptyBody;
+
+  /// No description provided for @recipeSearchNoAmounts.
+  ///
+  /// In es, this message translates to:
+  /// **'No dice bien las cantidades'**
+  String get recipeSearchNoAmounts;
+
+  /// No description provided for @recipeSearchErrorTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo buscar.'**
+  String get recipeSearchErrorTitle;
+
+  /// No description provided for @recipeSearchErrorOffline.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay internet. Lo demás de la app funciona igual.'**
+  String get recipeSearchErrorOffline;
+
+  /// No description provided for @recipeSearchErrorTimeout.
+  ///
+  /// In es, this message translates to:
+  /// **'La conexión está muy lenta. Prueba otra vez.'**
+  String get recipeSearchErrorTimeout;
+
+  /// No description provided for @recipeSearchErrorBusy.
+  ///
+  /// In es, this message translates to:
+  /// **'El sitio pide esperar un momento. Prueba otra vez en un minuto.'**
+  String get recipeSearchErrorBusy;
+
+  /// No description provided for @recipeSearchErrorSite.
+  ///
+  /// In es, this message translates to:
+  /// **'El sitio de las recetas no respondió bien. Prueba más tarde.'**
+  String get recipeSearchErrorSite;
+
+  /// No description provided for @recipeSearchUnreadableTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta receta no se puede traer así'**
+  String get recipeSearchUnreadableTitle;
+
+  /// No description provided for @recipeSearchUnreadableBody.
+  ///
+  /// In es, this message translates to:
+  /// **'No dice bien cuánto lleva de cada cosa. Puedes abrirla en «Pegar receta» y poner tú las cantidades.'**
+  String get recipeSearchUnreadableBody;
+
+  /// No description provided for @recipeSearchUnreadableOpen.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrirla'**
+  String get recipeSearchUnreadableOpen;
 
   /// No description provided for @recipeSourceLinkCopied.
   ///

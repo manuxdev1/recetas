@@ -1,4 +1,5 @@
 export 'package:recetas/domain/model/catalog/cost_calculator.dart';
+export 'package:recetas/domain/model/catalog/found_recipe.dart';
 export 'package:recetas/domain/model/catalog/imported_recipe.dart';
 export 'package:recetas/domain/model/catalog/ingredient_line_parser.dart';
 export 'package:recetas/domain/model/catalog/oven_stage.dart';

@@ -45,7 +45,8 @@ abstract final class IngredientLineParser {
     caseSensitive: false,
   );
   static final RegExp _nameHead = RegExp(
-    r'^(?:(?:m[aá]s|del?|la|el|los|las)\s+)+',
+    r'^(?:(?:m[aá]s|aprox\.?|aproximadamente|cantidad necesaria(?: de)?|opcional|c/[sn](?: de)?|'
+    r'del?|la|el|los|las)\s+)+',
     caseSensitive: false,
   );
   static final RegExp _subtitle = RegExp(
@@ -85,7 +86,7 @@ abstract final class IngredientLineParser {
     }
 
     final pieces = text.split(_pieceSeparator);
-    if (pieces.length > 1 && pieces.length <= 12) {
+    if (pieces.length > 1 && pieces.length <= 12 && pieces.every(_isBalanced)) {
       final parsed = [for (final p in pieces) _parseOne(p, original)];
       if (parsed.every((i) => i != null && i.hasAmount)) {
         return [for (final i in parsed) i!.ingredient(interpreted: true)];
@@ -102,6 +103,10 @@ abstract final class IngredientLineParser {
         : whole;
     return one == null ? const [] : [one.ingredient()];
   }
+
+  /// Una coma dentro de un paréntesis no separa ingredientes.
+  static bool _isBalanced(String text) =>
+      '('.allMatches(text).length == ')'.allMatches(text).length;
 
   /// «harina, azúcar y sal» o «sal y pimienta», pero no «canela, molida».
   static bool _isPlainList(String text, List<String> pieces) {
@@ -168,6 +173,8 @@ abstract final class IngredientLineParser {
         .replaceAll(RegExp(r'\s+'), ' ')
         .replaceAll(RegExp(r'^[\s\-:.,;)=]+|[\s\-:.,;(=]+$'), '')
         .replaceFirst(_nameHead, '')
+        // «leche (entera) y, si quiere, …» se cortó en la coma.
+        .replaceFirst(RegExp(r'\s+[yeo]$'), '')
         .replaceFirst(_nameTail, '')
         .trim();
     // «+ 50 g para decorar» no nombra nada.
@@ -376,7 +383,7 @@ class _Reader {
       ('ml', 100.0, 'dl decilitro decilitros'),
       ('L', 1.0, 'l lt lts litro litros'),
       ('taza', 1.0, 'taza tazas tz tza tzas'),
-      ('cda', 1.0, 'cda cdas cucharada cucharadas'),
+      ('cda', 1.0, 'cda cdas cucharada cucharadas cuchara cucharas'),
       (
         'cda',
         1 / 3,
@@ -458,6 +465,11 @@ class _Reader {
     if (digits != null) {
       final value = digits.value;
       if (value == null || value != value.truncateToDouble()) return digits;
+      // «1 cuarto de kilo», «3 cuartos de litro».
+      final times = _parts[_plain(digits.next)];
+      if (times != null && times != 0.5 && _unit(digits.next + 1) != null) {
+        return _Number(value * times, digits.next + 1);
+      }
       final joined = _plain(digits.next) == 'y' ? digits.next + 1 : digits.next;
       final part = _fractionAt(joined, needsJoin: joined == digits.next);
       return part == null ? digits : _Number(value + part.$1, part.$2);
@@ -682,13 +694,19 @@ class _Reader {
         break;
       }
     }
-    return _withLaterParenthesis(result!);
+    return _withLaterExact(result!);
   }
 
-  /// «1 lata de leche condensada (397 g)».
-  _Amount _withLaterParenthesis(_Amount amount) {
+  /// «1 lata de leche condensada (397 g)», «1 cucharadita de sal, 5 g».
+  _Amount _withLaterExact(_Amount amount) {
     if (amount.isExact || amount.unit == 'u') return amount;
     for (var i = amount.next; i < tokens.length; i++) {
+      if (tokens[i].text == ',') {
+        final after = _basic(i + 1);
+        if (after != null && after.isExact && _closes(after.next)) {
+          return _prefer(amount, after)._copy(next: amount.next);
+        }
+      }
       if (tokens[i].text != '(') continue;
       final inside = _basic(i + 1);
       if (inside == null || _plain(inside.next) != ')') return amount;
@@ -709,8 +727,13 @@ class _Reader {
 
   /// «100 g de azúcar + 50 g para decorar».
   ({int start, _Amount amount})? extraAfter(_Amount first) {
+    var depth = 0;
     for (var i = first.next; i < tokens.length; i++) {
       final joiner = tokens[i].plain;
+      // «8 huevos (4+4)» explica los mismos 8.
+      if (joiner == '(') depth++;
+      if (joiner == ')') depth--;
+      if (depth > 0) continue;
       if (joiner != '+' && joiner != 'mas' && joiner != 'y') continue;
       final other = _basic(i + 1);
       if (other != null && (other.hasUnit || joiner == '+')) {
@@ -719,6 +742,9 @@ class _Reader {
     }
     return null;
   }
+
+  /// Ahí termina la medida: no hay más, o sigue una aclaración.
+  bool _closes(int i) => const {null, '', ',', '(', ')'}.contains(_plain(i));
 
   /// Medida detrás del nombre: «harina: 250 g», «huevos x 3».
   ({int start, _Amount amount})? trailing() {
@@ -734,7 +760,9 @@ class _Reader {
       final whole = amount(i)!;
       final after = _plain(whole.next);
       final closes =
-          after == null || after == ',' || after == '(' || after == ')';
+          _closes(whole.next) ||
+          // «20 g o media cucharadita de la seca»: vale la primera.
+          (_plain(found.next) == 'o' && whole.next > found.next);
       final accepted = found.hasUnit
           ? closes || previous == ':'
           : (separated && (closes || previous == ':')) ||

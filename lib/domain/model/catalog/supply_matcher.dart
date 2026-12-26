@@ -87,6 +87,7 @@ abstract final class SupplyMatcher {
     'leche': _stems('entera vaca fluida liquida'),
     'sal': _stems('fina mesa'),
     'huevo': _stems('gallina'),
+    'agua': _stems('tibia templada fria caliente hirviendo potable'),
     'arroz': _stems('blanco'),
     'vinagre': _stems('blanco'),
   }.map((head, words) => MapEntry(_stem(head), words));

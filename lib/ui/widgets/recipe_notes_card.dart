@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:recetas/core/core.dart';
+import 'package:recetas/domain/model/catalog/models.dart';
 import 'package:recetas/ui/theme/theme.dart';
 import 'package:recetas/ui/widgets/app_button.dart';
 import 'package:recetas/ui/widgets/app_card.dart';
@@ -84,6 +85,11 @@ class RecipeNotesCard extends HookWidget {
                         overflow: TextOverflow.ellipsis,
                         style: context.text.body,
                       ),
+                      if (WebLink.isWikibooks(url))
+                        Text(
+                          l10n.recipeSourceWikibooks,
+                          style: context.text.body,
+                        ),
                       Text(l10n.recipeSourceLinkHint, style: context.text.help),
                     ],
                   ),

@@ -4414,6 +4414,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get recipeSourceTitle => '¿De dónde viene la receta?';
 
   @override
+  String get recipeSourceSearch => 'Buscar en internet';
+
+  @override
+  String get recipeSourceSearchHint =>
+      'Escribe «flan» o «pan» y elige una receta.';
+
+  @override
   String get recipeSourceWeb => 'De una página o un texto';
 
   @override
@@ -4514,6 +4521,88 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get recipeSourceLinkHint => 'Toca para copiar el enlace';
+
+  @override
+  String get recipeSourceWikibooks => 'Wikilibros, licencia CC BY-SA';
+
+  @override
+  String get recipePasteErrorBusy =>
+      'La página pide esperar un momento. Prueba otra vez en un minuto.';
+
+  @override
+  String get recipeSearchTitle => 'Buscar recetas';
+
+  @override
+  String get recipeSearchLabel => '¿Qué quieres hacer?';
+
+  @override
+  String get recipeSearchHint => 'Flan, pan, galletas…';
+
+  @override
+  String get recipeSearchCta => 'Buscar';
+
+  @override
+  String get recipeSearchTry => 'Prueba con';
+
+  @override
+  String get recipeSearchSuggestions =>
+      'Pan,Flan,Galletas,Bizcocho,Panqué,Magdalenas,Rosquillas,Empanadas';
+
+  @override
+  String get recipeSearchNote =>
+      'Las recetas son de Wikilibros (licencia CC BY-SA), que las comparte gratis. Buscar gasta pocos datos.';
+
+  @override
+  String recipeSearchLoading(String term) {
+    return 'Buscando «$term»…';
+  }
+
+  @override
+  String get recipeSearchMore => 'Ver más';
+
+  @override
+  String get recipeSearchLoadingMore => 'Buscando más…';
+
+  @override
+  String recipeSearchEmptyTitle(String term) {
+    return 'No hay recetas de «$term»';
+  }
+
+  @override
+  String get recipeSearchEmptyBody =>
+      'Prueba con otra palabra, o con una sola.';
+
+  @override
+  String get recipeSearchNoAmounts => 'No dice bien las cantidades';
+
+  @override
+  String get recipeSearchErrorTitle => 'No se pudo buscar.';
+
+  @override
+  String get recipeSearchErrorOffline =>
+      'No hay internet. Lo demás de la app funciona igual.';
+
+  @override
+  String get recipeSearchErrorTimeout =>
+      'La conexión está muy lenta. Prueba otra vez.';
+
+  @override
+  String get recipeSearchErrorBusy =>
+      'El sitio pide esperar un momento. Prueba otra vez en un minuto.';
+
+  @override
+  String get recipeSearchErrorSite =>
+      'El sitio de las recetas no respondió bien. Prueba más tarde.';
+
+  @override
+  String get recipeSearchUnreadableTitle => 'Esta receta no se puede traer así';
+
+  @override
+  String get recipeSearchUnreadableBody =>
+      'No dice bien cuánto lleva de cada cosa. Puedes abrirla en «Pegar receta» y poner tú las cantidades.';
+
+  @override
+  String get recipeSearchUnreadableOpen => 'Abrirla';
 
   @override
   String get recipeSourceLinkCopied => 'Enlace copiado';

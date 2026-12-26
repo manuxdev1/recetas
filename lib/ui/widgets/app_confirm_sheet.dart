@@ -47,70 +47,73 @@ Future<bool> showAppConfirmSheet(
             right: BorderSide(color: colors.outline, width: tokens.borderWidth),
           ),
         ),
-        padding: EdgeInsets.fromLTRB(
-          18,
-          10,
-          18,
-          MediaQuery.paddingOf(sheetContext).bottom + 18,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: colors.secondaryContainer,
-                  borderRadius: AppRadius.pillBorder,
-                ),
-              ),
-            ),
-            verticalSpaceM,
-            Text(
-              title,
-              style: AppTextStyles.style(
-                size: 22,
-                weight: FontWeight.w800,
-                height: 1.2,
-                color: colors.onSurface,
-              ),
-            ),
-            verticalSpaceS,
-            Text(
-              message,
-              style: AppTextStyles.style(
-                size: 15,
-                weight: FontWeight.w400,
-                height: 1.45,
-                color: colors.onSurfaceVariant,
-              ),
-            ),
-            verticalSpaceXl,
-            Row(
-              children: [
-                Expanded(
-                  child: AppButton.secondary(
-                    label: cancelLabel ?? l10n.actionKeepIt,
-                    onPressed: () => Navigator.of(sheetContext).pop(false),
-                    expanded: true,
+        // Con la letra grande un mensaje largo no cabe entero.
+        child: SingleChildScrollView(
+          padding: EdgeInsets.fromLTRB(
+            18,
+            10,
+            18,
+            MediaQuery.paddingOf(sheetContext).bottom + 18,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: colors.secondaryContainer,
+                    borderRadius: AppRadius.pillBorder,
                   ),
                 ),
-                horizontalSpace(10),
-                Expanded(
-                  child: AppButton(
-                    label: confirmLabel ?? l10n.actionConfirmDelete,
-                    variant: destructive
-                        ? AppButtonVariant.danger
-                        : AppButtonVariant.primary,
-                    onPressed: () => Navigator.of(sheetContext).pop(true),
-                    expanded: true,
-                  ),
+              ),
+              verticalSpaceM,
+              Text(
+                title,
+                style: AppTextStyles.style(
+                  size: 22,
+                  weight: FontWeight.w800,
+                  height: 1.2,
+                  color: colors.onSurface,
                 ),
-              ],
-            ),
-          ],
+              ),
+              verticalSpaceS,
+              Text(
+                message,
+                style: AppTextStyles.style(
+                  size: 15,
+                  weight: FontWeight.w400,
+                  height: 1.45,
+                  color: colors.onSurfaceVariant,
+                ),
+              ),
+              verticalSpaceXl,
+              Row(
+                children: [
+                  Expanded(
+                    child: AppButton.secondary(
+                      label: cancelLabel ?? l10n.actionKeepIt,
+                      onPressed: () => Navigator.of(sheetContext).pop(false),
+                      expanded: true,
+                    ),
+                  ),
+                  horizontalSpace(10),
+                  Expanded(
+                    child: AppButton(
+                      label: confirmLabel ?? l10n.actionConfirmDelete,
+                      variant: destructive
+                          ? AppButtonVariant.danger
+                          : AppButtonVariant.primary,
+                      onPressed: () => Navigator.of(sheetContext).pop(true),
+                      expanded: true,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       );
     },

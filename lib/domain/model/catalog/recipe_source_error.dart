@@ -15,6 +15,9 @@ enum RecipeSourceError {
   /// El enlace lleva a una foto, un video o un documento.
   notAPage,
 
+  /// El sitio pide esperar un momento antes de volver a preguntar.
+  busy,
+
   noRecipeInPage,
   noRecipeInText,
 

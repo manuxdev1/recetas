@@ -44,6 +44,7 @@ import 'package:recetas/ui/screen/quick_purchase/screens.dart';
 import 'package:recetas/ui/screen/quick_sale/screens.dart';
 import 'package:recetas/ui/screen/recipe_import/screens.dart';
 import 'package:recetas/ui/screen/recipe_paste/screens.dart';
+import 'package:recetas/ui/screen/recipe_search/screens.dart';
 import 'package:recetas/ui/screen/recipe_ready/screens.dart';
 import 'package:recetas/ui/screen/recipes/screens.dart';
 import 'package:recetas/ui/screen/record_batch/screens.dart';
@@ -184,6 +185,12 @@ void viewLocator() {
       getIt<CatalogRepository>(),
       getIt<OnboardingRepository>(),
       getIt<RecipeShareRepository>(),
+    ),
+  );
+  getIt.registerFactory<RecipeSearchViewModel>(
+    () => RecipeSearchViewModel(
+      getIt<RecipeSearchRepository>(),
+      getIt<CatalogRepository>(),
     ),
   );
   getIt.registerFactory<RecipePasteViewModel>(

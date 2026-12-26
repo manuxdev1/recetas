@@ -13,7 +13,15 @@ import 'package:stacked/stacked.dart';
 /// Entrada de una receta de fuera: el enlace de una página o el texto copiado,
 /// en el mismo campo.
 class RecipePasteView extends StackedView<RecipePasteViewModel> {
-  const RecipePasteView({super.key});
+  const RecipePasteView({super.key, this.initialText});
+
+  /// Receta que no se pudo leer bien, para completarla aquí.
+  final String? initialText;
+
+  @override
+  void onViewModelReady(RecipePasteViewModel viewModel) {
+    if (initialText case final text?) viewModel.setText(text);
+  }
 
   @override
   RecipePasteViewModel viewModelBuilder(BuildContext context) =>
@@ -24,18 +32,19 @@ class RecipePasteView extends StackedView<RecipePasteViewModel> {
     BuildContext context,
     RecipePasteViewModel viewModel,
     Widget? child,
-  ) => _Body(viewModel: viewModel);
+  ) => _Body(viewModel: viewModel, initialText: initialText);
 }
 
 class _Body extends HookWidget {
-  const _Body({required this.viewModel});
+  const _Body({required this.viewModel, this.initialText});
 
   final RecipePasteViewModel viewModel;
+  final String? initialText;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final controller = useTextEditingController();
+    final controller = useTextEditingController(text: initialText);
     final problem = viewModel.problem;
 
     // El portapapeles solo se lee cuando lo pide con este botón.
@@ -51,7 +60,15 @@ class _Body extends HookWidget {
         return;
       }
       if (!context.mounted) return;
-      controller.text = cutText(text, RecipeTextParser.maxLength);
+      // El enlace de donde venía sigue al final: hay que decir de quién es.
+      final link = initialText?.split('\n').last ?? '';
+      final max = RecipeTextParser.maxLength - link.length - 2;
+      // Otro enlace dice por sí mismo de dónde sale.
+      final isWhole =
+          link.isEmpty || text.contains(link) || WebLink.parse(text) != null;
+      controller.text = isWhole
+          ? cutText(text, RecipeTextParser.maxLength)
+          : '${cutText(text, max)}\n\n$link';
       viewModel.setText(controller.text);
     }
 
@@ -91,6 +108,7 @@ class _Body extends HookWidget {
                             l10n.recipePasteErrorSite,
                           RecipeSourceError.notAPage =>
                             l10n.recipePasteErrorNotAPage,
+                          RecipeSourceError.busy => l10n.recipePasteErrorBusy,
                           RecipeSourceError.noRecipeInPage =>
                             l10n.recipePasteErrorNoRecipe,
                           RecipeSourceError.noRecipeInText =>

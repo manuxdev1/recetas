@@ -1,9 +1,8 @@
-import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:recetas/data/datasource/catalog/datasources.dart';
+import 'package:recetas/data/datasource/catalog/web_request.dart';
 import 'package:recetas/domain/model/catalog/models.dart';
 
 class RecipeWebImplDt implements RecipeWebDt {
@@ -27,21 +26,13 @@ class RecipeWebImplDt implements RecipeWebDt {
       '(KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36';
 
   @override
-  Future<({String html, Uri url})> fetchPage(Uri url) async {
-    final client = createClient()..userAgent = _userAgent;
-    try {
-      return await _fetch(client, url).timeout(timeout);
-    } on RecipeSourceException {
-      rethrow;
-    } on TimeoutException {
-      throw const RecipeSourceException(RecipeSourceError.timeout);
-    } on SocketException {
-      throw const RecipeSourceException(RecipeSourceError.offline);
-    } catch (_) {
-      throw const RecipeSourceException(RecipeSourceError.siteFailed);
-    } finally {
-      client.close(force: true);
-    }
+  Future<({String html, Uri url})> fetchPage(Uri url) {
+    // Wikilibros pide que cada programa diga cuál es, no que imite a otro.
+    final client = createClient()
+      ..userAgent = WebLink.isWikibooks('$url')
+          ? WebRequest.appAgent
+          : _userAgent;
+    return WebRequest.run(client, timeout, () => _fetch(client, url));
   }
 
   Future<({String html, Uri url})> _fetch(HttpClient client, Uri start) async {
@@ -73,23 +64,14 @@ class RecipeWebImplDt implements RecipeWebDt {
         throw const RecipeSourceException(RecipeSourceError.notAPage);
       }
       return (
-        html: _decode(await _read(response), type?.charset),
+        html: _decode(
+          await WebRequest.readBody(response, maxBytes),
+          type?.charset,
+        ),
         url: url.removeFragment(),
       );
     }
     throw const RecipeSourceException(RecipeSourceError.siteFailed);
-  }
-
-  /// Cuenta lo ya descomprimido: una página pequeña puede inflarse mucho.
-  Future<List<int>> _read(HttpClientResponse response) async {
-    final bytes = BytesBuilder(copy: false);
-    await for (final chunk in response) {
-      bytes.add(chunk);
-      if (bytes.length > maxBytes) {
-        throw const RecipeSourceException(RecipeSourceError.siteFailed);
-      }
-    }
-    return bytes.takeBytes();
   }
 
   /// Casi todo es utf-8, lo diga o no; lo demás, el latino de Windows.

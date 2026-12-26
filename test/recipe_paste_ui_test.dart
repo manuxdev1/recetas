@@ -271,6 +271,7 @@ void main() {
           (RecipeSourceError.notFound, 'ya no existe'),
           (RecipeSourceError.siteFailed, 'copia el texto y pégalo aquí'),
           (RecipeSourceError.notAPage, 'una foto, un video'),
+          (RecipeSourceError.busy, 'esperar un momento'),
           (RecipeSourceError.noRecipeInPage, 'copia los ingredientes'),
           (RecipeSourceError.failed, 'Algo salió mal'),
         ]) {
@@ -284,13 +285,41 @@ void main() {
           expect(find.byType(RecipeImportView), findsNothing);
         }
         // Cada intento leyó lo mismo: el texto no se pierde con el fallo.
-        expect(web.asked, List.filled(7, Uri.parse(_link)));
+        expect(web.asked, List.filled(8, Uri.parse(_link)));
         final button = tester.getRect(find.byType(AppSavingButton));
         expect(button.height, greaterThanOrEqualTo(44));
         expect(button.bottom, lessThanOrEqualTo(_phone.height));
       });
     }
   }
+
+  testWidgets('al pegar otra cosa sobre una receta traída sigue su enlace', (
+    tester,
+  ) async {
+    mockClipboard(tester, 'Pan\n1 lb de harina\n2 huevos');
+    await show(tester, const RecipePasteView(initialText: 'Pan\n\n$_link'));
+    await tap(tester, 'Pegar lo copiado');
+    await tester.pumpAndSettle();
+    await tap(tester, 'Leer receta');
+    await settle(tester);
+    final view = tester.widget<RecipeImportView>(find.byType(RecipeImportView));
+    expect(view.recipe.ingredients, hasLength(2));
+    expect(view.recipe.sourceUrl, _link);
+    expect(web.asked, isEmpty);
+  });
+
+  testWidgets('un enlace pegado sobre una receta traída se lee solo', (
+    tester,
+  ) async {
+    const other = 'https://es.m.wikibooks.org/wiki/Otra';
+    mockClipboard(tester, other);
+    await show(tester, const RecipePasteView(initialText: 'Pan\n\n$_link'));
+    await tap(tester, 'Pegar lo copiado');
+    await tester.pumpAndSettle();
+    await tap(tester, 'Leer receta');
+    await settle(tester);
+    expect(web.asked, [Uri.parse(other)]);
+  });
 
   testWidgets('sin nada copiado lo dice', (tester) async {
     mockClipboard(tester, null);
